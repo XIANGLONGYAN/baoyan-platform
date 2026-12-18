@@ -88,7 +88,7 @@ async def run(job,store,materials,*,model=recognize,summary_model=summarize,down
             try:pieces,preview,dimensions,resized=images.tiles(image)
             finally:image.close()
             store.save_artifact(identifier,unit['id']+'.jpg',preview)
-            store.update_unit(owner,unit['id'],image_ready=True,width=dimensions[0],height=dimensions[1],tiles=len(pieces),image_sha256=digest)
+            store.update_unit(owner,unit['id'],image_ready=True,width=dimensions[0],height=dimensions[1],tiles=len(pieces),image_sha256=digest,preview_sha256=hashlib.sha256(preview).hexdigest())
             cancelled();store.progress(identifier,stage='recognizing',usage={'model_requests':1})
             result,usage,name=await model(config,pieces,unit['label'],resized);cancelled()
             uncertainty=list(result.uncertainties)
