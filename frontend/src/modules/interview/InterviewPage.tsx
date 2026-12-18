@@ -19,6 +19,7 @@ import VideoInterview from './VideoInterview';
 import QuestionBank, { SaveHistoryQuestion } from './QuestionBank';
 import { localChineseSpeech } from './localChineseSpeech';
 import type { Recognition } from './speechInput';
+import { ANSWER_LIMIT, ANSWER_OVER_LIMIT, joinVoiceAnswer } from './speechTranscript';
 
 function RoundView({ round, session, onPractice, editing, edit }: { editing:boolean; edit:()=>void; round: api.Round; session: api.Session; onPractice: (round: api.Round) => void }) {
   const cache=useQueryClient();
@@ -111,7 +112,9 @@ function AnswerForm({ session, onSaved, halted }: { session: api.Session; onSave
       if (recognition.current !== rec) return;
       if (Array.from(event.results).some(result => result.isFinal)) finalReceived.current = true;
       const words = Array.from(event.results, result => result[0].transcript).join(' ');
-      updateText([prefix, words].filter(Boolean).join(' ').slice(0, 8000));
+      const merged = joinVoiceAnswer(prefix, words);
+      updateText(merged.text);
+      if (merged.overflow) setVoiceNote(ANSWER_OVER_LIMIT);
     };
     rec.onerror = event => {
       if (recognition.current !== rec) return;
@@ -126,6 +129,11 @@ function AnswerForm({ session, onSaved, halted }: { session: api.Session; onSave
     event.preventDefault();
     if (mutation.isPending || finalizing) return;
     const rec = recognition.current;
+    if (textRef.current.length > ANSWER_LIMIT) {
+      if (rec) stopVoice();
+      setVoiceNote(ANSWER_OVER_LIMIT);
+      return;
+    }
     if (!rec) { if (textRef.current.trim()) mutation.mutate(textRef.current); return; }
     // Keep listening until the recognizer flushes its final words, then submit the latest text.
     // Errors, timeouts or an end without a final result keep the draft for the user to check.
@@ -138,7 +146,10 @@ function AnswerForm({ session, onSaved, halted }: { session: api.Session; onSave
       if (finishSubmit.current === complete) finishSubmit.current = null;
       if (recognition.current === rec) recognition.current = null;
       setFinalizing(false);
-      if (value !== null && value.trim()) mutation.mutate(value);
+      if (value !== null && value.trim()) {
+        if (value.length > ANSWER_LIMIT) { setVoiceNote(ANSWER_OVER_LIMIT); return; }
+        mutation.mutate(value);
+      }
     };
     finishSubmit.current = complete;
     rec.onerror = event => {
@@ -170,7 +181,7 @@ function AnswerForm({ session, onSaved, halted }: { session: api.Session; onSave
     <h2>{round.question.prompt}</h2>
     <label htmlFor="practice-answer">你的回答
       <textarea aria-invalid={mutation.isError || undefined} aria-describedby={mutation.isError ? "practice-answer-error" : undefined}
-        id="practice-answer" name="practice-answer" autoComplete="off" value={text} maxLength={8000} rows={9}
+        id="practice-answer" name="practice-answer" autoComplete="off" value={text} maxLength={ANSWER_LIMIT} rows={9}
         onChange={event => edit(event.target.value)} placeholder="先说清楚研究问题、本人负责什么，再说明方法、结果依据与局限…" required disabled={mutation.isPending} />
     </label>
     <div className="interview-answer-tools">
@@ -182,8 +193,8 @@ function AnswerForm({ session, onSaved, halted }: { session: api.Session; onSave
     </div>
     {voiceNote && <p className="interview-muted" role="status">{voiceNote}</p>}
     <div className="interview-submit">
-      <span className="interview-muted">{finalizing ? "正在完成语音转写…" : `${text.length} / 8000`}</span>
-      <button className="button button--primary" disabled={mutation.isPending || finalizing || !text.trim()} type="submit">
+      <span className="interview-muted">{finalizing ? "正在完成语音转写…" : `${text.length} / ${ANSWER_LIMIT}`}</span>
+      <button className="button button--primary" disabled={mutation.isPending || finalizing || !text.trim() || text.length > ANSWER_LIMIT} type="submit">
         <Send size={15} aria-hidden="true" />{mutation.isPending ? "正在保存回答…" : session.status === "paused" ? "继续并提交回答" : "提交回答，继续练习"}
       </button>
     </div>

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { Transcript } from '../src/modules/interview/speechTranscript.ts';
+import { ANSWER_LIMIT, Transcript, joinVoiceAnswer } from '../src/modules/interview/speechTranscript.ts';
 
 test('a queued ordinary segment after the flush request is not the final result', () => {
   const t = new Transcript();
@@ -56,4 +56,13 @@ test('an empty queued segment while flushing keeps pending partial words incompl
   assert.equal(final.final, false);
   assert.equal(final.incomplete, true);
   assert.equal(final.text, '只说了半句');
+});
+
+
+test('voice words that would overflow the answer limit are kept whole instead of truncated', () => {
+  assert.equal(joinVoiceAnswer('a'.repeat(7994), '实验成功率').overflow, false);
+  assert.equal(joinVoiceAnswer('a'.repeat(7994), '实验成功率').text.length, ANSWER_LIMIT);
+  const over = joinVoiceAnswer('a'.repeat(7995), '实验成功率');
+  assert.equal(over.overflow, true);
+  assert.equal(over.text, 'a'.repeat(7995) + ' 实验成功率');
 });
