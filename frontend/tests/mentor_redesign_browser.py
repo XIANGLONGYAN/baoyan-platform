@@ -68,6 +68,7 @@ def verify(browser, width):
                     assert body['expected_revision'] == row['revision']
                     row.update(preferences=body['preferences'],revision=row['revision']+1)
                 return row
+            if path == '/mentor-intents/'+row['id']+'/versions': return [row]
             if path == '/mentor-intents/'+row['id']+'/collaboration-network': return []
             if path == '/mentor-intents/'+row['id']+'/related': return dict(preparations=[],materials=[],applications=[])
         if path == '/mentor-outreach/capabilities': return {'ready':True}
