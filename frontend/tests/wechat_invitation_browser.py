@@ -541,7 +541,7 @@ def verify_name_resume(browser, width, origin, primary, other):
         retry.click()
         expect(panel.get_by_text(f'「{name}」已关注，持续更新中。', exact=True)).to_be_visible()
         expect(panel.get_by_role('heading', name=name, exact=True)).to_have_count(1)
-        assert requests[-2:] == [{'query': name, 'mode': 'account'}, {'query': original, 'mode': 'account'}]
+        assert requests[-2:] == [{'query': name, 'mode': 'account'}, {'query': original, 'mode': 'account', 'original_name': name}]
         assert len(writes) == 1 and writes[0]['url'] == original
         saved, = matching(primary)
         assert saved['recurring_enabled'] and not matching(other)
