@@ -92,6 +92,28 @@ def unified_text(page,origin):
         expect(page.locator('.interview-round')).to_have_count(2)
         assert saved_session(page,origin)['rounds'][1]['answer'] is None
 
+    # Voice text past 8000 characters keeps the whole draft and never submits a truncated answer.
+    box.fill('字'*7995)
+    voice.click()
+    requests=len(MODEL_REQUESTS)
+    page.evaluate("window.__speech.emit('实验成功率')")
+    expect(box).to_have_value('字'*7995 + ' 实验成功率')
+    expect(page.get_by_text('回答超过 8000 字，已保留完整草稿，请精简到 8000 字以内再提交。')).to_be_visible()
+    expect(page.locator('.interview-answer-form button[type=submit]')).to_be_disabled()
+    page.evaluate("window.__speech.finish('实验成功率')")
+    page.wait_for_timeout(600)
+    expect(page.locator('.interview-round')).to_have_count(2)
+    assert len(MODEL_REQUESTS)==requests
+    assert saved_session(page,origin)['rounds'][1]['answer'] is None
+    expect(box).to_have_value('字'*7995 + ' 实验成功率')
+    # Exactly 8000 characters remains submittable.
+    box.fill('字'*7995)
+    voice.click()
+    page.evaluate("window.__speech.emit('实验成功')")
+    expect(box).to_have_value('字'*7995 + ' 实验成功')
+    assert len(box.input_value())==8000
+    expect(page.locator('.interview-answer-form button[type=submit]')).to_be_enabled()
+
     # Stopping voice input flushes the final words before the control is usable again.
     box.fill('')
     voice.click()

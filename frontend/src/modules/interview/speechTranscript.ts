@@ -44,3 +44,12 @@ export class Transcript {
     return { text: this.words(), final, incomplete: false };
   }
 }
+
+export const ANSWER_LIMIT = 8000;
+export const ANSWER_OVER_LIMIT = '回答超过 8000 字，已保留完整草稿，请精简到 8000 字以内再提交。';
+
+/** Combine the existing draft with spoken words without silently truncating either. */
+export function joinVoiceAnswer(prefix: string, words: string) {
+  const text = [prefix.trim(), words].filter(Boolean).join(' ');
+  return { text, overflow: text.length > ANSWER_LIMIT };
+}
