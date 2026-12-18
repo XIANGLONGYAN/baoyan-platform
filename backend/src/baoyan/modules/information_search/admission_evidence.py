@@ -68,7 +68,7 @@ def other_step_date(sentence, quotes):
 
 _RESTRICTED = re.compile(r'仅限|仅适用')
 _BATCH = re.compile(r'首批|第\s*(?:\d+|[一二三四五六七八九十]+)\s*批|批次|分批报名')
-_CHANGED = re.compile(r'延长|延期|补报|更正|变更|调整(?:为|至|到)|更改|改为|推迟|延后')
+_CHANGED = re.compile(r'延长|延期|提前(?:到|至|为)|补报|更正|变更|调整(?:为|至|到)|更改|改为|推迟|延后')
 
 
 def _disqualified(body):
