@@ -198,10 +198,12 @@ async def test_invite_registration(tmp_path):
             assert (await register(client, invite_code="test-invite")).status_code == 201
 
 
-def test_production_configuration_fails_closed(tmp_path):
+def test_production_configuration_requires_secure_mail(tmp_path):
     values = dict(data_dir=tmp_path, environment="production", public_origin="https://app.example.com", registration_mode="invite", invite_code="private-invite-code", secret="a" * 48, mail_backend="smtp", smtp_host="smtp.example.com", smtp_username="test", smtp_password="private", smtp_from="workbench@example.com")
     valid = AccountSettings(**values)
-    for override in [dict(secret=None), dict(mail_backend="local"), dict(registration_mode="open"), dict(invite_code="short"), dict(public_origin="http://app.example.com"), dict(public_origin="https://localhost"), dict(smtp_security="plain"), dict(smtp_username=None), dict(public_origin="https://example.com:99999"), dict(public_origin="https://@example.com")]:
+    public = AccountSettings(**{**values, "registration_mode": "open", "invite_code": None})
+    assert public.registration_mode == "open"
+    for override in [dict(secret=None), dict(mail_backend="local"), dict(registration_mode="open", mail_backend="disabled"), dict(invite_code="short"), dict(public_origin="http://app.example.com"), dict(public_origin="https://localhost"), dict(smtp_security="plain"), dict(smtp_username=None), dict(public_origin="https://example.com:99999"), dict(public_origin="https://@example.com")]:
         with pytest.raises(ValueError):
             AccountSettings(**{**values, **override})
     account = Accounts(valid)

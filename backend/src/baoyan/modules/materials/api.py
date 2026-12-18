@@ -88,7 +88,8 @@ def create_router(store: MaterialStore, profiles, owner_dependency, applications
         except Conflict:
             raise HTTPException(409, detail={'code': 'MATERIAL_REQUEST_CONFLICT'}) from None
         except GenerationState as error:
-            raise HTTPException(404 if error.code.endswith('_NOT_FOUND') else 429, detail={'code': error.code}) from None
+            status = 404 if error.code.endswith('_NOT_FOUND') else 413 if error.code == 'FILE_STORAGE_LIMIT' else 429
+            raise HTTPException(status, detail={'code': error.code}) from None
         except Exception:
             raise HTTPException(422, detail={'code': 'FILE_PARSE_FAILED'}) from None
         finally:

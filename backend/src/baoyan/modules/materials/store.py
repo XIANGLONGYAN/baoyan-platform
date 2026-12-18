@@ -5,11 +5,14 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import tempfile
 from uuid import UUID, uuid4
 
 from .schemas import DocumentRead, DocumentSummary, DocumentWrite, EditWrite, FileRead
 from .resume import store as resume_store
 from .ppt import store as ppt_store
+
+MAX_OWNER_FILE_BYTES = 100 * 1024 * 1024
 
 
 def now():
@@ -80,6 +83,26 @@ class MaterialStore:
         finally:
             db.close()
 
+    @staticmethod
+    def _write_file_atomically(path, data):
+        """Finish a private file before its metadata can become visible in SQLite."""
+        descriptor, temporary_name = tempfile.mkstemp(prefix=f'.{path.name}.', dir=path.parent)
+        temporary = Path(temporary_name)
+        try:
+            os.fchmod(descriptor, 0o600)
+            with os.fdopen(descriptor, 'wb') as stream:
+                descriptor = None
+                stream.write(data)
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(temporary, path)
+            path.chmod(0o600)
+        except Exception:
+            if descriptor is not None:
+                os.close(descriptor)
+            temporary.unlink(missing_ok=True)
+            raise
+
     def add_file(self, owner, filename, media_type, data, text, warning, *, identifier=None, current_resume=False, category=None, folder_id=None, width=None, height=None):
         from uuid import UUID
         from .file_library import auto_category
@@ -98,16 +121,24 @@ class MaterialStore:
                 if old:
                     previous=FileRead.model_validate_json(old['body'])
                     if old['owner']!=owner or previous.sha256!=record.sha256 or previous.filename!=record.filename or previous.category!=record.category or str(previous.folder_id)!=str(record.folder_id):raise Conflict()
+                    if path.is_symlink():
+                        raise ValueError('Invalid material path')
+                    if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != record.sha256:
+                        self._write_file_atomically(path, data)
                     if current_resume:self._mark_resume(db,owner,identifier)
                     return self._flag(db,owner,previous)
+                used = db.execute(
+                    "SELECT COALESCE(SUM(json_extract(body, '$.bytes')), 0) FROM files WHERE owner=?",
+                    (owner,),
+                ).fetchone()[0]
+                if used + len(data) > MAX_OWNER_FILE_BYTES:
+                    raise GenerationState('FILE_STORAGE_LIMIT')
                 if path.is_symlink():raise ValueError('Invalid material path')
                 if path.exists():
-                    if hashlib.sha256(path.read_bytes()).hexdigest()!=record.sha256:raise Conflict()
-                    path.unlink()  # Matching orphan left by an interrupted deterministic file creation.
-                fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-                created = True
-                with os.fdopen(fd, 'wb') as stream:
-                    stream.write(data)
+                    if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=record.sha256:raise Conflict()
+                had_existing = path.exists()
+                self._write_file_atomically(path, data)
+                created = not had_existing
                 db.execute('INSERT INTO files VALUES(?,?,?)', (identifier, owner, record.model_dump_json(exclude={'current_resume'})))
                 if current_resume:
                     self._mark_resume(db, owner, identifier)
@@ -170,6 +201,7 @@ class MaterialStore:
             return self._flag(db, owner, record)
 
     def delete_file(self, owner, identifier):
+        path = self.root / 'files' / str(identifier)
         with self.connection() as db:
             db.execute('BEGIN IMMEDIATE')
             if not db.execute('SELECT 1 FROM files WHERE owner=? AND id=?', (owner, str(identifier))).fetchone():
@@ -180,9 +212,15 @@ class MaterialStore:
                           "OR json_extract(body,'$.form.photo_file_id')=? OR json_extract(body,'$.form.output_file_id')=?) LIMIT 1",
                           (owner, str(identifier), str(identifier), str(identifier))).fetchone():
                 raise GenerationState('FILE_IN_USE')
-            (self.root / 'files' / str(identifier)).unlink(missing_ok=True)
             db.execute('DELETE FROM files WHERE owner=? AND id=?', (owner, str(identifier)))
             db.execute('DELETE FROM current_resumes WHERE owner=? AND file_id=?', (owner, str(identifier)))
+        # Metadata is committed before cleanup. A crash here leaves an orphan,
+        # which is recoverable and harmless, instead of a dangling database row.
+        try:
+            if path.is_file() or path.is_symlink():
+                path.unlink(missing_ok=True)
+        except OSError:
+            pass
         return True
 
     def create(self, owner, payload: DocumentWrite, **metadata):

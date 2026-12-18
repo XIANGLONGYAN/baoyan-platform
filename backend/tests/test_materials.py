@@ -60,6 +60,19 @@ def test_file_format_size_and_archive_limits(web):
     assert client.get(BASE + '/files', headers=HEADERS).json() == []
 
 
+def test_file_storage_limit_is_owner_scoped_and_idempotent(web, monkeypatch):
+    client, *_ = web
+    monkeypatch.setattr('baoyan.modules.materials.store.MAX_OWNER_FILE_BYTES', 8)
+    request_id = str(uuid4())
+    first = client.post(BASE + '/files', files={'file': ('one.txt', b'1234'), 'request_id': (None, request_id)}, headers=HEADERS)
+    assert first.status_code == 201
+    replay = client.post(BASE + '/files', files={'file': ('one.txt', b'1234'), 'request_id': (None, request_id)}, headers=HEADERS)
+    assert replay.status_code == 201
+    assert replay.json()['id'] == first.json()['id']
+    assert client.post(BASE + '/files', files={'file': ('two.txt', b'56789')}, headers=HEADERS).status_code == 413
+    assert len(client.get(BASE + '/files', headers=HEADERS).json()) == 1
+
+
 def test_docx_pptx_and_scanned_pdf_reading_states(web):
     client, *_ = web
     word = Document()

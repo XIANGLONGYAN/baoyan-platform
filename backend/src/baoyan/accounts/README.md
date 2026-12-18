@@ -51,7 +51,7 @@ app.include_router(accounts.router)  # 自带 /web-api 前缀
 - `ACCOUNT_MAIL_BACKEND`：`local`（开发默认）、`smtp` 或 `disabled`；停用邮件仅允许搭配 `closed`。
 - `ACCOUNT_SMTP_HOST/PORT/USERNAME/PASSWORD/FROM/SECURITY`：SMTP 配置，默认端口 465、安全模式 `ssl`，也支持 `starttls`；两者都验证 TLS 证书并要求账号密码。
 
-生产模式要求公开 HTTPS 来源、显式密钥，并选择邀请注册或关闭注册。邀请注册必须配置完整 SMTP；关闭注册可以显式停用邮件，不会自动降级到开发邮件。开发模式仅接受 loopback 来源。
+生产模式要求公开 HTTPS 来源和显式密钥。公开上线可使用 `open` 加完整 SMTP，注册后必须完成邮箱验证；团队内测可使用 `invite` 加 SMTP，或使用 `closed` 配合管理员开通。生产不能使用开发 `local` 邮件。开发模式仅接受 loopback 来源。
 
 本地开发不需要邮件服务：注册后，在私有 `outbox` 中用邮件客户端或文本编辑器打开 `.eml`，使用其中链接。链接令牌放在 fragment 中（`/verify-email#token=...` 或 `/reset-password#token=...`）；网页应读入后立即清除地址栏中的 fragment，不能上传到分析或日志服务。需要自动寄信时接 SMTP；严格关闭注册的团队内测可以使用下面的本机管理员流程。
 
@@ -72,4 +72,4 @@ baoyan-accounts reset-link --email you@example.com
 
 运行 `uv run --project backend --extra api --extra model --frozen pytest backend/tests/test_accounts.py`。测试使用真实 SQLite 和认证库，覆盖验证、会话撤销、密码重置并发、资料隔离、重启持久化、非法输入、私有文件权限、配置拒绝与邮件故障脱敏；不发送真实邮件。
 
-本轮未实现管理员 UI、逐人邀请管理、微信/短信/OAuth 登录、修改邮箱、支付、文档上传、多组织、自动清理开发邮箱、多进程/分布式限速。适用单进程小规模内测；SQLite schema 升级、规模迁移与邮件送达监控随真实需求推进。会话过期在请求时生效，历史过期行在服务启动时清理。
+本轮未实现管理员 UI、逐人邀请管理、微信/短信/OAuth 登录、修改邮箱、支付、多组织、自动清理开发邮箱、多进程/分布式限速。材料模块负责文档上传和私有文件下载，账号模块不直接持有文件。适用单进程小规模上线；SQLite schema 升级、对象存储迁移与邮件送达监控随真实需求推进。会话过期在请求时生效，历史过期行在服务启动时清理。
