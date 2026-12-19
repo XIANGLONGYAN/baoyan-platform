@@ -50,6 +50,26 @@ async def inspect():
                     if qr_count:
                         row['upstream_qr_chain']=await qr.first.evaluate('''el=>{const out=[];let n=el;while(n){const s=getComputedStyle(n);out.push({tag:n.tagName,cls:String(n.className||'').slice(0,60),display:s.display,vis:s.visibility,opacity:s.opacity,rects:Array.from(n.getClientRects()).filter(r=>r.width>0&&r.height>0).length});n=n.parentElement||(n.getRootNode&&n.getRootNode().host)}return out.slice(0,8)}''')
                         row['upstream_qr_src_present']=await qr.first.evaluate('el=>(el.getAttribute(\'src\')||\'\')!==\'\'')
+                    if address.endswith('/explore'):
+                        follow={'target':'/login','same_context':True}
+                        try:
+                            import time as _time
+                            started=_time.monotonic()
+                            follow_resp=await page.goto('https://www.xiaohongshu.com/login',wait_until='load',timeout=12000)
+                            follow['load_elapsed_ms']=int((_time.monotonic()-started)*1000)
+                            follow['status']=follow_resp.status if follow_resp else None
+                            await page.wait_for_timeout(2500)
+                            fl=urlsplit(page.url)
+                            follow.update(final_host=fl.hostname,final_path=fl.path)
+                            follow['deep']=await page.evaluate("""() => {
+                              const deepVisible=el=>{if(!el||!Array.from(el.getClientRects()).some(r=>r.width>0&&r.height>0))return false;for(let n=el;n;n=n.parentElement||(n.getRootNode&&n.getRootNode().host)){const s=getComputedStyle(n);if(s.display==='none'||s.visibility==='hidden'||s.visibility==='collapse'||s.opacity==='0')return false}return true};
+                              const deepAll=(root,selector)=>{let found=Array.from(root.querySelectorAll(selector));for(const element of root.querySelectorAll('*')){if(element.shadowRoot)found=found.concat(deepAll(element.shadowRoot,selector))}return found};
+                              const all=deepAll(document,'.login-container .qrcode-img');
+                              return {count:all.length,visible:all.filter(deepVisible).length,has_src:all.some(e=>deepVisible(e)&&(e.getAttribute('src')||'')!=='')};
+                            }""")
+                        except Exception as error:
+                            follow['error_type']=type(error).__name__
+                        result['followup_login']=follow
                     body=(await page.locator('body').inner_text(timeout=3000))[:30000]
                     row['security_gate_text']=any(text in body for text in ('安全验证','人机验证','访问受限'))
                     if row['upstream_qr_selector_count']==0 and row['login_text_count'] and not row['security_gate_text']:
