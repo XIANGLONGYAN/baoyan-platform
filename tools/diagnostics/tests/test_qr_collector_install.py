@@ -68,7 +68,7 @@ class ArtifactTests(unittest.TestCase):
 
 
 class RollbackTests(unittest.TestCase):
-    def exercise_restart_failure(self, failure, rollback_fails=False, prepare_fails=False):
+    def exercise_restart_failure(self, failure, rollback_fails=False, probe_fails=False):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder)
             def mapped(value):
@@ -94,16 +94,15 @@ class RollbackTests(unittest.TestCase):
             current=unittest.mock.Mock();current.resolve.return_value=release
             restarts=[]
             def execute(args,timeout=60):
-                if 'prepare-xhs' in args:
-                    binary.write_bytes(b'new')
-                    if prepare_fails:raise failure
-                    return ''
                 if args[:2]==['systemctl','restart']:
                     restarts.append((list(args),binary.read_bytes()))
-                    if len(restarts)==1 and not prepare_fails:raise failure
+                    if len(restarts)==1 and not probe_fails:raise failure
                     if rollback_fails:raise RuntimeError('second restart failed')
                     return ''
+                if args[:2]==['systemctl','is-active']:return ''
                 raise AssertionError('Unexpected external command')
+            def run(args,**kwargs):
+                return unittest.mock.Mock(returncode=1 if probe_fails else 0)
             with ExitStack() as stack:
                 for name,value in {'Path':mapped,'CURRENT':current,'INCOMING':incoming,'BINARY':binary,'EXPECTED':expected,'execute':execute}.items():
                     stack.enter_context(patch.object(module,name,value))
@@ -112,17 +111,19 @@ class RollbackTests(unittest.TestCase):
                 stack.enter_context(patch.object(module.os,'chown'))
                 stack.enter_context(patch.object(module.os,'umask'))
                 stack.enter_context(patch.object(module.pwd,'getpwnam',return_value=unittest.mock.Mock(pw_uid=1,pw_gid=1)))
+                if probe_fails:stack.enter_context(patch.object(module.subprocess,'run',side_effect=run))
                 with self.assertRaises(Exception) as raised:module.main()
             self.assertEqual(binary.read_bytes(),b'old')
-            self.assertEqual(len(restarts),1 if prepare_fails else 2)
-            self.assertEqual(restarts[0][1],b'old' if prepare_fails else b'new')
+            self.assertEqual(len(restarts),2)
+            self.assertEqual(restarts[0][1],b'new')
             self.assertEqual(restarts[-1][1],b'old')
             self.assertEqual(restarts[-1][0],['systemctl','restart','yanluai-xhs-sessions','yanluai-xhs-mcp'])
             if rollback_fails:self.assertIn('rollback failed',str(raised.exception))
+            elif probe_fails:self.assertIn('browser probe failed',str(raised.exception))
             else:self.assertIs(raised.exception,failure)
 
-    def test_prepare_starts_binary_then_fails_also_reloads_both_units(self):
-        self.exercise_restart_failure(RuntimeError('prepare health failure'),prepare_fails=True)
+    def test_probe_failure_after_install_restores_binary_and_reloads_both_units(self):
+        self.exercise_restart_failure(RuntimeError('unused'),probe_fails=True)
 
     def test_partial_restart_failure_reloads_both_units_after_restore(self):
         self.exercise_restart_failure(RuntimeError('partial restart failure'))
