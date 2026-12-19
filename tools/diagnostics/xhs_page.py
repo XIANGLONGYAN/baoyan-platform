@@ -17,7 +17,7 @@ async def inspect():
         result={'uses_collector_cached_chrome':bool(candidates),'fresh_anonymous_context':True,'locale':'zh-CN','user_cookie_read':False,'image_exported':False,'pages':[]}
         browser=await engine.chromium.launch(executable_path=executable,chromium_sandbox=True,timeout=12000,args=['--lang=zh-CN'])
         try:
-            for address in ('https://www.xiaohongshu.com/explore','https://www.xiaohongshu.com/ai_chat'):
+            for address in ('https://www.xiaohongshu.com/explore','https://www.xiaohongshu.com/ai_chat','https://www.xiaohongshu.com/login'):
                 row={'requested_path':urlsplit(address).path}
                 context=await browser.new_context(service_workers='block',accept_downloads=False,locale='zh-CN')
                 try:
@@ -25,9 +25,19 @@ async def inspect():
                     response=await page.goto(address,wait_until='domcontentloaded',timeout=20000)
                     await page.wait_for_timeout(2500)
                     location=urlsplit(page.url)
+                    summary=await page.evaluate('''() => {
+                      const visible=el=>{if(!el)return false;if(!Array.from(el.getClientRects()).some(r=>r.width>0&&r.height>0))return false;for(let n=el;n;n=n.parentElement){const s=getComputedStyle(n);if(s.display==='none'||s.visibility==='hidden'||s.visibility==='collapse'||s.opacity==='0')return false}return true};
+                      const info=el=>{const i=el||{};return {tag:i.tagName||'',cls:String(i.className||'').slice(0,80),vis:visible(el),src:(i.getAttribute&&i.getAttribute('src')||'').slice(0,24)}};
+                      return {
+                        qr_candidates:[...document.querySelectorAll('[class*="qrcode"],[class*="qrcode" i],[class*="qr" i],img[src*="qr"]')].slice(0,10).map(info),
+                        login_candidates:[...document.querySelectorAll('[class*="login" i],[id*="login" i]')].slice(0,12).map(info),
+                        imgs:[...document.querySelectorAll('img')].slice(0,8).map(info),
+                        buttons:[...document.querySelectorAll('button,[role="button"],a')].filter(visible).slice(0,12).map(e=>String(e.innerText||'').trim().slice(0,24))
+                      };
+                    }''')
                     row.update(status=response.status if response else None,final_host=location.hostname,final_path=location.path,
                                upstream_qr_selector_count=await page.locator('.login-container .qrcode-img').count(),
-                               login_text_count=await page.get_by_text('登录',exact=True).count())
+                               login_text_count=await page.get_by_text('登录',exact=True).count(),dom=summary)
                     body=(await page.locator('body').inner_text(timeout=3000))[:30000]
                     row['security_gate_text']=any(text in body for text in ('安全验证','人机验证','访问受限'))
                     if row['upstream_qr_selector_count']==0 and row['login_text_count'] and not row['security_gate_text']:
