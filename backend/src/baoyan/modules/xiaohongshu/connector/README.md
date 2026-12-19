@@ -252,7 +252,7 @@ replay 使用已保存结果检查结构、引用和参考标签一致性。run 
 
 ## 2026-12-02 地域跳转取码兼容补丁
 
-Linux 采集器仍基于固定上游3b352aa075d63cd5ebae546c9fe7d7d9b81fa7c9，叠加仓库`scripts/xhs-patches/`补丁。匿名/explore实际落地rednote.com时，取码流程才回退同一浏览器的国内/ai_chat入口，继续等待实际登录DOM或非空二维码src；20秒总预算，不增加服务端25秒期限。导航/DOM错误返回固定阶段信息，不输出URL、Cookie或二维码。不改变owner进程、数据目录或Cookie读写。
+Linux 采集器仍基于固定上游3b352aa075d63cd5ebae546c9fe7d7d9b81fa7c9，叠加仓库`scripts/xhs-patches/`补丁。匿名/explore实际落地rednote.com时，取码流程才回退同一浏览器的国内/login入口（该页二维码位于 open shadow root，/ai_chat 的二维码在 closed shadow root 无法由页面脚本读取），继续等待实际登录DOM或非空二维码src；20秒总预算，不增加服务端25秒期限。导航/DOM错误返回固定阶段信息，不输出URL、Cookie或二维码。不改变owner进程、数据目录或Cookie读写。
 
 构建：Go 1.27.4，运行`python scripts/build_xhs_collector.py --browser <Chromium路径>`；固定源归档SHA、完整原文校验、幂等补丁、Go模块校验与最终binary SHA均核对。独立workflow `Build reviewed XHS collector`产出`xhs-collector-<commit>`，含Linux程序及receipt.json；不上传源码缓存、会话或二维码。原始login及integration测试快照来自上述Apache-2.0上游，仅用于严格校验/可复现补丁，不替代上游许可证。
 
