@@ -35,8 +35,10 @@ async def inspect():
                         buttons:[...document.querySelectorAll('button,[role="button"],a')].filter(visible).slice(0,12).map(e=>String(e.innerText||'').trim().slice(0,24))
                       };
                     }''')
+                    qr = page.locator('.login-container .qrcode-img')
                     row.update(status=response.status if response else None,final_host=location.hostname,final_path=location.path,
-                               upstream_qr_selector_count=await page.locator('.login-container .qrcode-img').count(),
+                               upstream_qr_selector_count=await qr.count(),
+                               upstream_qr_visible=await qr.first.is_visible() if await qr.count() else False,
                                login_text_count=await page.get_by_text('登录',exact=True).count(),dom=summary)
                     body=(await page.locator('body').inner_text(timeout=3000))[:30000]
                     row['security_gate_text']=any(text in body for text in ('安全验证','人机验证','访问受限'))
