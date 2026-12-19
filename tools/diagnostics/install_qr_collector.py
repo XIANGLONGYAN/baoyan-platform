@@ -99,7 +99,8 @@ def main():
             probe=subprocess.run(['runuser','-u','yanluai','--',str(release/'backend/.venv/bin/python'),'-B','-m','baoyan.modules.xiaohongshu.sessions'],
                                  env=env,capture_output=True,timeout=90)
             if probe.returncode:
-                detail=(probe.stderr or '').strip().splitlines()
+                stderr=probe.stderr.decode('utf-8','replace') if isinstance(probe.stderr,bytes) else (probe.stderr or '')
+                detail=stderr.strip().splitlines()
                 raise RuntimeError('Installed collector browser probe failed'+((': '+detail[-1][-200:]) if detail else ''))
         except Exception as install_error:
             # Restore the known executable on failure. Application manifest remains
