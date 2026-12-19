@@ -11,7 +11,7 @@ import sqlite3
 import subprocess
 import zipfile
 
-EXPECTED='1063b41b73a4da38413b8005e7ae7ddf31ce97d33bfbc8b5fbfbf382ec2a0d1a'
+EXPECTED='20866f661480af0dc81499eb3b384b745edc7edd81af86b7f07e2de7b307a9d1'
 COMMIT='3b352aa075d63cd5ebae546c9fe7d7d9b81fa7c9'
 CURRENT=Path('/srv/yanluai/current')
 INCOMING=Path('/srv/yanluai/incoming')
@@ -58,7 +58,11 @@ def main():
         fcntl.flock(lock,fcntl.LOCK_EX)
         release=CURRENT.resolve()
         if release.parent!=Path('/srv/yanluai/releases'):raise ValueError('Unexpected active release')
-        manifest=json.loads((release/'backend/src/baoyan/modules/xiaohongshu/connector/upstream.json').read_text())
+        reviewed=INCOMING/'collector-qr174-manifest.json'
+        if reviewed.is_symlink():
+            raise ValueError('Reviewed manifest symlink forbidden')
+        manifest_path=reviewed if reviewed.is_file() else release/'backend/src/baoyan/modules/xiaohongshu/connector/upstream.json'
+        manifest=json.loads(manifest_path.read_text())
         artifact=INCOMING/'collector-qr174';receipt=INCOMING/'collector-qr174-receipt.json'
         require_artifact(artifact,receipt,manifest)
         values=dict(line.split('=',1) for line in Path('/etc/yanluai/workbench.env').read_text().splitlines()

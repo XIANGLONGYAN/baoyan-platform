@@ -201,6 +201,7 @@ jobs:
           test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
           [[ "$COLLECTOR_ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]] || { echo 'A numeric collector_artifact_id is required for installation'; exit 1; }
           gh api "repos/XIANGLONGYAN/baoyan-platform/contents/tools/diagnostics/install_qr_collector.py?ref=$OPS_REVISION" --jq .content | base64 -d > /mnt/yanluai-ops/install_qr_collector.py
+          gh api "repos/XIANGLONGYAN/baoyan-platform/contents/backend/src/baoyan/modules/xiaohongshu/connector/upstream.json?ref=$OPS_REVISION" --jq .content | base64 -d > /mnt/yanluai-ops/collector-qr174-manifest.json
           gh api "repos/XIANGLONGYAN/baoyan-platform/actions/artifacts/$COLLECTOR_ARTIFACT_ID/zip" > /mnt/yanluai-ops/collector174.zip
           python - <<'PYCODE'
           import importlib.util
@@ -213,6 +214,7 @@ jobs:
           workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/collector-qr174 /srv/yanluai/incoming/collector-qr174 -i "$YANLUAI_INSTANCE_ID" --force
           workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/collector-qr174-receipt.json /srv/yanluai/incoming/collector-qr174-receipt.json -i "$YANLUAI_INSTANCE_ID" --force
           workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/install_qr_collector.py /srv/yanluai/incoming/install_qr_collector.py -i "$YANLUAI_INSTANCE_ID" --force
+          workbench -P ops -r cn-hongkong upload /mnt/yanluai-ops/collector-qr174-manifest.json /srv/yanluai/incoming/collector-qr174-manifest.json -i "$YANLUAI_INSTANCE_ID" --force
           workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 600 -c 'cd /srv/yanluai/current && backend/.venv/bin/python -B /srv/yanluai/incoming/install_qr_collector.py'
       - name: Verify the exact published PR174 release after a model smoke failure
         if: inputs.operation == 'verify-pr174-live'
