@@ -16,6 +16,7 @@ import (
 )
 
 func TestScanSaveFreshBrowserCheck(t *testing.T) {
+	const pixel = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
 	bin := os.Getenv("XHS_TEST_BROWSER")
 	if bin == "" {
 		t.Skip("isolated Chromium required")
@@ -48,7 +49,7 @@ func TestScanSaveFreshBrowserCheck(t *testing.T) {
 				if strings.Contains(c.Request.Req().Header.Get("Cookie"), "fixture_login=1") {
 					c.Response.SetBody(`<div class="main-container"><div class="user"><div class="link-wrapper"><div class="channel">fixture</div></div></div></div>`)
 				} else {
-					c.Response.SetBody(`<div class="login-container"><img class="qrcode-img" src="fixture"></div>`)
+					c.Response.SetBody(`<div class="login-container"><img class="qrcode-img" src="` + pixel + `"></div>`)
 				}
 				return
 			}
@@ -64,7 +65,7 @@ func TestScanSaveFreshBrowserCheck(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
 	defer cancel()
 	src, logged, e := action.FetchQrcodeImage(ctx)
-	if e != nil || logged || src != "fixture" {
+	if e != nil || logged || src != pixel {
 		t.Fatal("QR failed", e)
 	}
 	if e := b.SetCookies([]*proto.NetworkCookieParam{{Name: "fixture_login", Value: "1", Domain: "www.xiaohongshu.com", Path: "/", Secure: true}}); e != nil {

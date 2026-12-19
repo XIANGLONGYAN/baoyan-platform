@@ -1,4 +1,5 @@
 import hashlib
+import io
 import importlib.util
 import json
 from pathlib import Path
@@ -6,7 +7,7 @@ import tempfile
 import sqlite3
 import subprocess
 import zipfile
-from contextlib import ExitStack
+from contextlib import ExitStack, redirect_stdout
 import unittest
 from unittest.mock import patch
 
@@ -67,8 +68,58 @@ class ArtifactTests(unittest.TestCase):
             with self.assertRaises(ValueError):module.require_artifact(binary,root/'receipt',{})
 
 
+class ProbeTests(unittest.TestCase):
+    def test_exit_codes_only_no_output_and_no_implicit_success(self):
+        cases = [
+            (0, 'probe_process_failed'), (1, 'probe_process_failed'),
+            (124, 'probe_process_timeout'), (-9, 'probe_process_failed'),
+            (126, 'probe_process_failed'), (127, 'probe_process_failed'),
+            (module.PROBE_SUCCESS, None),
+            *((code, name) for name, code in module.PROBE_EXIT.items()),
+        ]
+        self.assertNotIn(module.PROBE_SUCCESS, module.PROBE_EXIT.values())
+        self.assertEqual(len(set(module.PROBE_EXIT.values())), len(module.PROBE_EXIT))
+        for code, stage in cases:
+            with self.subTest(exit=code):
+                fake = subprocess.CompletedProcess([], code, b'private-marker', b'private-marker')
+                with patch.object(module.subprocess, 'run', return_value=fake) as run:
+                    if stage is None:
+                        module._check_browser(Path('/fixture'))
+                    else:
+                        with self.assertRaises(RuntimeError) as raised:
+                            module._check_browser(Path('/fixture'))
+                        self.assertEqual(str(raised.exception), 'Installed collector browser probe failed [' + stage + ']')
+                    run.assert_called_once()
+                    args, kwargs = run.call_args
+                    self.assertEqual(args[0][-5:], ['/fixture/backend/.venv/bin/python', '-I', '-B', '-', '--browser-probe'])
+                    self.assertEqual(args[0][3:7], ['runuser', '-u', 'yanluai', '--'])
+                    self.assertEqual(kwargs['input'], Path(module.__file__).read_bytes())
+                    self.assertEqual(kwargs['stdout'], subprocess.DEVNULL)
+                    self.assertEqual(kwargs['stderr'], subprocess.DEVNULL)
+                    self.assertEqual(kwargs['env']['XHS_SESSION_SOCKET'], '/run/yanluai-xhs-sessions/service.sock')
+
+    def test_process_timeout_never_exposes_output(self):
+        problem = subprocess.TimeoutExpired('fixture', 90, output=b'private-marker', stderr=b'private-marker')
+        with patch.object(module.subprocess, 'run', side_effect=problem):
+            with self.assertRaises(RuntimeError) as raised:
+                module._check_browser(Path('/fixture'))
+        self.assertEqual(str(raised.exception), 'Installed collector browser probe failed [probe_process_timeout]')
+
+    def test_one_active_service_cannot_mask_a_failed_sibling(self):
+        for unit in module.SERVICES:
+            def check(args, timeout=60):
+                if args[:2] == ['systemctl', 'is-active']:
+                    self.assertEqual(len(args), 4)
+                    if args[-1] == unit:
+                        raise RuntimeError('inactive')
+            with self.subTest(unit=unit), patch.object(module, 'execute', side_effect=check):
+                with self.assertRaisesRegex(RuntimeError, 'inactive'):
+                    module._restart_services()
+
+
 class RollbackTests(unittest.TestCase):
-    def exercise_restart_failure(self, failure, rollback_fails=False, probe_fails=False):
+    def exercise_install(self, failure=None, rollback_fails=False, probe_fails=False, probe_code=1,
+                         inactive_after_restore=False, bad_restore=False, inactive_after_probe=False):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder)
             def mapped(value):
@@ -83,7 +134,9 @@ class RollbackTests(unittest.TestCase):
             artifact=incoming/'collector-qr174';artifact.write_bytes(b'new')
             (incoming/'collector-qr174-receipt.json').write_text(json.dumps({'binary_sha256':expected,'upstream_commit':module.COMMIT,'platform':'linux-amd64'}))
             manifest=release/'backend/src/baoyan/modules/xiaohongshu/connector/upstream.json';manifest.parent.mkdir(parents=True)
-            manifest.write_text(json.dumps({'assets':{'linux-amd64':{'sha256':expected}}}))
+            old_manifest=json.dumps({'assets':{'linux-amd64':{'sha256':hashlib.sha256(b'old').hexdigest()}}})
+            manifest.write_text(old_manifest)
+            (incoming/'collector-qr174-manifest.json').write_text(json.dumps({'assets':{'linux-amd64':{'sha256':expected}}}))
             env=mapped('/etc/yanluai/workbench.env');env.parent.mkdir(parents=True)
             data=mapped('/var/lib/yanluai/xhs-app');data.mkdir(parents=True);env.write_text('XHS_APP_DATA_DIR='+str(data))
             db=sqlite3.connect(data/'tasks.sqlite3');db.execute('CREATE TABLE research_tasks(status TEXT)');db.close()
@@ -93,16 +146,28 @@ class RollbackTests(unittest.TestCase):
                 return original_open(mapped(path) if str(path).startswith('/run/') else path,*args,**kwargs)
             current=unittest.mock.Mock();current.resolve.return_value=release
             restarts=[]
+            verified=[]
             def execute(args,timeout=60):
                 if args[:2]==['systemctl','restart']:
                     restarts.append((list(args),binary.read_bytes()))
-                    if len(restarts)==1 and not probe_fails:raise failure
+                    if len(restarts)==1 and failure is not None and not probe_fails and not inactive_after_probe:raise failure
                     if rollback_fails:raise RuntimeError('second restart failed')
                     return ''
-                if args[:2]==['systemctl','is-active']:return ''
+                if args[:2]==['systemctl','is-active']:
+                    verified.append((binary.read_bytes(), args[-1]))
+                    if inactive_after_probe and len(restarts)==1 and len(verified)>len(module.SERVICES) and args[-1]=='yanluai-xhs-mcp':
+                        raise failure
+                    if inactive_after_restore and len(restarts)==2 and args[-1]=='yanluai-worker':
+                        raise RuntimeError('inactive after restore')
+                    return ''
                 raise AssertionError('Unexpected external command')
             def run(args,**kwargs):
-                return unittest.mock.Mock(returncode=1 if probe_fails else 0,stderr='RuntimeError: probe stub failed\n' if probe_fails else '')
+                return unittest.mock.Mock(returncode=probe_code if probe_fails else module.PROBE_SUCCESS,stderr='private-marker')
+            original_digest=module.digest
+            def digest(path):
+                if bad_restore and path==binary and len(restarts)==1 and path.read_bytes()==b'old':
+                    return 'mismatch'
+                return original_digest(path)
             with ExitStack() as stack:
                 for name,value in {'Path':mapped,'CURRENT':current,'INCOMING':incoming,'BINARY':binary,'EXPECTED':expected,'execute':execute}.items():
                     stack.enter_context(patch.object(module,name,value))
@@ -110,28 +175,71 @@ class RollbackTests(unittest.TestCase):
                 stack.enter_context(patch.object(module.os,'geteuid',return_value=0))
                 stack.enter_context(patch.object(module.os,'chown'))
                 stack.enter_context(patch.object(module.os,'umask'))
+                stack.enter_context(patch.object(module,'digest',digest))
                 stack.enter_context(patch.object(module.pwd,'getpwnam',return_value=unittest.mock.Mock(pw_uid=1,pw_gid=1)))
-                if probe_fails:stack.enter_context(patch.object(module.subprocess,'run',side_effect=run))
+                probe=stack.enter_context(patch.object(module.subprocess,'run',side_effect=run))
+                if failure is None and not probe_fails:
+                    stream=io.StringIO()
+                    with redirect_stdout(stream):
+                        module.main()
+                    record=json.loads(stream.getvalue())
+                    self.assertTrue(record['installed'])
+                    self.assertEqual(record['browser_probe'],'passed')
+                    self.assertEqual(record['binary_sha256'],expected)
+                    self.assertFalse(record['real_user_session_modified'])
+                    self.assertEqual(binary.read_bytes(),b'new')
+                    self.assertEqual(manifest.read_text(),old_manifest)
+                    self.assertEqual(len(restarts),1)
+                    self.assertEqual(verified,[(b'new', unit) for unit in module.SERVICES]*2)
+                    probe.assert_called_once()
+                    return
                 with self.assertRaises(Exception) as raised:module.main()
+                if inactive_after_probe:probe.assert_called_once()
             self.assertEqual(binary.read_bytes(),b'old')
+            self.assertEqual(manifest.read_text(),old_manifest)
+            self.assertNotIn('private-marker',str(raised.exception))
+            if bad_restore:
+                self.assertIn('rollback failed', str(raised.exception))
+                return
             self.assertEqual(len(restarts),2)
             self.assertEqual(restarts[0][1],b'new')
             self.assertEqual(restarts[-1][1],b'old')
             self.assertEqual(restarts[-1][0],['systemctl','restart','yanluai-xhs-sessions','yanluai-xhs-mcp'])
-            if rollback_fails:self.assertIn('rollback failed',str(raised.exception))
-            elif probe_fails:self.assertIn('browser probe failed',str(raised.exception))
+            if rollback_fails or inactive_after_restore:
+                self.assertIn('rollback failed',str(raised.exception))
+                return
+            self.assertIn('rollback verified',raised.exception.__notes__[0])
+            self.assertEqual([unit for body,unit in verified if body==b'old'],list(module.SERVICES))
+            if probe_fails:
+                self.assertIn('browser probe failed',str(raised.exception))
+                self.assertEqual([unit for body,unit in verified if body==b'new'],list(module.SERVICES))
             else:self.assertIs(raised.exception,failure)
 
+    def test_reviewed_manifest_can_install_before_the_application_update(self):
+        self.exercise_install()
+
     def test_probe_failure_after_install_restores_binary_and_reloads_both_units(self):
-        self.exercise_restart_failure(RuntimeError('unused'),probe_fails=True)
+        self.exercise_install(probe_fails=True)
+
+    def test_shared_service_exiting_during_browser_probe_rolls_back_without_a_second_probe(self):
+        self.exercise_install(RuntimeError('shared unit stopped'),inactive_after_probe=True)
+
+    def test_exact_probe_stage_and_timeout_each_trigger_restore(self):
+        for code in [module.PROBE_EXIT['login_domestic_dom_timeout'], 124, 0]:
+            with self.subTest(code=code):
+                self.exercise_install(probe_fails=True,probe_code=code)
+
+    def test_wrong_digest_or_partly_active_restore_never_counts_as_recovered(self):
+        self.exercise_install(RuntimeError('restart failed'),bad_restore=True)
+        self.exercise_install(RuntimeError('restart failed'),inactive_after_restore=True)
 
     def test_partial_restart_failure_reloads_both_units_after_restore(self):
-        self.exercise_restart_failure(RuntimeError('partial restart failure'))
+        self.exercise_install(RuntimeError('partial restart failure'))
 
     def test_partial_restart_timeout_reloads_both_units_after_restore(self):
-        self.exercise_restart_failure(subprocess.TimeoutExpired('systemctl',60))
+        self.exercise_install(subprocess.TimeoutExpired('systemctl',60))
 
     def test_rollback_restart_failure_is_explicit(self):
-        self.exercise_restart_failure(RuntimeError('partial restart failure'),rollback_fails=True)
+        self.exercise_install(RuntimeError('partial restart failure'),rollback_fails=True)
 
 if __name__=='__main__':unittest.main()

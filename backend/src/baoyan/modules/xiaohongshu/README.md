@@ -360,6 +360,8 @@ MODEL_THINKING留空时不发送thinking字段；enabled/disabled仅适用于支
 
 ### 工作台个人采集会话
 
+部署使用独立测试身份进行一次真实浏览器登录检查。明确返回已登录或未登录均可通过。当前页面无法确认状态时保留失败，由管理员按[发布探针交接](../../../../../docs/reports/xhs-qr-navigation.md)中的固定阶段排查，避免请求真实用户重复扫码。该诊断不改变用户接口。
+
 供应服务将脱敏的 `xhs_session` JSON 事件写入服务日志，管理员可按服务内随机 `request_id` 串联阶段和 `elapsed_ms`：`acquire` 为实例租用，`collector_ready` 为最多 8 秒的回环端口就绪检查，`qr_lock` 为同实例二维码互斥等待，`mcp_connect` 与 `qr_fetch` 共用原有 25 秒取码时限，`qr_encode` 为返回图像编码，`response` 为回复工作台，`lease_release` 为等待调用结束。`qr_cache` 表示复用有效码，不能当作新取码。失败只记录固定异常类别，不输出异常原文、用户身份、端口、令牌、Cookie 或二维码；该日志不改变接口、超时、登录状态及扫码行为。
 
 普通发布不会重启已运行的个人供应进程。诊断代码发布后，由管理员在合适的操作窗口执行 `sudo systemctl restart yanluai-xhs-sessions`，确认服务为 active，再按本轮复测的实际时间范围使用 `journalctl -u yanluai-xhs-sessions --since '<开始时间>' --until '<结束时间>'` 回读 `xhs_session` 阶段事件；无需重新启用个人服务，本改动也不自动重启服务。

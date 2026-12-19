@@ -37,7 +37,24 @@ def patch_service(root, overlay):
     end=snapshot.index(b'// PublishContent ',start)
     target=snapshot[:start]+(overlay/'wait_scan.go.txt').read_bytes()+snapshot[end:]
     entry = b'func (s *XiaohongshuService) CheckLoginStatus(ctx context.Context) (*LoginStatusResponse, error) {'
-    target = target.replace(entry, entry + b'\n\tscanID := scanAtCheckStart()')
+    # This status check owns the whole browser. A separate Page.close waits
+    # for beforeunload and can stall the return of an already known state.
+    opening = entry + b'\n\tb := newBrowser()\n\tdefer b.Close()\n\n\tpage := b.NewPage()\n\tdefer page.Close()'
+    if target.count(opening) != 1:
+        raise ValueError('Unsupported login status initialization')
+    target = target.replace(opening, entry + b'''
+	scanID := scanAtCheckStart()
+	b, err := loginResource(newBrowser, browserStartFailed)
+	if err != nil {
+		emitScan(scanID, "checked", "error")
+		return nil, err
+	}
+	defer b.Close()
+	page, err := loginResource(b.NewPage, pageOpenFailed)
+	if err != nil {
+		emitScan(scanID, "checked", "error")
+		return nil, err
+	}''')
     target=target.replace(b'isLoggedIn, err := loginAction.CheckLoginStatus(ctx)', b'isLoggedIn, err := loginAction.CheckLoginStatus(ctx)\n\tif err != nil { emitScan(scanID, "checked", "error") } else if isLoggedIn { emitScan(scanID, "checked", "logged_in") } else { emitScan(scanID, "checked", "not_logged_in") }')
     path=root/'service.go'
     if path.read_bytes() not in (snapshot,target):raise ValueError('Unsupported upstream service source')

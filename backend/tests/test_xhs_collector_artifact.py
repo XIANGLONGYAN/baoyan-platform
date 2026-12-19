@@ -45,6 +45,12 @@ def test_patch_is_complete_and_rejects_drift(tmp_path):
     (tmp_path/'login_qrcode_integration_test.go').write_bytes((fixtures/'integration-original.go.txt').read_bytes())
     patch.apply(tmp_path);first=login.read_bytes();patch.apply(tmp_path)
     assert login.read_bytes()==first
+    # A check owns a private browser. Waiting on an individual tab first can
+    # block forever on beforeunload even once the login decision has returned.
+    service_source = (tmp_path/'service.go').read_bytes()
+    status = service_source.split(b') CheckLoginStatus(', 1)[1].split(b') GetLoginQrcode(', 1)[0]
+    assert status.count(b'defer b.Close()') == 1
+    assert b'page.Close()' not in status
     assert b'require.Panics' not in (tmp_path/'login_qrcode_integration_test.go').read_bytes()
     login.write_bytes(first.replace(b'WaitForLogin',b'UnexpectedChange'))
     with pytest.raises(ValueError):patch.apply(tmp_path)

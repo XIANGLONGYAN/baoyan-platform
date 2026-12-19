@@ -1,6 +1,25 @@
 package main
 
-import "context"
+import (
+	"context"
+	"errors"
+)
+
+const (
+	browserStartFailed = "login_browser_start_failed"
+	pageOpenFailed     = "login_page_open_failed"
+)
+
+// The pinned upstream uses MustLaunch / MustPage. Confine recovery to those
+// two constructors so panic text cannot reach a check_login_status response.
+func loginResource[T any](open func() T, stage string) (resource T, err error) {
+	defer func() {
+		if recover() != nil {
+			err = errors.New(stage)
+		}
+	}()
+	return open(), nil
+}
 
 func (s *XiaohongshuService) observeScan(ctx context.Context, seq uint64, scan string, wait func(context.Context) string, save func() error) {
 	outcome := wait(ctx)
