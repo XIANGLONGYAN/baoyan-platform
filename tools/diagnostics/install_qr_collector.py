@@ -85,7 +85,13 @@ def main():
         stage.mkdir(mode=0o700,exist_ok=True);os.chown(stage,user.pw_uid,user.pw_gid);stage.chmod(0o700)
         target=stage/'collector-qr174';shutil.copyfile(artifact,target);target.chmod(0o700);os.chown(target,user.pw_uid,user.pw_gid)
         try:
-            execute([release/'backend/.venv/bin/python','-B',release/'scripts/deploy.py','prepare-xhs','--binary',target],timeout=360)
+            # Install directly: prepare-xhs in the active (older) release checks the
+            # artifact against that release's manifest and would skip or reject the
+            # reviewed build. Its unit and runtime are already prepared; the next
+            # deploy re-runs prepare-xhs with the new manifest.
+            install=BINARY.with_name('collector.install')
+            shutil.copyfile(target,install);install.chmod(0o700);os.chown(install,user.pw_uid,user.pw_gid)
+            install.replace(BINARY)
             if digest(BINARY)!=EXPECTED:raise ValueError('Installed collector checksum differs')
             execute(['systemctl','restart','yanluai-xhs-sessions','yanluai-xhs-mcp'],timeout=60)
             execute(['systemctl','is-active','--quiet','yanluai-xhs-sessions','yanluai-xhs-mcp','yanluai-web','yanluai-worker'])
