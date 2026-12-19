@@ -32,7 +32,7 @@ concurrency:
 
 jobs:
   inspect:
-    if: github.repository == 'XIANGLONGYAN/baoyan-platform' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/xhs-page-login-diag')
+    if: github.repository == 'XIANGLONGYAN/baoyan-platform' && (github.ref == 'refs/heads/main')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     concurrency:
