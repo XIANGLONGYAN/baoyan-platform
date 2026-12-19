@@ -7,12 +7,12 @@ import argparse
 COMMIT = '3b352aa075d63cd5ebae546c9fe7d7d9b81fa7c9'
 LOGIN_SHA256 = 'fef57955185e9770e75a0a84bc8cab0064e56122c05d8881b342f74b49800bd8'
 REPLACEMENT = '''func (a *LoginAction) FetchQrcodeImage(ctx context.Context) (string, bool, error) {
-	return a.fetchRegionalQrcode(ctx, "https://www.xiaohongshu.com/explore", "https://www.xiaohongshu.com/ai_chat", "rednote.com")
+	return a.fetchRegionalQrcode(ctx, "https://www.xiaohongshu.com/explore", "https://www.xiaohongshu.com/login", "rednote.com")
 }
 '''
 
 CHECK_REPLACEMENT = '''func (a *LoginAction) CheckLoginStatus(ctx context.Context) (bool, error) {
-	return a.checkRegionalLoginStatus(ctx, "https://www.xiaohongshu.com/explore", "https://www.xiaohongshu.com/ai_chat", "rednote.com")
+	return a.checkRegionalLoginStatus(ctx, "https://www.xiaohongshu.com/explore", "https://www.xiaohongshu.com/login", "rednote.com")
 }
 
 '''

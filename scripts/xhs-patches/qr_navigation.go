@@ -137,7 +137,7 @@ func (a *LoginAction) WaitForLoginResult(ctx context.Context) string {
 				return "detection_failed"
 			}
 			returned = true
-			if err := navigateRegionalLogin(pp, "https://www.xiaohongshu.com/ai_chat", "https://www.xiaohongshu.com/ai_chat", "rednote.com"); err != nil {
+			if err := navigateRegionalLogin(pp, "https://www.xiaohongshu.com/login", "https://www.xiaohongshu.com/login", "rednote.com"); err != nil {
 				if ctx.Err() != nil {
 					return "timed_out"
 				}

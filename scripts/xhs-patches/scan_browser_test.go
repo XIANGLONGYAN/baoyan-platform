@@ -44,7 +44,7 @@ func TestScanSaveFreshBrowserCheck(t *testing.T) {
 				c.Response.SetBody("")
 				return
 			}
-			if url.Host == "www.xiaohongshu.com" && url.Path == "/ai_chat" {
+			if url.Host == "www.xiaohongshu.com" && url.Path == "/login" {
 				if strings.Contains(c.Request.Req().Header.Get("Cookie"), "fixture_login=1") {
 					c.Response.SetBody(`<div class="main-container"><div class="user"><div class="link-wrapper"><div class="channel">fixture</div></div></div></div>`)
 				} else {

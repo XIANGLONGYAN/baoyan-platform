@@ -117,7 +117,7 @@ func TestRegionalLoginStatus(t *testing.T) {
 				if tc.regional && address.Host == "www.xiaohongshu.com" && address.Path == "/explore" {
 					redirect = "https://rednote.com/"
 				}
-				if address.Host == "www.xiaohongshu.com" && address.Path == "/ai_chat" {
+				if address.Host == "www.xiaohongshu.com" && address.Path == "/login" {
 					redirect = tc.destination
 				}
 				if redirect != "" {
