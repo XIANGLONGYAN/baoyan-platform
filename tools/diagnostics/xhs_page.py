@@ -28,7 +28,13 @@ async def inspect():
                     summary=await page.evaluate('''() => {
                       const visible=el=>{if(!el)return false;if(!Array.from(el.getClientRects()).some(r=>r.width>0&&r.height>0))return false;for(let n=el;n;n=n.parentElement){const s=getComputedStyle(n);if(s.display==='none'||s.visibility==='hidden'||s.visibility==='collapse'||s.opacity==='0')return false}return true};
                       const info=el=>{const i=el||{};return {tag:i.tagName||'',cls:String(i.className||'').slice(0,80),vis:visible(el),src:(i.getAttribute&&i.getAttribute('src')||'').slice(0,24)}};
+                      const deepVisible=el=>{if(!el||!Array.from(el.getClientRects()).some(r=>r.width>0&&r.height>0))return false;for(let n=el;n;n=n.parentElement||(n.getRootNode&&n.getRootNode().host)){const s=getComputedStyle(n);if(s.display==='none'||s.visibility==='hidden'||s.visibility==='collapse'||s.opacity==='0')return false}return true};
+                      const deepAll=(root,selector)=>{let found=Array.from(root.querySelectorAll(selector));for(const element of root.querySelectorAll('*')){if(element.shadowRoot)found=found.concat(deepAll(element.shadowRoot,selector))}return found};
+                      const deepQr=deepAll(document,'.login-container .qrcode-img');
                       return {
+                        deep_qr_count:deepQr.length,
+                        deep_qr_visible:deepQr.filter(deepVisible).length,
+                        deep_qr_visible_src:deepQr.some(e=>deepVisible(e)&&(e.getAttribute('src')||'')!==''),
                         qr_candidates:[...document.querySelectorAll('[class*="qrcode"],[class*="qrcode" i],[class*="qr" i],img[src*="qr"]')].slice(0,10).map(info),
                         login_candidates:[...document.querySelectorAll('[class*="login" i],[id*="login" i]')].slice(0,12).map(info),
                         imgs:[...document.querySelectorAll('img')].slice(0,8).map(info),
@@ -36,10 +42,14 @@ async def inspect():
                       };
                     }''')
                     qr = page.locator('.login-container .qrcode-img')
+                    qr_count=await qr.count()
                     row.update(status=response.status if response else None,final_host=location.hostname,final_path=location.path,
-                               upstream_qr_selector_count=await qr.count(),
-                               upstream_qr_visible=await qr.first.is_visible() if await qr.count() else False,
+                               upstream_qr_selector_count=qr_count,
+                               upstream_qr_visible=await qr.first.is_visible() if qr_count else False,
                                login_text_count=await page.get_by_text('登录',exact=True).count(),dom=summary)
+                    if qr_count:
+                        row['upstream_qr_chain']=await qr.first.evaluate('''el=>{const out=[];let n=el;while(n){const s=getComputedStyle(n);out.push({tag:n.tagName,cls:String(n.className||'').slice(0,60),display:s.display,vis:s.visibility,opacity:s.opacity,rects:Array.from(n.getClientRects()).filter(r=>r.width>0&&r.height>0).length});n=n.parentElement||(n.getRootNode&&n.getRootNode().host)}return out.slice(0,8)}''')
+                        row['upstream_qr_src_present']=await qr.first.evaluate('el=>(el.getAttribute(\'src\')||\'\')!==\'\'')
                     body=(await page.locator('body').inner_text(timeout=3000))[:30000]
                     row['security_gate_text']=any(text in body for text in ('安全验证','人机验证','访问受限'))
                     if row['upstream_qr_selector_count']==0 and row['login_text_count'] and not row['security_gate_text']:
