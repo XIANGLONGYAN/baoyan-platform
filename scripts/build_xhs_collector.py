@@ -50,7 +50,7 @@ def main():
     digest = hashlib.sha256(binary.read_bytes()).hexdigest()
     manifest = json.loads((ROOT/'backend/src/baoyan/modules/xiaohongshu/connector/upstream.json').read_text())
     if digest != manifest['assets']['linux-amd64']['sha256']:
-        raise ValueError('Built collector differs from reviewed binary checksum')
+        raise ValueError(f'Built collector differs from reviewed binary checksum: {digest}')
     (output/'receipt.json').write_text(json.dumps({'upstream_commit':COMMIT, 'go':version,
         'source_sha256':SOURCE_SHA256, 'binary_sha256':digest, 'platform':'linux-amd64',
         'patched_login_sha256':hashlib.sha256((source/'xiaohongshu/login.go').read_bytes()).hexdigest(),
