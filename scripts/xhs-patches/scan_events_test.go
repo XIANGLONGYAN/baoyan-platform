@@ -11,6 +11,31 @@ import (
 	"time"
 )
 
+func TestScanStatusResourceFailureWithholdsPanic(t *testing.T) {
+	for _, stage := range []string{browserStartFailed, pageOpenFailed} {
+		value, err := loginResource(func() int { panic("synthetic private marker") }, stage)
+		if value != 0 || err == nil || err.Error() != stage {
+			t.Fatal("login initialization did not return the fixed stage")
+		}
+	}
+}
+
+func TestScanBrowserStartupFailureReachesMCP(t *testing.T) {
+	if runtime.GOOS != "linux" {
+		t.Skip("exercise Linux user cache resolution")
+	}
+	resetScan(t)
+	// No cache directory means EnsureBrowser fails before any download.
+	t.Setenv("XDG_CACHE_HOME", "")
+	t.Setenv("HOME", "")
+	server := &AppServer{xiaohongshuService: NewXiaohongshuService()}
+	result := server.handleCheckLoginStatus(t.Context())
+	if !result.IsError || len(result.Content) != 1 || result.Content[0].Type != "text" ||
+		result.Content[0].Text != "检查登录状态失败: login_browser_start_failed" {
+		t.Fatal("unexpected login status MCP error")
+	}
+}
+
 func resetScan(t *testing.T) {
 	t.Helper()
 	t.Chdir(t.TempDir())

@@ -2,160 +2,214 @@ package xiaohongshu
 
 import (
 	"context"
-	"fmt"
-	"net/url"
+	"errors"
 	"time"
 
 	"github.com/go-rod/rod"
+	"github.com/go-rod/rod/lib/cdp"
 )
 
-// Only an observed regional redirect selects the alternative domestic entry.
-// No cookies or browser contexts are changed by this compatibility path.
+// Observe the current document and the two positive signals in the same
+// evaluation. Never return a URL, account name or image to a status check.
+func readLoginPage(pp *rod.Page, entry, regionalHost string, needImage bool) (string, string, error) {
+	snapshot, err := pp.Eval(loginDOM, entry, regionalHost, needImage)
+	if err != nil {
+		return "", "", err
+	}
+	return snapshot.Value.Get("state").Str(), snapshot.Value.Get("src").Str(), nil
+}
+
 func (a *LoginAction) fetchRegionalQrcode(ctx context.Context, start, fallback, regionalHost string) (string, bool, error) {
+	return a.observeLogin(ctx, start, fallback, regionalHost, true)
+}
+
+func (a *LoginAction) checkRegionalLoginStatus(ctx context.Context, start, fallback, regionalHost string) (bool, error) {
+	_, logged, err := a.observeLogin(ctx, start, fallback, regionalHost, false)
+	return logged, err
+}
+
+// Keep one bounded request and one optional domestic hop. An unrelated
+// subresource can hold window.load forever, even on a redirect landing.
+// The stage codes are the complete public error vocabulary of this path.
+func (a *LoginAction) observeLogin(ctx context.Context, start, fallback, regionalHost string, needImage bool) (string, bool, error) {
 	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
 	defer cancel()
 	pp := a.page.Context(ctx)
-	if err := navigateRegionalLogin(pp, start, fallback, regionalHost); err != nil {
-		return "", false, err
+	if err := pp.Navigate(start); err != nil {
+		return "", false, errors.New("login_initial_navigation_failed")
 	}
 	ticker := time.NewTicker(100 * time.Millisecond)
 	defer ticker.Stop()
+	returned := false
+	last := "login_initial_document_timeout"
+	var signal, image string
+	since := time.Now()
 	for {
-		state, err := pp.Eval(loginDOM)
-		if err != nil {
-			return "", false, fmt.Errorf("qrcode DOM inspection failed")
+		state, src, err := readLoginPage(pp, start, regionalHost, needImage)
+		if ctx.Err() != nil {
+			return "", false, errors.New(last)
 		}
-		if state.Value.Get("logged").Bool() {
-			return "", true, nil
+		if state != signal || src != image {
+			signal, image, since = state, src, time.Now()
 		}
-		if src := state.Value.Get("src").Str(); src != "" {
-			return src, false, nil
+		switch {
+		case err != nil:
+			// The old JS context can disappear during a client-side redirect.
+			last = "login_dom_inspection_failed"
+			if errors.Is(err, cdp.ErrSessionNotFound) || time.Since(since) >= time.Second {
+				return "", false, errors.New(last)
+			}
+		case state == "regional":
+			if returned {
+				return "", false, errors.New("login_regional_redirect_repeated")
+			}
+			returned = true
+			if err := pp.Navigate(fallback); err != nil {
+				return "", false, errors.New("login_domestic_navigation_failed")
+			}
+			signal, image = "", ""
+			since = time.Now()
+			last = "login_domestic_document_timeout"
+			continue
+		case state == "foreign":
+			return "", false, errors.New("login_unexpected_origin")
+		case state == "logged" || (state == "qr" && (!needImage || src != "")):
+			// A placeholder or account menu can vanish as the application
+			// hydrates. Wait for a stable signal, not the page load event.
+			if time.Since(since) >= 300*time.Millisecond {
+				return src, state == "logged", nil
+			}
+			last = "login_signal_unstable"
+		case state == "ambiguous":
+			last = "login_signals_conflict"
+		case state == "hidden":
+			last = "login_qr_hidden"
+		case state == "empty":
+			last = "login_qr_source_missing"
+		case state == "loading":
+			if returned {
+				last = "login_domestic_document_timeout"
+			} else {
+				last = "login_initial_document_timeout"
+			}
+		case returned:
+			last = "login_domestic_dom_timeout"
+		default:
+			last = "login_initial_dom_timeout"
 		}
 		select {
 		case <-ctx.Done():
-			return "", false, fmt.Errorf("qrcode DOM unavailable before deadline")
+			return "", false, errors.New(last)
 		case <-ticker.C:
 		}
 	}
 }
 
-// The same navigation policy is used for QR extraction and fresh login checks.
-func navigateRegionalLogin(pp *rod.Page, start, fallback, regionalHost string) error {
-	if err := pp.Navigate(start); err != nil {
-		return fmt.Errorf("login initial navigation failed")
-	}
-	if err := pp.WaitLoad(); err != nil {
-		return fmt.Errorf("login initial load failed")
-	}
-	info, err := pp.Info()
-	if err != nil {
-		return fmt.Errorf("login landing inspection failed")
-	}
-	landing, err := url.Parse(info.URL)
-	if err != nil {
-		return fmt.Errorf("login landing URL invalid")
-	}
-	if landing.Hostname() == regionalHost || landing.Hostname() == "www."+regionalHost {
-		if err := pp.Navigate(fallback); err != nil {
-			return fmt.Errorf("login domestic navigation failed")
+// querySelectorAll(".outer .inner") within each open root misses a pair
+// spanning two roots. Match the leaf and check its composed ancestors. Never
+// enter closed roots or consult the DOM of a foreign landing.
+const loginDOM = `(entry, regionalHost, needImage) => {
+	const target = new URL(entry);
+	const sameHost = host => location.hostname === host || location.hostname === 'www.' + host;
+	if (location.href === 'about:blank') return {state:'loading'};
+	if (location.protocol !== target.protocol || location.port !== target.port) return {state:'foreign'};
+	if (sameHost(regionalHost)) return {state:'regional'};
+	if (!sameHost(target.hostname.replace(/^www\./, ''))) return {state:'foreign'};
+	if (document.readyState === 'loading') return {state:'loading'};
+	const parent = n => n.parentElement || n.getRootNode().host;
+	const matches = (leaf, ancestors) => {
+		let i = 0;
+		for (let p = parent(leaf); p; p = parent(p)) {
+			if (!p.matches(ancestors[i])) continue;
+			i++;
+			if (i === ancestors.length) return true;
 		}
-		if err := pp.WaitLoad(); err != nil {
-			return fmt.Errorf("login domestic load failed")
+		return false;
+	};
+	const visible = el => {
+		if (!Array.from(el.getClientRects()).some(r => r.width > 0 && r.height > 0)) return false;
+		for (let node = el; node; node = parent(node)) {
+			const style = getComputedStyle(node);
+			if (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse' || style.opacity === '0') return false;
 		}
-		info, err = pp.Info()
-		if err != nil {
-			return fmt.Errorf("login domestic inspection failed")
+		return true;
+	};
+	// A status check needs only a visible marker. Extraction must skip
+	// placeholders that the pinned image/png MCP response cannot carry.
+	const usable = src => {
+		if (!needImage) return !!src.trim();
+		const data = src.replace(/^data:image\/png;base64,/, '');
+		if (data.length > 750000 || data.length % 4 || /\s/.test(data)) return false;
+		try {
+			return atob(data).startsWith('\x89PNG\r\n\x1a\n');
+		} catch {
+			return false;
 		}
-		landing, err = url.Parse(info.URL)
-		if err != nil {
-			return fmt.Errorf("login domestic URL invalid")
+	};
+	let logged = false, seen = false, shown = false, image = null;
+	const roots = [document];
+	for (const root of roots) {
+		for (const n of root.querySelectorAll('*')) {
+			if (n.shadowRoot) roots.push(n.shadowRoot);
+			if (!logged && n.classList.contains('channel') && matches(n, ['.link-wrapper', '.user', '.main-container']) && visible(n)) logged = true;
+			if (!n.classList.contains('qrcode-img') || !matches(n, ['.login-container'])) continue;
+			seen = true;
+			if (!visible(n)) continue;
+			shown = true;
+			if (!image && usable(n.getAttribute('src') || '')) image = n;
 		}
 	}
-	expected, err := url.Parse(start)
-	if err != nil {
-		return fmt.Errorf("login entry URL invalid")
-	}
-	host, want := landing.Hostname(), expected.Hostname()
-	if host != want && host != "www."+want && "www."+host != want {
-		return fmt.Errorf("login domestic page unavailable")
-	}
-	return nil
-}
-
-func (a *LoginAction) checkRegionalLoginStatus(ctx context.Context, start, fallback, regionalHost string) (bool, error) {
-	_, logged, err := a.fetchRegionalQrcode(ctx, start, fallback, regionalHost)
-	if err != nil {
-		return false, fmt.Errorf("login status could not be determined")
-	}
-	return logged, nil
-}
-
-const loginDOM = `() => {
-			const visible = element => {
-				if (!element || !Array.from(element.getClientRects()).some(r => r.width > 0 && r.height > 0)) return false;
-				for (let node = element; node; node = node.parentElement || (node.getRootNode && node.getRootNode().host)) {
-					const style = getComputedStyle(node);
-					if (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse' || style.opacity === '0') return false;
-				}
-				return true;
-			};
-			const deepAll = (root, selector) => {
-				let found = Array.from(root.querySelectorAll(selector));
-				for (const element of root.querySelectorAll('*')) {
-					if (element.shadowRoot) found = found.concat(deepAll(element.shadowRoot, selector));
-				}
-				return found;
-			};
-			if (deepAll(document, '.main-container .user .link-wrapper .channel').some(visible)) return {logged:true, src:''};
-			const image = deepAll(document, '.login-container .qrcode-img').find(visible);
-			return {logged:false, src:image ? (image.getAttribute('src') || '') : ''};
-		}`
+	if (logged) return {state:shown ? 'ambiguous' : 'logged'};
+	if (image) return {state:'qr', src:needImage ? image.getAttribute('src') : ''};
+	return {state:shown ? 'empty' : seen ? 'hidden' : 'unknown'};
+}`
 
 func (a *LoginAction) WaitForLoginResult(ctx context.Context) string {
+	const domestic = "https://www.xiaohongshu.com/login"
 	pp := a.page.Context(ctx)
 	ticker := time.NewTicker(100 * time.Millisecond)
 	defer ticker.Stop()
-	var stable time.Time
+	var stable, failedSince time.Time
 	returned := false
 	for {
 		if ctx.Err() != nil {
 			return "timed_out"
 		}
-		info, err := pp.Info()
-		if err != nil {
+		state, _, err := readLoginPage(pp, domestic, "rednote.com", false)
+		if err == nil {
+			failedSince = time.Time{}
+		}
+		switch {
+		case err != nil:
 			if ctx.Err() != nil {
 				return "timed_out"
 			}
-			return "detection_failed"
-		}
-		u, err := url.Parse(info.URL)
-		if err != nil {
-			return "detection_failed"
-		}
-		if u.Hostname() == "rednote.com" || u.Hostname() == "www.rednote.com" {
-			if returned {
+			if failedSince.IsZero() {
+				failedSince = time.Now()
+			}
+			if errors.Is(err, cdp.ErrSessionNotFound) || time.Since(failedSince) >= time.Second {
 				return "detection_failed"
 			}
-			returned = true
-			if err := navigateRegionalLogin(pp, "https://www.xiaohongshu.com/login", "https://www.xiaohongshu.com/login", "rednote.com"); err != nil {
+			stable = time.Time{}
+		case state == "regional":
+			if returned || pp.Navigate(domestic) != nil {
 				if ctx.Err() != nil {
 					return "timed_out"
 				}
 				return "detection_failed"
 			}
+			returned = true
 			stable = time.Time{}
-		} else if u.Hostname() != "www.xiaohongshu.com" && u.Hostname() != "xiaohongshu.com" {
+		case state == "foreign":
 			return "detection_failed"
-		}
-		state, err := pp.Eval(loginDOM)
-		if err == nil && state.Value.Get("logged").Bool() {
+		case state == "logged":
 			if stable.IsZero() {
 				stable = time.Now()
 			}
 			if time.Since(stable) >= 500*time.Millisecond {
 				return "detected"
 			}
-		} else {
+		default:
 			stable = time.Time{}
 		}
 		select {

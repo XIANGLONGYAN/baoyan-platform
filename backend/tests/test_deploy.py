@@ -393,6 +393,48 @@ def test_backup_recovers_deleted_artifact_and_cleans_failed_snapshot(tmp_path, m
     assert not list(broken_backups.glob('*'))
 
 
+@pytest.mark.parametrize(('code', 'stderr', 'failure'), [
+    (0, b'ignored', None),
+    (1, b'XHS deployment probe failed [login_initial_dom_timeout]\n', 'login_initial_dom_timeout'),
+    (1, b'XHS deployment probe failed [probe_connection_failed]\n', 'probe_connection_failed'),
+    (1, b'private-marker\nXHS deployment probe failed [login_qr_hidden]\n', 'probe_process_failed'),
+    (1, b'XHS deployment probe failed [login_private_marker]\n', 'probe_process_failed'),
+    (1, b'XHS deployment probe failed [login_qr_hidden]\nprivate-marker', 'probe_process_failed'),
+    (1, b'\xff\xfeprivate-marker', 'probe_process_failed'),
+    (-9, b'XHS deployment probe failed [login_qr_hidden]\n', 'probe_process_failed'),
+    (124, b'private-marker', 'probe_process_timeout'),
+    (None, b'private-marker', 'probe_process_timeout'),
+])
+def test_deployment_probe_filters_the_entire_child_response(monkeypatch, code, stderr, failure):
+    calls = []
+    def invoke(args, **kwargs):
+        calls.append(args)
+        assert args[-4:] == ['-I', '-B', '-m', 'baoyan.modules.xiaohongshu.sessions']
+        assert args[3:8] == ['runuser', '-u', 'yanluai', '--', 'env']
+        assert f'XHS_SESSION_SOCKET={deploy.PERSONAL_SOCKET}' in args
+        assert kwargs['stdout'] == subprocess.DEVNULL
+        assert kwargs['stderr'] == subprocess.PIPE
+        if code is None:
+            raise subprocess.TimeoutExpired(args, 90, stderr=stderr)
+        return subprocess.CompletedProcess(args, code, b'private-marker', stderr)
+    monkeypatch.setattr(deploy.subprocess, 'run', invoke)
+    if failure is None:
+        deploy.probe_personal_collector()
+    else:
+        with pytest.raises(RuntimeError) as exc:
+            deploy.probe_personal_collector()
+        assert str(exc.value) == f'Personal collector browser probe failed [{failure}]'
+    assert len(calls) == 1
+
+
+def test_installer_and_release_filter_the_same_probe_codes():
+    path = Path(__file__).resolve().parents[2] / 'tools/diagnostics/install_qr_collector.py'
+    spec = importlib.util.spec_from_file_location('installer_contract', path)
+    installer = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(installer)
+    assert set(installer.PROBE_EXIT) == deploy.PERSONAL_PROBE_STAGES
+
+
 def test_legacy_xhs_install_is_opt_in_and_missing_collector_preserves_route(tmp_path, monkeypatch):
     env = tmp_path / 'xhs-personal.env'
     monkeypatch.setattr(deploy, 'PERSONAL_ENV', env)

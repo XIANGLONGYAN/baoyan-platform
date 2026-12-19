@@ -57,10 +57,46 @@ def isolated_demo_owner() -> str | None:
     return ""
 
 
+# Exact wire strings from the pinned MCP check_login_status handler. These
+# diagnostics stay internal, separate from the user-facing error contract.
+LOGIN_FAILURE_STAGES = frozenset({
+    "login_dom_inspection_failed",
+    "login_domestic_document_timeout",
+    "login_domestic_dom_timeout",
+    "login_domestic_navigation_failed",
+    "login_initial_document_timeout",
+    "login_initial_dom_timeout",
+    "login_initial_navigation_failed",
+    "login_qr_hidden",
+    "login_qr_source_missing",
+    "login_regional_redirect_repeated",
+    "login_signal_unstable",
+    "login_signals_conflict",
+    "login_unexpected_origin",
+    "login_browser_start_failed",
+    "login_page_open_failed",
+})
+
+
+def _login_failure_stage(result: Any) -> str | None:
+    if getattr(result, "is_error", None) is not True or len(result.content) != 1:
+        return None
+    block = result.content[0]
+    if block.type != "text":
+        return None
+    prefix = "检查登录状态失败: "
+    if block.text.startswith(prefix):
+        stage = block.text[len(prefix):]
+        if stage in LOGIN_FAILURE_STAGES:
+            return stage
+    return None
+
+
 class ConnectorError(Exception):
-    def __init__(self, code: str, message: str):
+    def __init__(self, code: str, message: str, *, probe_stage: str | None = None):
         self.code = code
         self.message = message
+        self.probe_stage = probe_stage
         super().__init__(message)
 
     def as_result(self) -> dict:
@@ -224,7 +260,9 @@ class XiaohongshuClient:
                     raise ConnectorError("NOTE_SHARE_EXPIRED", "平台提示分享访问参数已过期。")
                 if "笔记不可访问" in text:
                     raise ConnectorError("NOTE_UNAVAILABLE", "平台暂未提供这篇笔记的正文。")
-            raise ConnectorError("UPSTREAM_ERROR", "小红书工具返回错误，请在采集端检查登录、访问限制或服务状态。")
+            stage = _login_failure_stage(result) if name == "check_login_status" else None
+            raise ConnectorError("UPSTREAM_ERROR", "小红书工具返回错误，请在采集端检查登录、访问限制或服务状态。",
+                                 probe_stage=stage)
         return result
 
     @staticmethod

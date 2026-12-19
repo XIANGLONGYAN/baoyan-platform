@@ -1,10 +1,10 @@
 """Lease a server-selected collector for the authenticated task owner."""
 import asyncio
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, redirect_stderr, redirect_stdout
 import json
 import os
 
-from .connector.client import ConnectorError, XiaohongshuClient
+from .connector.client import LOGIN_FAILURE_STAGES, ConnectorError, XiaohongshuClient
 
 
 def personal_sessions():
@@ -74,5 +74,32 @@ async def probe_deployment():
             raise RuntimeError("Personal collector login check was inconclusive")
 
 
+def deployment_failure_stage(error: Exception) -> str:
+    if not isinstance(error, ConnectorError):
+        return "probe_inconclusive"
+    if error.code == "UPSTREAM_ERROR" and error.probe_stage in LOGIN_FAILURE_STAGES:
+        return error.probe_stage
+    return {
+        "TASK_LIMIT_REACHED": "probe_busy",
+        "CONNECTION_FAILED": "probe_connection_failed",
+        "INCOMPATIBLE_SERVER": "probe_incompatible_server",
+        "UPSTREAM_FAILURE": "probe_transport_failed",
+        "UPSTREAM_TIMEOUT": "probe_upstream_timeout",
+        "VERIFICATION_REQUIRED": "probe_verification_required",
+        "UPSTREAM_ERROR": "probe_upstream_error",
+        "LOGIN_REQUIRED": "probe_login_required",
+        "UPSTREAM_RATE_LIMITED": "probe_rate_limited",
+    }.get(error.code, "probe_inconclusive")
+
+
+def _probe_main() -> None:
+    # deploy.py accepts one fixed stage on stderr. Suppress SDK/transport output.
+    try:
+        with open(os.devnull, "w") as sink, redirect_stdout(sink), redirect_stderr(sink):
+            asyncio.run(probe_deployment())
+    except Exception as error:
+        raise SystemExit(f"XHS deployment probe failed [{deployment_failure_stage(error)}]") from None
+
+
 if __name__ == "__main__":
-    asyncio.run(probe_deployment())
+    _probe_main()

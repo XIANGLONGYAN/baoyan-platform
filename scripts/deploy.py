@@ -494,11 +494,57 @@ def configure_xhs_credentials(state, config_dir):
     return token_file, env_file
 
 
+# This deployment script runs outside the release and cannot import a
+# possibly older application. Accept one exact, reviewed line from the probe.
+PERSONAL_PROBE_STAGES = frozenset({
+    'login_dom_inspection_failed',
+    'login_domestic_document_timeout',
+    'login_domestic_dom_timeout',
+    'login_domestic_navigation_failed',
+    'login_initial_document_timeout',
+    'login_initial_dom_timeout',
+    'login_initial_navigation_failed',
+    'login_qr_hidden',
+    'login_qr_source_missing',
+    'login_regional_redirect_repeated',
+    'login_signal_unstable',
+    'login_signals_conflict',
+    'login_unexpected_origin',
+    'login_browser_start_failed',
+    'login_page_open_failed',
+    'probe_busy',
+    'probe_connection_failed',
+    'probe_incompatible_server',
+    'probe_transport_failed',
+    'probe_upstream_timeout',
+    'probe_verification_required',
+    'probe_upstream_error',
+    'probe_login_required',
+    'probe_rate_limited',
+    'probe_inconclusive',
+})
+
+
 def probe_personal_collector():
     # Service UID, pinned release Python, same owner-client path as the worker.
-    run(['timeout', '75', 'runuser', '-u', 'yanluai', '--', 'env',
-         f'XHS_SESSION_SOCKET={PERSONAL_SOCKET}', ROOT / 'current/backend/.venv/bin/python',
-         '-m', 'baoyan.modules.xiaohongshu.sessions'])
+    # In particular, never use run() here: its error includes raw process output.
+    try:
+        result = subprocess.run(
+            ['timeout', '--kill-after=5', '75', 'runuser', '-u', 'yanluai', '--', 'env',
+             f'XHS_SESSION_SOCKET={PERSONAL_SOCKET}', str(ROOT / 'current/backend/.venv/bin/python'),
+             '-I', '-B', '-m', 'baoyan.modules.xiaohongshu.sessions'],
+            timeout=90, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError('Personal collector browser probe failed [probe_process_timeout]') from None
+    if result.returncode == 0:
+        return
+    failure = 'probe_process_timeout' if result.returncode == 124 else 'probe_process_failed'
+    if result.returncode == 1:
+        for stage in PERSONAL_PROBE_STAGES:
+            if result.stderr == f'XHS deployment probe failed [{stage}]\n'.encode('ascii'):
+                failure = stage
+                break
+    raise RuntimeError(f'Personal collector browser probe failed [{failure}]')
 
 
 def verify_personal_routing():
