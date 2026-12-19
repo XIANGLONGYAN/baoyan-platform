@@ -98,7 +98,9 @@ def main():
             env={**os.environ,'XHS_SESSION_SOCKET':'/run/yanluai-xhs-sessions/service.sock'}
             probe=subprocess.run(['runuser','-u','yanluai','--',str(release/'backend/.venv/bin/python'),'-B','-m','baoyan.modules.xiaohongshu.sessions'],
                                  env=env,capture_output=True,timeout=90)
-            if probe.returncode:raise RuntimeError('Installed collector browser probe failed')
+            if probe.returncode:
+                detail=(probe.stderr or '').strip().splitlines()
+                raise RuntimeError('Installed collector browser probe failed'+((': '+detail[-1][-200:]) if detail else ''))
         except Exception as install_error:
             # Restore the known executable on failure. Application manifest remains
             # new; report rollback explicitly, never call this a successful install.
