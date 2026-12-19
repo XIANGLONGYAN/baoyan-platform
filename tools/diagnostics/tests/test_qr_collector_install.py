@@ -102,7 +102,7 @@ class RollbackTests(unittest.TestCase):
                 if args[:2]==['systemctl','is-active']:return ''
                 raise AssertionError('Unexpected external command')
             def run(args,**kwargs):
-                return unittest.mock.Mock(returncode=1 if probe_fails else 0)
+                return unittest.mock.Mock(returncode=1 if probe_fails else 0,stderr='RuntimeError: probe stub failed\n' if probe_fails else '')
             with ExitStack() as stack:
                 for name,value in {'Path':mapped,'CURRENT':current,'INCOMING':incoming,'BINARY':binary,'EXPECTED':expected,'execute':execute}.items():
                     stack.enter_context(patch.object(module,name,value))
