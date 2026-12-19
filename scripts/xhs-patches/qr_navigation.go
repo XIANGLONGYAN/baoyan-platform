@@ -93,15 +93,22 @@ func (a *LoginAction) checkRegionalLoginStatus(ctx context.Context, start, fallb
 const loginDOM = `() => {
 			const visible = element => {
 				if (!element || !Array.from(element.getClientRects()).some(r => r.width > 0 && r.height > 0)) return false;
-				for (let node = element; node; node = node.parentElement) {
+				for (let node = element; node; node = node.parentElement || (node.getRootNode && node.getRootNode().host)) {
 					const style = getComputedStyle(node);
 					if (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse' || style.opacity === '0') return false;
 				}
 				return true;
 			};
-			if (visible(document.querySelector('.main-container .user .link-wrapper .channel'))) return {logged:true, src:''};
-			const image = document.querySelector('.login-container .qrcode-img');
-			return {logged:false, src:visible(image) ? (image.getAttribute('src') || '') : ''};
+			const deepAll = (root, selector) => {
+				let found = Array.from(root.querySelectorAll(selector));
+				for (const element of root.querySelectorAll('*')) {
+					if (element.shadowRoot) found = found.concat(deepAll(element.shadowRoot, selector));
+				}
+				return found;
+			};
+			if (deepAll(document, '.main-container .user .link-wrapper .channel').some(visible)) return {logged:true, src:''};
+			const image = deepAll(document, '.login-container .qrcode-img').find(visible);
+			return {logged:false, src:image ? (image.getAttribute('src') || '') : ''};
 		}`
 
 func (a *LoginAction) WaitForLoginResult(ctx context.Context) string {
