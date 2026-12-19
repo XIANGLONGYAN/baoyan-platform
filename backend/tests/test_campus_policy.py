@@ -61,6 +61,7 @@ def test_department_instructions_and_timing_are_not_checklists():
     assert excerpt(cutoff + '\n请考生携带申请材料提前 30 分钟到达候考室。', '申请截止时间是什么时候？') == cutoff
     assert excerpt(cutoff + '\n请已报名的考生携带申请材料\n提前 30 分钟到达候考室。', '申请截止时间是什么时候？') == cutoff
     assert excerpt(cutoff + '\n请在规定期限内完成缴费，并提前 30 分钟到达候考室。', '申请截止时间是什么时候？') == cutoff
+    assert excerpt(cutoff + '\n现将上述申请期限提前 30 分钟，即9月21日8:30。', '申请截止时间是什么时候？') == ''
     assert excerpt(cutoff, '报名什么时候开始？') == ''
     assert excerpt('复试'+cutoff, '报名什么时候截止？') == ''
     assert excerpt('报名开始时间为9月20日。', '报名什么时候截止？') == ''

@@ -73,6 +73,7 @@ _ADVANCE_COUNT = r'[一二三四五六七八九十两半\d]{1,3}\s*(?:天|日|�
 _ADVANCE = r'提前\s*(?:' + _ADVANCE_COUNT + r')?'
 _CHANGED = re.compile(r'延长|延期|' + _ADVANCE + r'\s*(?:到(?!达)|至|为)|'
                       r'(?:截止|(?<!已)报名|提交|最后期限)[^。\n]{0,24}?提前\s*' + _ADVANCE_COUNT + r'|'
+                      r'期限[ \t]*(?:\n[ \t]*)?提前\s*' + _ADVANCE_COUNT + r'|'
                       r'(?:截止(?:[ \t]*\n[ \t]*(?:时间|日期))?|最后期限)(?:时间|日期)?[ \t]*\n?[ \t]*提前\s*'
                       + _ADVANCE_COUNT + r'|'
                       r'提前\s*' + _ADVANCE_COUNT + r'\s*(?:[，,。；;]|\n)\s*(?:新的)?(?:截止|报名|提交)|'
