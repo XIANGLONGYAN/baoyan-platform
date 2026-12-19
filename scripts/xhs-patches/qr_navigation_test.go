@@ -84,6 +84,9 @@ func TestRegionalLoginStatus(t *testing.T) {
 	defer b.MustClose()
 	loggedHTML := `<div class="main-container"><div class="user"><div class="link-wrapper"><div class="channel">账号</div></div></div></div>`
 	qrHTML := `<div class="login-container"><img class="qrcode-img" src="fixture"></div>`
+	shadow := func(html string) string {
+		return `<div id="host"></div><script>document.getElementById('host').attachShadow({mode:'open'}).innerHTML='` + html + `'</script>`
+	}
 	for _, tc := range []struct {
 		name, content, destination string
 		regional, logged, fail     bool
@@ -96,6 +99,9 @@ func TestRegionalLoginStatus(t *testing.T) {
 		{"ancestor visibility-hidden QR is unknown", `<div style="visibility:hidden">` + qrHTML + `</div>`, "", true, false, true},
 		{"hidden channel does not override visible QR", `<div style="display:none">` + loggedHTML + `</div>` + qrHTML, "", true, false, false},
 		{"hidden channel alone is unknown", `<div style="visibility:hidden">` + loggedHTML + `</div>`, "", false, false, true},
+		{"shadow logged out", shadow(qrHTML), "", false, false, false},
+		{"shadow logged in", shadow(loggedHTML), "", false, true, false},
+		{"shadow hidden QR is unknown", shadow(`<div style="display:none">` + qrHTML + `</div>`), "", true, false, true},
 		{"domestic unknown page", `<main>empty</main>`, "", false, false, true},
 		{"regional unknown page", `<main>empty</main>`, "", true, false, true},
 		{"regional fallback redirects again", loggedHTML, "https://rednote.com/unavailable", true, false, true},
