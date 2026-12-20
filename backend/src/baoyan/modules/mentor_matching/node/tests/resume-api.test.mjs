@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { appendFile, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { appendFile, mkdtemp, open, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 const directory = await mkdtemp(path.join(os.tmpdir(), 'mentor-model-test-'));
@@ -72,8 +72,42 @@ try {
     await test('loads a legacy single-document journal and rejects corrupt journals', async () => {
         await writeFile(journal, JSON.stringify({ values: { legacy: { value: 'kept' } }, indexes: {} }, null, 2));
         assert.equal(await new FileStore(journal).get('legacy'), 'kept');
+        await writeFile(journal, '{"values":{"k":{"value":\n{"values":{},"indexes":{}}\n}},"indexes":{}}\n');
+        const nested = new FileStore(journal);
+        assert.deepEqual(await nested.get('k'), { values: {}, indexes: {} });
+        assert.deepEqual(await new FileStore(journal).get('k'), { values: {}, indexes: {} });
         await writeFile(journal, 'not-json\n{"values":\n');
         await assert.rejects(new FileStore(journal).get('legacy'), /本机数据日志损坏/);
+    });
+    await test('loads a large pretty-printed legacy document', async () => {
+        const large = 'x'.repeat(5 * 1024 * 1024);
+        await writeFile(journal, JSON.stringify({ values: { legacy: { value: large } }, indexes: {} }, null, 2));
+        assert.equal((await new FileStore(journal).get('legacy')).length, large.length);
+    });
+    await test('loads a journal through short reads without losing newer snapshots', async () => {
+        await rm(journal, { force: true });
+        const initial = new FileStore(journal);
+        await initial.set('old', { n: 1 });
+        await initial.set('latest', { n: 2 });
+        const openShort = async (file, flags) => {
+            const handle = await open(file, flags);
+            return {
+                stat: () => handle.stat(),
+                close: () => handle.close(),
+                read: (buffer, offset, length, position) => handle.read(buffer, offset, Math.min(length, 3), position),
+            };
+        };
+        const store = new FileStore(journal, { openFile: openShort });
+        assert.deepEqual(await store.get('latest'), { n: 2 });
+        assert.deepEqual(await store.get('old'), { n: 1 });
+    });
+    await test('reloads a snapshot larger than 64 MiB', async () => {
+        await rm(journal, { force: true });
+        const large = 'x'.repeat(64 * 1024 * 1024 + 1024);
+        const store = new FileStore(journal);
+        await store.set('large', { text: large });
+        const reloaded = new FileStore(journal);
+        assert.equal((await reloaded.get('large')).text.length, large.length);
     });
     await test('persists create, cas, indexes and expiry across reload', async () => {
         await rm(journal, { force: true });
