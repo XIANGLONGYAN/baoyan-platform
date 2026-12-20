@@ -84,6 +84,40 @@ try {
         await writeFile(journal, JSON.stringify({ values: { legacy: { value: large } }, indexes: {} }, null, 2));
         assert.equal((await new FileStore(journal).get('legacy')).length, large.length);
     });
+    await test('keeps a legacy document whose first line spans read chunks', async () => {
+        const B = 256 * 1024;
+        const text = '{"values":{"k":{"value":'.padEnd(B, ' ')
+            + '\n' + '{"values":{},"indexes":{}}'.padEnd(B - 2, ' ') + '\n'
+            + '}},"indexes":{}}';
+        await writeFile(journal, text);
+        assert.deepEqual(await new FileStore(journal).get('k'), { values: {}, indexes: {} });
+        assert.deepEqual(await new FileStore(journal).get('k'), { values: {}, indexes: {} });
+    });
+    await test('refuses oversized legacy documents without rewriting them', async () => {
+        const text = JSON.stringify({ values: { legacy: { value: 'kept' } }, indexes: {} }, null, 2);
+        await writeFile(journal, text);
+        await assert.rejects(new FileStore(journal, { documentBytes: 16 }).get('legacy'), /超过可解析上限/);
+        assert.equal(await readFile(journal, 'utf8'), text);
+        assert.equal(await new FileStore(journal, { documentBytes: text.length }).get('legacy'), 'kept');
+    });
+    await test('stops loading when a document read fails without rewriting the file', async () => {
+        const text = '{\n"values": {\n"k": {"value":\n{"values":{},"indexes":{}}\n},\n"large": {"value":"'
+            + 'x'.repeat(300 * 1024) + '"}\n},\n"indexes": {}\n}\n';
+        await writeFile(journal, text);
+        const size = (await stat(journal)).size;
+        const openFailing = async (file, flags) => {
+            const handle = await open(file, flags);
+            return {
+                close: () => handle.close(),
+                read: (buffer, offset, length, position) => {
+                    if (position === 0 && length === size) return Promise.reject(Object.assign(Error('EMFILE: too many open files'), { code: 'EMFILE' }));
+                    return handle.read(buffer, offset, length, position);
+                },
+            };
+        };
+        await assert.rejects(new FileStore(journal, { openFile: openFailing }).get('k'), /EMFILE/);
+        assert.equal(await readFile(journal, 'utf8'), text);
+    });
     await test('loads a journal through short reads without losing newer snapshots', async () => {
         await rm(journal, { force: true });
         const initial = new FileStore(journal);
