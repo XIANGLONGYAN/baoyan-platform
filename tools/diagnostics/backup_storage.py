@@ -9,9 +9,10 @@ import fcntl
 import json
 import re
 import shutil
+import stat
 import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 ROOT = Path('/var/backups/yanluai')
 LOCK = Path('/run/lock/yanluai-backup.lock')
@@ -33,6 +34,25 @@ def backup_root(root=None):
     return path
 
 
+def regular_file_inside(root, relative):
+    candidate = PurePosixPath(relative)
+    if candidate.is_absolute() or not candidate.parts or any(part in ('.', '..') for part in candidate.parts):
+        return False
+    current = root
+    for part in candidate.parts[:-1]:
+        current = current / part
+        try:
+            if not stat.S_ISDIR(current.lstat().st_mode):
+                return False
+        except OSError:
+            return False
+    current = current / candidate.parts[-1]
+    try:
+        return stat.S_ISREG(current.lstat().st_mode)
+    except OSError:
+        return False
+
+
 def complete_backup(path):
     manifest = path / 'backup.json'
     if manifest.is_symlink() or not manifest.is_file():
@@ -42,10 +62,10 @@ def complete_backup(path):
     except (OSError, ValueError):
         return False
     files = data.get('files') if isinstance(data, dict) else None
-    if not isinstance(files, dict):
+    if not isinstance(files, dict) or not files:
         return False
     for name, digest in files.items():
-        if not isinstance(name, str) or not name or Path(name).is_absolute() or '..' in Path(name).parts:
+        if not isinstance(name, str) or not regular_file_inside(path, name):
             return False
         if not isinstance(digest, str) or not re.fullmatch(r'[0-9a-f]{64}', digest):
             return False
@@ -92,15 +112,20 @@ def inspect(root=None, lock_path=None):
                 timestamped = BACKUP_NAME.fullmatch(path.name) is not None
                 if path.is_symlink():
                     kind, size = 'symlink', path.lstat().st_size
+                    complete = False if timestamped else None
                 elif path.is_dir():
                     kind = 'dir'
-                    size = int(subprocess.check_output(
-                        ['du', '-sx', '-B1', str(path)], text=True).split()[0]) if timestamped else None
+                    if timestamped:
+                        size = int(subprocess.check_output(
+                            ['du', '-sx', '-B1', str(path)], text=True).split()[0])
+                        complete = complete_backup(path)
+                    else:
+                        size, complete = None, None
                 else:
                     kind, size = 'file', path.lstat().st_size
+                    complete = False if timestamped else None
                 entries.append({'name': path.name, 'kind': kind, 'bytes': size,
-                                'timestamped_backup': timestamped,
-                                'complete': complete_backup(path) if timestamped else None})
+                                'timestamped_backup': timestamped, 'complete': complete})
             return entries
         finally:
             fcntl.flock(lock, fcntl.LOCK_UN)

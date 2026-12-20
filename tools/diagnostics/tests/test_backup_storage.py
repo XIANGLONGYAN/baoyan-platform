@@ -23,6 +23,7 @@ def make_backups(root, names=STAMPS):
     root.mkdir()
     for name in names:
         (root / name).mkdir()
+        (root / name / 'workbench.env').write_text('snapshot\n')
         (root / name / 'backup.json').write_text(MANIFEST)
     return root
 
@@ -63,7 +64,7 @@ def test_prune_rejects_invalid_keep(tmp_path, keep):
     assert all((root / name).is_dir() for name in STAMPS)
 
 
-@pytest.mark.parametrize('manifest', [None, '', '{"files": {', '{}', '{"files": []}',
+@pytest.mark.parametrize('manifest', [None, '', '{"files": {', '{}', '{"files": []}', '{"files": {}}',
                                       '{"files": {"../escape": "' + 'a' * 64 + '"}}',
                                       '{"files": {"workbench.env": "not-a-digest"}}'])
 def test_prune_rejects_incomplete_backup_without_deleting_complete_backup(tmp_path, manifest):
@@ -76,6 +77,31 @@ def test_prune_rejects_incomplete_backup_without_deleting_complete_backup(tmp_pa
         module.prune(root, keep=1)
     assert (root / STAMPS[0] / 'backup.json').read_text() == MANIFEST
     assert incomplete.is_dir()
+
+
+def test_prune_rejects_valid_manifest_listing_missing_files(tmp_path):
+    root = make_backups(tmp_path / 'yanluai', STAMPS[:1])
+    incomplete = root / STAMPS[1]
+    incomplete.mkdir()
+    (incomplete / 'backup.json').write_text(json.dumps({'files': {'accounts.sqlite3': 'b' * 64}}) + '\n')
+    with pytest.raises(module.OperationError, match='Incomplete backup directory'):
+        module.prune(root, keep=1)
+    assert (root / STAMPS[0] / 'workbench.env').read_text() == 'snapshot\n'
+    assert incomplete.is_dir()
+
+
+def test_prune_rejects_manifest_entry_behind_symlinked_directory(tmp_path):
+    root = make_backups(tmp_path / 'yanluai', STAMPS[:1])
+    incomplete = root / STAMPS[1]
+    incomplete.mkdir()
+    outside = tmp_path / 'outside'
+    outside.mkdir()
+    (outside / 'secret.txt').write_text('outside')
+    (incomplete / 'linked').symlink_to(outside, target_is_directory=True)
+    (incomplete / 'backup.json').write_text(json.dumps({'files': {'linked/secret.txt': 'c' * 64}}) + '\n')
+    with pytest.raises(module.OperationError, match='Incomplete backup directory'):
+        module.prune(root, keep=1)
+    assert (outside / 'secret.txt').read_text() == 'outside'
 
 
 def test_prune_rejects_symlinked_backup_entry_without_touching_target(tmp_path):
@@ -130,6 +156,26 @@ def test_inspect_marks_timestamped_backups_and_other_names(tmp_path):
     assert by_name['collector-qr']['timestamped_backup'] is False
     assert by_name['collector-qr']['bytes'] is None
     assert by_name['extra.txt']['kind'] == 'file'
+
+
+def test_inspect_does_not_follow_timestamped_symlink_or_regular_file(tmp_path):
+    root = make_backups(tmp_path / 'yanluai', STAMPS[:1])
+    outside = tmp_path / 'outside'
+    outside.mkdir()
+    (outside / 'workbench.env').write_text('outside\n')
+    (outside / 'backup.json').write_text(MANIFEST)
+    link_name = STAMPS[1]
+    (root / link_name).symlink_to(outside, target_is_directory=True)
+    file_name = '20261221T200000Z-eeeeeeee'
+    (root / file_name).write_text('not a backup')
+    entries = module.inspect(root, lock_path=tmp_path / 'backup.lock')
+    by_name = {entry['name']: entry for entry in entries}
+    assert by_name[link_name] == {'name': link_name, 'kind': 'symlink',
+                                  'bytes': by_name[link_name]['bytes'],
+                                  'timestamped_backup': True, 'complete': False}
+    assert by_name[file_name]['kind'] == 'file'
+    assert by_name[file_name]['timestamped_backup'] is True
+    assert by_name[file_name]['complete'] is False
 
 
 def test_inspect_reports_busy_while_backup_lock_is_held(tmp_path):
