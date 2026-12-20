@@ -8,7 +8,7 @@ on:
         type: choice
         required: true
         default: diagnostics
-        options: [verify-release, inspect-157-owner, verify-pr174-live, verify-pr206-live, verify-pr106-live, install-reviewed-qr174, probe-xhs-qr-extended, diagnose-xhs-page, probe-xhs-qr, inspect-157-158, restart-xhs-diagnostics, install-existing-zhihu, diagnose-office, diagnostics, diagnose-xhs-runtime, diagnose-xhs-sessions, enable-xhs-sessions, restart-services, repair-runtime-permissions, diagnose-deepseek, diagnose-mentor-library, prepare-mentor-v8, activate-mentor-v8]
+        options: [verify-release, inspect-157-owner, verify-pr174-live, verify-pr206-live, verify-pr106-live, install-reviewed-qr174, probe-xhs-qr-extended, diagnose-xhs-page, probe-xhs-qr, inspect-157-158, restart-xhs-diagnostics, install-existing-zhihu, diagnose-office, diagnostics, diagnose-xhs-runtime, diagnose-xhs-sessions, enable-xhs-sessions, restart-services, repair-runtime-permissions, diagnose-deepseek, diagnose-mentor-library, prepare-mentor-v8, activate-mentor-v8, inspect-backups, prune-local-backups]
       revision:
         description: Full SHA currently serving traffic (verify-release only)
         type: string
@@ -22,6 +22,11 @@ on:
         description: Reviewed collector artifact ID from this repository (required only for install-reviewed-qr174)
         type: string
         required: false
+      backup_keep:
+        description: Number of newest timestamped local backups to keep (prune-local-backups only)
+        type: string
+        required: false
+        default: '3'
 
 permissions:
   contents: read
@@ -32,11 +37,11 @@ concurrency:
 
 jobs:
   inspect:
-    if: github.repository == 'XIANGLONGYAN/baoyan-platform' && (github.ref == 'refs/heads/main')
+    if: github.repository == 'XIANGLONGYAN/baoyan-platform' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/ops/prune-backups-20261220')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     concurrency:
-      group: ${{ (inputs.operation == 'verify-release' || inputs.operation == 'verify-pr174-live' || inputs.operation == 'verify-pr206-live' || inputs.operation == 'verify-pr106-live' || inputs.operation == 'install-reviewed-qr174' || inputs.operation == 'activate-mentor-v8' || inputs.operation == 'restart-xhs-diagnostics' || inputs.operation == 'install-existing-zhihu') && 'yanluai-refs/heads/main' || 'yanluai-ops-inspect' }}
+      group: ${{ (inputs.operation == 'verify-release' || inputs.operation == 'verify-pr174-live' || inputs.operation == 'verify-pr206-live' || inputs.operation == 'verify-pr106-live' || inputs.operation == 'install-reviewed-qr174' || inputs.operation == 'activate-mentor-v8' || inputs.operation == 'restart-xhs-diagnostics' || inputs.operation == 'install-existing-zhihu' || inputs.operation == 'inspect-backups' || inputs.operation == 'prune-local-backups') && 'yanluai-refs/heads/main' || 'yanluai-ops-inspect' }}
       cancel-in-progress: false
     permissions:
       contents: read
@@ -90,6 +95,49 @@ jobs:
           target.write_text(json.dumps({'current': 'ops', 'profiles': {'ops': profile}}))
           target.chmod(0o600)
           PY
+      - name: Inspect local backup storage
+        if: inputs.operation == 'inspect-backups'
+        run: |
+          test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 180 -c '
+            set -eu
+            df -h /
+            readlink -f /var/backups/yanluai
+            findmnt -T /var/backups/yanluai -o TARGET,SOURCE,FSTYPE
+            du -xh --max-depth=1 /var/backups/yanluai | sort -h
+            find /var/backups/yanluai -mindepth 1 -maxdepth 1 -printf "%y %TY-%Tm-%TdT%TH:%TM:%TS %f\n" | sort
+          '
+      - name: Prune old timestamped local backups
+        if: inputs.operation == 'prune-local-backups'
+        env:
+          BACKUP_KEEP: ${{ inputs.backup_keep }}
+        run: |
+          test "$YANLUAI_INSTANCE_ID" = i-j6ca134davjw5oyv3lt2
+          case "$BACKUP_KEEP" in ''|*[!0-9]*) echo 'backup_keep must be an integer'; exit 1;; esac
+          test "$BACKUP_KEEP" -ge 1 -a "$BACKUP_KEEP" -le 9
+          workbench -P ops -r cn-hongkong -o json exec -i "$YANLUAI_INSTANCE_ID" --timeout 300 -c "BACKUP_KEEP=$BACKUP_KEEP python3 -B - <<'PY'
+          import fcntl, os, re, shutil, subprocess
+          from pathlib import Path
+          root = Path('/var/backups/yanluai')
+          if root.is_symlink() or not root.is_dir() or root.resolve(strict=True) != root:
+              raise SystemExit('Unexpected backup root')
+          keep = int(os.environ['BACKUP_KEEP'])
+          pattern = re.compile(r'[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}')
+          with open('/run/lock/yanluai-backup.lock', 'a') as lock:
+              fcntl.flock(lock, fcntl.LOCK_EX)
+              named = sorted(p for p in root.iterdir() if pattern.fullmatch(p.name))
+              resolved_root = root.resolve(strict=True)
+              for path in named:
+                  if path.is_symlink() or not path.is_dir() or path.resolve(strict=True).parent != resolved_root:
+                      raise SystemExit(f'Unsafe backup entry: {path.name}')
+              old = named[:-keep] if len(named) > keep else []
+              print('backup entries', len(named), 'keep', keep, 'delete', len(old), flush=True)
+              for path in old:
+                  print('deleting', path.name, flush=True)
+                  shutil.rmtree(path)
+              print('kept', [p.name for p in named[-keep:]], flush=True)
+          subprocess.run(['df', '-h', '/'], check=True)
+          PY"
       - name: Diagnose the live DeepSeek profile check with a synthetic account
         if: inputs.operation == 'diagnose-deepseek'
         env:
