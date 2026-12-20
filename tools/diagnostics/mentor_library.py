@@ -1,4 +1,4 @@
-"""Read-only production library diagnosis; never log environment or record bodies."""
+"""Production library diagnosis plus a disposable synthetic mentor probe; never log secrets or real record bodies."""
 from datetime import datetime, timezone
 import json
 import os
@@ -22,6 +22,92 @@ def describe(path):
                 "uid": info.st_uid, "gid": info.st_gid, "symlink": path.is_symlink()}
     except OSError as error:
         return {"path": str(path), "exists": False, "error_type": type(error).__name__}
+
+
+def inspect_mentor_runtime():
+    """Report mentor node storage metadata and sanitized journal matches, never data bodies."""
+    properties = subprocess.check_output(
+        ['systemctl', 'show', 'yanluai-mentor', '--property=MainPID,User,Group,ActiveState,SubState,NRestarts'], text=True)
+    values = dict(line.split('=', 1) for line in properties.splitlines() if '=' in line)
+    emit(service='yanluai-mentor', **values)
+    pid = int(values.get('MainPID') or 0)
+    settings = {}
+    if pid:
+        try:
+            raw = Path(f'/proc/{pid}/environ').read_bytes()
+        except OSError as error:
+            raw = b''
+            emit(service='yanluai-mentor', environ_error_type=type(error).__name__)
+        for item in raw.split(b'\0'):
+            key, sep, value = item.partition(b'=')
+            if not sep:
+                continue
+            name = key.decode(errors='replace')
+            if name == 'MENTOR_DATA_DIR':
+                settings[name] = value.decode(errors='replace')
+            elif name in ('DEEPSEEK_API_KEY', 'ACCOUNT_SECRET'):
+                settings[name + '_set'] = bool(value)
+            elif name in ('DEMO_MODE', 'AI_ENABLED'):
+                settings[name] = value.decode(errors='replace')
+    emit(service='yanluai-mentor', path_settings=settings)
+    directory = Path(settings.get('MENTOR_DATA_DIR') or '/var/lib/yanluai/mentor')
+    emit(mentor_runtime=describe(directory))
+    if not directory.is_dir() or directory.is_symlink():
+        return
+    paths = sorted(directory.iterdir())
+    entries = []
+    for path in paths[:50]:
+        try:
+            info = path.lstat()
+            entries.append({'name': path.name, 'bytes': info.st_size if stat.S_ISREG(info.st_mode) else None,
+                            'mode': stat.filemode(info.st_mode), 'uid': info.st_uid, 'symlink': path.is_symlink()})
+        except OSError as error:
+            entries.append({'name': path.name, 'error_type': type(error).__name__})
+    emit(mentor_runtime_files=entries, mentor_runtime_file_count=len(paths),
+         mentor_runtime_listing_limited=len(paths) > 50, record_bodies_logged=False)
+    try:
+        log = subprocess.check_output(
+            ['journalctl', '-u', 'yanluai-mentor', '--no-pager', '--since', '24 hours ago', '-n', '200', '-o', 'cat'],
+            text=True, errors='replace', stderr=subprocess.DEVNULL)
+    except subprocess.CalledProcessError:
+        log = ''
+    interesting = [line[:300] for line in log.splitlines()
+                   if re.search(r'listening|Error|Exception|ENOMEM|Killed|string|heap|ENOSPC', line, re.I)]
+    emit(mentor_journal_matches=interesting[-5:])
+
+
+def probe_mentor_start(release):
+    """Reuse the release's synthetic profile check and capture the mentor start response."""
+    import asyncio
+    import importlib.util
+    import sys
+    script = release / 'scripts/check_profile_intake.py'
+    spec = importlib.util.spec_from_file_location('live_profile_check', script)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+
+    async def probe(client):
+        response = await client.post('/web-api/mentor-matching/start', json={'profile_revision': 1})
+        emit(mentor_start_status=response.status_code, mentor_start_body=response.text[:600])
+        if response.status_code != 200:
+            return
+        run_id = response.json().get('id')
+        if not run_id:
+            return
+        detail = await client.get('/web-api/mentor-matching/runs/' + str(run_id))
+        try:
+            payload = detail.json()
+            emit(mentor_run_status=detail.status_code, mentor_run_state=payload.get('status'),
+                 mentor_run_error=str(payload.get('error') or '')[:300])
+        except ValueError:
+            emit(mentor_run_status=detail.status_code, mentor_run_body=detail.text[:300])
+
+    module.check_legacy_mentor = probe
+    try:
+        asyncio.run(module.smoke('legacy-mentor'))
+    except Exception as error:
+        emit(mentor_probe_error_type=type(error).__name__, mentor_probe_error=str(error)[:300])
 
 
 def inspect_handoff():
@@ -148,6 +234,8 @@ print(json.dumps(result))
     emit(managed_storage_matches=matches[:30], directories_visited=visited,
          inventory_limited=visited >= 1500 or len(matches) >= 30, record_bodies_logged=False)
     inspect_handoff()
+    inspect_mentor_runtime()
+    probe_mentor_start(release)
 
 
 if __name__ == '__main__':
