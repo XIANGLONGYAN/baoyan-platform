@@ -44,7 +44,9 @@ def stream_stats(path):
                 current = 0
                 lines += 1
                 start = index + 1
-    max_line = max(max_line, current)
+    if current:
+        max_line = max(max_line, current)
+        lines += 1
     chars += len(decoder.decode(b'', final=True))
     return {'bytes': total, 'lines': lines, 'max_line_bytes': max_line, 'chars': chars}
 
@@ -62,7 +64,12 @@ def inspect_mentor_runtime():
     directory = Path('/var/lib/yanluai/mentor')
     try:
         emit(mentor_runtime=describe(directory))
-        if directory.is_dir() and not directory.is_symlink():
+        safe_directory = directory.is_dir() and not directory.is_symlink()
+    except Exception as error:
+        emit(mentor_runtime_error_type=type(error).__name__)
+        safe_directory = False
+    if safe_directory:
+        try:
             paths = sorted(directory.iterdir())
             entries = []
             for path in paths[:50]:
@@ -74,11 +81,14 @@ def inspect_mentor_runtime():
                     entries.append({'name': path.name, 'error_type': type(error).__name__})
             emit(mentor_runtime_files=entries, mentor_runtime_file_count=len(paths),
                  mentor_runtime_listing_limited=len(paths) > 50, record_bodies_logged=False)
+        except Exception as error:
+            emit(mentor_runtime_files_error_type=type(error).__name__)
+        try:
             runs = directory / 'runs.jsonl'
             if runs.is_file() and not runs.is_symlink():
                 emit(mentor_runs_stats=stream_stats(runs))
-    except Exception as error:
-        emit(mentor_runtime_files_error_type=type(error).__name__)
+        except Exception as error:
+            emit(mentor_runs_stats_error_type=type(error).__name__)
     patterns = {
         'listening': r'Mentor internal runtime listening',
         'err_string_too_long': r'ERR_STRING_TOO_LONG|Cannot create a string longer',
@@ -89,16 +99,21 @@ def inspect_mentor_runtime():
         'uncaught': r'uncaught|Unhandled',
     }
     try:
-        log = subprocess.check_output(
-            ['journalctl', '-u', 'yanluai-mentor', '--no-pager', '--since', '24 hours ago', '-n', '500', '-o', 'cat'],
-            text=True, errors='replace', stderr=subprocess.DEVNULL)
+        process = subprocess.Popen(
+            ['journalctl', '-u', 'yanluai-mentor', '--no-pager', '--since', '24 hours ago', '-o', 'cat'],
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, errors='replace')
         counts = {label: 0 for label in patterns}
-        rows = log.splitlines()
-        for line in rows:
-            for label, pattern in patterns.items():
-                if re.search(pattern, line, re.I):
-                    counts[label] += 1
-        emit(mentor_journal_line_count=len(rows), mentor_journal_categories=counts, record_bodies_logged=False)
+        rows = 0
+        with process:
+            for line in process.stdout:
+                rows += 1
+                for label, pattern in patterns.items():
+                    if re.search(pattern, line, re.I):
+                        counts[label] += 1
+        if process.returncode:
+            raise subprocess.CalledProcessError(process.returncode, process.args)
+        emit(mentor_journal_line_count=rows, mentor_journal_categories=counts,
+             mentor_journal_window='24h', record_bodies_logged=False)
     except Exception as error:
         emit(mentor_journal_error_type=type(error).__name__)
 
