@@ -1,27 +1,120 @@
-import { readFile, mkdir, appendFile } from 'node:fs/promises';
+import { readFile, mkdir, appendFile, open, rename, stat, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+
+const COMPACT_BYTES = 16 * 1024 * 1024;
+const READ_CHUNK_BYTES = 256 * 1024;
+const MAX_SNAPSHOT_BYTES = 64 * 1024 * 1024;
+const LEGACY_READ_BYTES = 4 * 1024 * 1024;
+const CORRUPT_ERROR = '本机数据日志损坏，请保留原文件并恢复备份。';
+
+function parseSnapshot(text) {
+  try {
+    const data = JSON.parse(text);
+    return data && typeof data === 'object' && data.values && typeof data.values === 'object' && data.indexes && typeof data.indexes === 'object' ? data : null;
+  } catch { return null; }
+}
+
+async function readRange(handle, start, end) {
+  const buffer = Buffer.allocUnsafe(end - start);
+  let offset = 0;
+  while (offset < buffer.length) {
+    const { bytesRead } = await handle.read(buffer, offset, buffer.length - offset, start + offset);
+    if (!bytesRead) break;
+    offset += bytesRead;
+  }
+  return offset === buffer.length ? buffer : buffer.subarray(0, offset);
+}
+
+async function previousLine(handle, end) {
+  let cursor = end;
+  const byte = Buffer.allocUnsafe(1);
+  await handle.read(byte, 0, 1, cursor - 1);
+  if (byte[0] === 0x0a) cursor -= 1;
+  const lineEnd = cursor;
+  let position = cursor;
+  const chunk = Buffer.allocUnsafe(READ_CHUNK_BYTES);
+  while (position > 0) {
+    const length = Math.min(READ_CHUNK_BYTES, position);
+    position -= length;
+    const { bytesRead } = await handle.read(chunk, 0, length, position);
+    const newline = chunk.subarray(0, bytesRead).lastIndexOf(0x0a);
+    if (newline !== -1) {
+      const start = position + newline + 1;
+      if (lineEnd - start > MAX_SNAPSHOT_BYTES) throw Error(CORRUPT_ERROR);
+      return { start, bytes: await readRange(handle, start, lineEnd) };
+    }
+    if (lineEnd - position > MAX_SNAPSHOT_BYTES) throw Error(CORRUPT_ERROR);
+  }
+  if (lineEnd > MAX_SNAPSHOT_BYTES) throw Error(CORRUPT_ERROR);
+  return { start: 0, bytes: await readRange(handle, 0, lineEnd) };
+}
+
+// Journal lines are full snapshots. Read backwards from the newest line so a
+// large journal never has to fit in one JavaScript string.
+async function readLatestSnapshot(file) {
+  let handle;
+  try { handle = await open(file, 'r'); }
+  catch (error) { if (error.code === 'ENOENT') return null; throw error; }
+  try {
+    const { size } = await handle.stat();
+    let end = size;
+    while (end > 0) {
+      const line = await previousLine(handle, end);
+      if (line.bytes.length) {
+        const parsed = parseSnapshot(line.bytes.toString('utf8'));
+        if (parsed) return parsed;
+      }
+      if (line.start === 0) break;
+      end = line.start - 1;
+    }
+    return null;
+  } finally { await handle.close(); }
+}
 
 // All state changes use compare-and-set; production Functions must use shared storage.
 export class FileStore {
-  constructor(file = null) { this.file = file; this.data = { values: {}, indexes: {} }; this.tail = Promise.resolve(); this.loaded = false; }
+  constructor(file = null, { compactBytes = COMPACT_BYTES } = {}) {
+    this.file = file; this.data = { values: {}, indexes: {} }; this.tail = Promise.resolve(); this.loaded = false;
+    this.fileBytes = 0; this.compactBytes = compactBytes;
+  }
+  async load() {
+    if (!this.file) { this.loaded = true; return; }
+    let info;
+    try { info = await stat(this.file); }
+    catch (error) { if (error.code !== 'ENOENT') throw error; }
+    if (!info) { this.loaded = true; return; }
+    let data = await readLatestSnapshot(this.file);
+    if (!data && info.size <= LEGACY_READ_BYTES) data = parseSnapshot(await readFile(this.file, 'utf8'));
+    if (!data) throw Error(CORRUPT_ERROR);
+    this.data = data;
+    this.fileBytes = info.size;
+    this.loaded = true;
+    // Each committed write appends a full snapshot; collapse the journal to the
+    // newest snapshot on load so restarts never inherit unbounded growth.
+    try { await this.compact(); } catch { /* keep serving the loaded snapshot; writes retry compaction */ }
+  }
+  async compact() {
+    if (!this.file) return;
+    const temp = `${this.file}.${process.pid}.tmp`;
+    const text = JSON.stringify(this.data) + '\n';
+    await writeFile(temp, text, { mode: 0o600 });
+    try { await rename(temp, this.file); }
+    catch (error) { await unlink(temp).catch(() => {}); throw error; }
+    this.fileBytes = Buffer.byteLength(text);
+  }
   async transaction(fn,write=true) {
     const operation = this.tail.then(async () => {
-      if (!this.loaded) {
-        if (this.file) { try {
-          const text=await readFile(this.file,'utf8');
-          try {this.data=JSON.parse(text);}catch{
-            // Each journal line is a committed snapshot; an interrupted final append is ignored.
-            let restored=false;for(const line of text.trim().split('\n').reverse()){try{const d=JSON.parse(line);if(d.values&&d.indexes){this.data=d;restored=true;break;}}catch{}}
-            if(!restored)throw Error('本机数据日志损坏，请保留原文件并恢复备份。');
-          }
-        } catch (e) { if (e.code !== 'ENOENT') throw e; } }
-        this.loaded = true;
-      }
+      if (!this.loaded) await this.load();
       const result = fn(this.data);
       if (this.file && write) {
         await mkdir(path.dirname(this.file), { recursive: true });
         // Append avoids Windows file-replacement locks. FileStore is single-process demo storage.
-        await appendFile(this.file, '\n'+JSON.stringify(this.data)+'\n', { mode: 0o600 });
+        const line = '\n' + JSON.stringify(this.data) + '\n';
+        await appendFile(this.file, line, { mode: 0o600 });
+        this.fileBytes += Buffer.byteLength(line);
+        if (this.fileBytes > this.compactBytes) {
+          try { await this.compact(); } catch { /* the append is durable; retry on the next write */ }
+        }
       }
       return structuredClone(result);
     });
