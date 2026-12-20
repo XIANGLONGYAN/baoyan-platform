@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/hong-kong-ops.yml'
       - '.github/workflows/xhs-session-ops-check.yml'
+      - 'tools/diagnostics/backup_storage.py'
+      - 'tools/diagnostics/tests/test_backup_storage.py'
       - 'tools/diagnostics/xhs_sessions.py'
       - 'tools/diagnostics/tests/test_xhs_sessions.py'
       - 'tools/diagnostics/xhs_owner_incident.py'
@@ -24,4 +26,4 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
       - name: Check read-only diagnosis and the existing enable transaction offline
-        run: uv run --project backend --extra api --extra model --frozen pytest tools/diagnostics/tests/test_xhs_sessions.py tools/diagnostics/tests/test_xhs_owner_incident.py backend/tests/test_deploy.py -q
+        run: uv run --project backend --extra api --extra model --frozen pytest tools/diagnostics/tests/test_xhs_sessions.py tools/diagnostics/tests/test_xhs_owner_incident.py tools/diagnostics/tests/test_backup_storage.py backend/tests/test_deploy.py -q
