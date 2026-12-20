@@ -1,4 +1,9 @@
-"""Inspect and prune timestamped local deployment backups without touching other data."""
+"""Inspect and prune timestamped deployment backups without touching other data.
+
+Timestamped snapshots are produced by scripts/deploy.py backup() both before a
+release and from the daily timer.  Pruning covers both kinds and always keeps
+the newest complete snapshots.
+"""
 import argparse
 import fcntl
 import json
@@ -21,14 +26,33 @@ def emit(**values):
     print(json.dumps(values, ensure_ascii=False), flush=True)
 
 
-def backup_root(root=ROOT):
-    path = Path(root)
+def backup_root(root=None):
+    path = ROOT if root is None else Path(root)
     if path.is_symlink() or not path.is_dir() or path.resolve(strict=True) != path:
         raise OperationError('Unexpected backup root')
     return path
 
 
-def timestamped_backups(root=ROOT):
+def complete_backup(path):
+    manifest = path / 'backup.json'
+    if manifest.is_symlink() or not manifest.is_file():
+        return False
+    try:
+        data = json.loads(manifest.read_text())
+    except (OSError, ValueError):
+        return False
+    files = data.get('files') if isinstance(data, dict) else None
+    if not isinstance(files, dict):
+        return False
+    for name, digest in files.items():
+        if not isinstance(name, str) or not name or Path(name).is_absolute() or '..' in Path(name).parts:
+            return False
+        if not isinstance(digest, str) or not re.fullmatch(r'[0-9a-f]{64}', digest):
+            return False
+    return True
+
+
+def timestamped_backups(root=None):
     root = backup_root(root)
     entries = []
     for path in sorted(root.iterdir(), key=lambda item: item.name):
@@ -40,10 +64,13 @@ def timestamped_backups(root=ROOT):
     return entries
 
 
-def prune(root=ROOT, keep=3):
+def prune(root=None, keep=3):
     if type(keep) is not int or not 1 <= keep <= 10:
         raise OperationError('keep must be an integer between 1 and 10')
     entries = timestamped_backups(root)
+    incomplete = [path.name for path in entries if not complete_backup(path)]
+    if incomplete:
+        raise OperationError('Incomplete backup directory: ' + ', '.join(incomplete))
     old = entries[:-keep] if len(entries) > keep else []
     for path in old:
         shutil.rmtree(path)
@@ -51,20 +78,32 @@ def prune(root=ROOT, keep=3):
             'deleted': [path.name for path in old]}
 
 
-def inspect(root=ROOT):
-    root = backup_root(root)
-    entries = []
-    for path in sorted(root.iterdir(), key=lambda item: item.name):
-        if path.is_symlink():
-            kind, size = 'symlink', path.lstat().st_size
-        elif path.is_dir():
-            kind = 'dir'
-            size = int(subprocess.check_output(['du', '-sx', '-B1', str(path)], text=True).split()[0])
-        else:
-            kind, size = 'file', path.lstat().st_size
-        entries.append({'name': path.name, 'kind': kind, 'bytes': size,
-                        'timestamped_backup': bool(BACKUP_NAME.fullmatch(path.name))})
-    return entries
+def inspect(root=None, lock_path=None):
+    lock_path = LOCK if lock_path is None else Path(lock_path)
+    with lock_path.open('a') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise OperationError('Backup operation in progress') from None
+        try:
+            root = backup_root(root)
+            entries = []
+            for path in sorted(root.iterdir(), key=lambda item: item.name):
+                timestamped = BACKUP_NAME.fullmatch(path.name) is not None
+                if path.is_symlink():
+                    kind, size = 'symlink', path.lstat().st_size
+                elif path.is_dir():
+                    kind = 'dir'
+                    size = int(subprocess.check_output(
+                        ['du', '-sx', '-B1', str(path)], text=True).split()[0]) if timestamped else None
+                else:
+                    kind, size = 'file', path.lstat().st_size
+                entries.append({'name': path.name, 'kind': kind, 'bytes': size,
+                                'timestamped_backup': timestamped,
+                                'complete': complete_backup(path) if timestamped else None})
+            return entries
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
 
 
 def disk_usage():
@@ -80,8 +119,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == 'inspect':
-            root = backup_root()
-            emit(root=str(root), entries=inspect(root))
+            entries = inspect()
+            emit(root=str(backup_root()), entries=entries)
         else:
             with LOCK.open('a') as lock:
                 fcntl.flock(lock, fcntl.LOCK_EX)

@@ -23,7 +23,7 @@ on:
         type: string
         required: false
       backup_keep:
-        description: Number of newest timestamped local backups to keep (prune-local-backups only)
+        description: Number of newest complete timestamped deployment backups to keep, including pre-release and daily snapshots (prune-local-backups only)
         type: string
         required: false
         default: '3'
