@@ -3,9 +3,9 @@ import path from 'node:path';
 
 const COMPACT_BYTES = 16 * 1024 * 1024;
 const READ_CHUNK_BYTES = 256 * 1024;
-const MAX_SNAPSHOT_BYTES = 64 * 1024 * 1024;
-const LEGACY_READ_BYTES = 4 * 1024 * 1024;
+const MAX_DOCUMENT_BYTES = 500 * 1024 * 1024;
 const CORRUPT_ERROR = '本机数据日志损坏，请保留原文件并恢复备份。';
+const READ_ERROR = '本机数据日志读取不完整，请保留原文件并恢复备份。';
 
 function parseSnapshot(text) {
   try {
@@ -14,21 +14,25 @@ function parseSnapshot(text) {
   } catch { return null; }
 }
 
+async function readFully(handle, buffer, offset, length, position) {
+  let done = 0;
+  while (done < length) {
+    const { bytesRead } = await handle.read(buffer, offset + done, length - done, position + done);
+    if (!bytesRead) throw Error(READ_ERROR);
+    done += bytesRead;
+  }
+}
+
 async function readRange(handle, start, end) {
   const buffer = Buffer.allocUnsafe(end - start);
-  let offset = 0;
-  while (offset < buffer.length) {
-    const { bytesRead } = await handle.read(buffer, offset, buffer.length - offset, start + offset);
-    if (!bytesRead) break;
-    offset += bytesRead;
-  }
-  return offset === buffer.length ? buffer : buffer.subarray(0, offset);
+  if (buffer.length) await readFully(handle, buffer, 0, buffer.length, start);
+  return buffer;
 }
 
 async function previousLine(handle, end) {
   let cursor = end;
   const byte = Buffer.allocUnsafe(1);
-  await handle.read(byte, 0, 1, cursor - 1);
+  await readFully(handle, byte, 0, 1, cursor - 1);
   if (byte[0] === 0x0a) cursor -= 1;
   const lineEnd = cursor;
   let position = cursor;
@@ -36,46 +40,75 @@ async function previousLine(handle, end) {
   while (position > 0) {
     const length = Math.min(READ_CHUNK_BYTES, position);
     position -= length;
-    const { bytesRead } = await handle.read(chunk, 0, length, position);
-    const newline = chunk.subarray(0, bytesRead).lastIndexOf(0x0a);
+    await readFully(handle, chunk, 0, length, position);
+    const newline = chunk.subarray(0, length).lastIndexOf(0x0a);
     if (newline !== -1) {
       const start = position + newline + 1;
-      if (lineEnd - start > MAX_SNAPSHOT_BYTES) throw Error(CORRUPT_ERROR);
       return { start, bytes: await readRange(handle, start, lineEnd) };
     }
-    if (lineEnd - position > MAX_SNAPSHOT_BYTES) throw Error(CORRUPT_ERROR);
   }
-  if (lineEnd > MAX_SNAPSHOT_BYTES) throw Error(CORRUPT_ERROR);
   return { start: 0, bytes: await readRange(handle, 0, lineEnd) };
+}
+
+// A journal written by appendFile starts with a complete snapshot line. A
+// pretty-printed legacy document does not, and must be parsed as a whole so an
+// indented inner object is never mistaken for a top-level snapshot.
+async function firstSnapshotLine(handle, size) {
+  let position = 0;
+  const parts = [];
+  let length = 0;
+  const chunk = Buffer.allocUnsafe(READ_CHUNK_BYTES);
+  while (position < size) {
+    const want = Math.min(READ_CHUNK_BYTES, size - position);
+    await readFully(handle, chunk, 0, want, position);
+    position += want;
+    const view = chunk.subarray(0, want);
+    let start = 0;
+    while (true) {
+      const newline = view.indexOf(0x0a, start);
+      if (newline === -1) break;
+      const segment = view.subarray(start, newline);
+      const line = parts.length ? Buffer.concat([...parts, segment]) : segment;
+      parts.length = 0; length = 0;
+      if (line.length) {
+        return { snapshot: parseSnapshot(line.toString('utf8')), complete: position === size && newline === view.length - 1 };
+      }
+      start = newline + 1;
+    }
+    const rest = view.subarray(start);
+    if (rest.length) {
+      parts.push(rest);
+      length += rest.length;
+      if (length > MAX_DOCUMENT_BYTES) return { snapshot: null, complete: false };
+    }
+  }
+  if (length) return { snapshot: parseSnapshot(Buffer.concat(parts).toString('utf8')), complete: true };
+  return { snapshot: null, complete: false };
 }
 
 // Journal lines are full snapshots. Read backwards from the newest line so a
 // large journal never has to fit in one JavaScript string.
-async function readLatestSnapshot(file) {
-  let handle;
-  try { handle = await open(file, 'r'); }
-  catch (error) { if (error.code === 'ENOENT') return null; throw error; }
-  try {
-    const { size } = await handle.stat();
-    let end = size;
-    while (end > 0) {
-      const line = await previousLine(handle, end);
-      if (line.bytes.length) {
-        const parsed = parseSnapshot(line.bytes.toString('utf8'));
-        if (parsed) return parsed;
-      }
-      if (line.start === 0) break;
-      end = line.start - 1;
+async function readLatestSnapshot(handle, size) {
+  let end = size;
+  while (end > 0) {
+    const line = await previousLine(handle, end);
+    if (line.bytes.length) {
+      let text;
+      try { text = line.bytes.toString('utf8'); } catch { throw Error(CORRUPT_ERROR); }
+      const parsed = parseSnapshot(text);
+      if (parsed) return parsed;
     }
-    return null;
-  } finally { await handle.close(); }
+    if (line.start === 0) break;
+    end = line.start - 1;
+  }
+  return null;
 }
 
 // All state changes use compare-and-set; production Functions must use shared storage.
 export class FileStore {
-  constructor(file = null, { compactBytes = COMPACT_BYTES } = {}) {
+  constructor(file = null, { compactBytes = COMPACT_BYTES, openFile = open } = {}) {
     this.file = file; this.data = { values: {}, indexes: {} }; this.tail = Promise.resolve(); this.loaded = false;
-    this.fileBytes = 0; this.compactBytes = compactBytes;
+    this.fileBytes = 0; this.compactBytes = compactBytes; this.openFile = openFile;
   }
   async load() {
     if (!this.file) { this.loaded = true; return; }
@@ -83,8 +116,19 @@ export class FileStore {
     try { info = await stat(this.file); }
     catch (error) { if (error.code !== 'ENOENT') throw error; }
     if (!info) { this.loaded = true; return; }
-    let data = await readLatestSnapshot(this.file);
-    if (!data && info.size <= LEGACY_READ_BYTES) data = parseSnapshot(await readFile(this.file, 'utf8'));
+    const handle = await this.openFile(this.file, 'r');
+    let data;
+    try {
+      const first = await firstSnapshotLine(handle, info.size);
+      if (first.snapshot) {
+        data = first.complete ? first.snapshot : (await readLatestSnapshot(handle, info.size)) || first.snapshot;
+      } else {
+        if (info.size <= MAX_DOCUMENT_BYTES) {
+          try { data = parseSnapshot(await readFile(this.file, 'utf8')); } catch { data = null; }
+        }
+        if (!data) data = await readLatestSnapshot(handle, info.size);
+      }
+    } finally { await handle.close(); }
     if (!data) throw Error(CORRUPT_ERROR);
     this.data = data;
     this.fileBytes = info.size;
