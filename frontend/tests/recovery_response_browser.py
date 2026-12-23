@@ -52,11 +52,6 @@ def run(browser, width, case):
                 data = {} if broken and case==key else dict(items=[],total=0)
             elif key=='latest':
                 data = {} if broken and case=='feed' else dict(items=[],version='v1')
-            elif key=='wechat-accounts':
-                data = {} if broken and case=='accounts' else [dict(id='f',target='a',label='样例公众号')]
-            elif key=='follows':
-                data = dict(accounts=[], follows=[dict(id='f',enabled=True,platform='wechat',target='a',
-                                                        evidence=[],label='样例公众号')])
             elif '/web-api/' in path:
                 data=[]
             else:
@@ -78,22 +73,13 @@ def run(browser, width, case):
             click('重新搜索')
             expect(page.get_by_role('button',name='重新搜索')).to_be_enabled()
             assert calls.count('items')==calls.count('sources')==3
-        elif case in ('feed','accounts'):
+        elif case == 'feed':
             page.goto(origin+'/research/messages?digest=messages')
-            if case=='feed':
-                expect(page.get_by_text('消息读取失败，请刷新消息。')).to_be_visible()
-                expect(page.get_by_text('还没有收到公众号或关键词推送。')).to_have_count(0)
-                broken=False
-                click('刷新消息')
-                expect(page.get_by_text('还没有收到公众号或关键词推送。')).to_be_visible()
-            else:
-                click('添加公众号')
-                panel=page.get_by_role('dialog',name='添加公众号')
-                expect(panel.get_by_text('公众号列表读取失败。',exact=False)).to_be_visible()
-                expect(panel.get_by_text('还没有关注的公众号。')).to_have_count(0)
-                broken=False
-                panel.get_by_role('button',name='重试',exact=True).click()
-                expect(panel.get_by_text('样例公众号',exact=True)).to_be_visible()
+            expect(page.get_by_text('消息读取失败，请刷新消息。')).to_be_visible()
+            expect(page.get_by_text('还没有收到消息或关键词推送。')).to_have_count(0)
+            broken=False
+            click('刷新消息')
+            expect(page.get_by_text('还没有收到消息或关键词推送。')).to_be_visible()
         else:
             page.goto(origin+'/research?session='+sid)
             question=page.locator('#experience-question')
@@ -134,7 +120,7 @@ if __name__=='__main__':
                                 headless=True) as browser:
             failures=[]
             for width in (1366,375):
-                for case in ('feed','accounts','sources','items','session','switch'):
+                for case in ('feed','sources','items','session','switch'):
                     try:
                         run(browser,width,case)
                         print('PASS',width,case,flush=True)
