@@ -6,7 +6,7 @@ import type { components } from './api.generated';
 import { Dialog } from '../../shared/Dialog';
 import { request } from '../../shared/http';
 import { useAuth } from '../accounts/AuthProvider';
-import ZhihuLogin, { useZhihuLogin } from './ZhihuLogin';
+import ZhihuLogin from './ZhihuLogin';
 import PersonalLogin from './PersonalLogin';
 import { localXhsLogin, useXhsWindow } from './useXhsWindow';
 import './platform-connections.css';
@@ -32,7 +32,7 @@ function useStatus<T extends LoginWindow>(key: readonly string[], path: string, 
     queryFn: ({signal}) => request<T>(path,{signal:AbortSignal.any([signal,AbortSignal.timeout(10000)])})});
 }
 
-function Contents({owner,zhihu}: {owner:string;zhihu:ReturnType<typeof useZhihuLogin>}) {
+function Contents({owner}: {owner:string}) {
   const [params] = useSearchParams();
   // Only describe the selected round. Search evidence never authenticates a user.
   const round = useQuery<components['schemas']['TurnView']>({
@@ -85,7 +85,7 @@ function Contents({owner,zhihu}: {owner:string;zhihu:ReturnType<typeof useZhihuL
     <section><h3>知乎</h3>
       {capability.data && <small>{capability.data.zhihu_search_configured ? '公开检索已配置' :
         capability.data.zhihu_public_links ? '可搜索公开链接' : '公开检索未配置'}</small>}
-      <ZhihuLogin {...zhihu} />
+      <ZhihuLogin owner={owner} />
     </section>
   </div>;
 }
@@ -106,7 +106,6 @@ function OwnerConnections({owner, guideHost}: GuideProps & {owner: string}) {
   const [params] = useSearchParams();
   // Keep only a user-started Zhihu check alive while the dialog is hidden.
   // The keyed owner boundary tears it down immediately at sign-out or switch.
-  const zhihu = useZhihuLogin(owner, open);
   const guide = !dismissed && !params.has('task') && ['/research','/research/unified'].includes(pathname);
   return <div className="platform-entry">
     <button type="button" className="platform-trigger" onClick={() => {if (guide) dismiss(); setOpen(true);}}>平台连接</button>
@@ -115,7 +114,7 @@ function OwnerConnections({owner, guideHost}: GuideProps & {owner: string}) {
       <button type="button" onClick={dismiss}>知道了</button>
     </aside>, guideHost)}
     <Dialog open={open} title="平台连接" onClose={() => setOpen(false)}>
-      {open && <Contents owner={owner} zhihu={zhihu} />}
+      {open && <Contents owner={owner} />}
     </Dialog>
   </div>;
 }

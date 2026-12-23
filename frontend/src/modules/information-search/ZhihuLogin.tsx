@@ -1,6 +1,9 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { request } from '../../shared/http';
 
-type Status = 'idle' | 'checking' | 'logged_in' | 'not_logged_in' | 'unknown' | 'unavailable' | 'last_check';
+type Status = 'logged_in' | 'not_logged_in' | 'unknown';
+type PersonalStatus = {status: Status; confirmed?: boolean; updated_at?: number | null};
 
 const signin = 'https://www.zhihu.com/signin';
 
@@ -42,88 +45,49 @@ export function useZhihuReader(owner: string, open: boolean) {
   return readerReady;
 }
 
-export function useZhihuLogin(owner: string, open: boolean) {
-  const readerReady = useZhihuReader(owner, open);
-  const [status, setStatus] = useState<Status>('idle');
-  const [lastCheck, setLastCheck] = useState('');
-  const stop = useRef<(() => void) | null>(null);
-  useEffect(() => {
-    setLastCheck('');
-    setStatus('idle');
-    return () => { stop.current?.(); };
-  }, [owner]);
-
-  useEffect(() => {
-    if (!open || readerReady === null) return;
-    if (readerReady) {
-      setStatus(current => current === 'unavailable' ? 'idle' : current);
-    } else {
-      stop.current?.();
-      setLastCheck('');
-      setStatus(current => current === 'idle' ? 'idle' : 'unavailable');
-    }
-  }, [open, readerReady]);
-
-  function check() {
-    stop.current?.();
-    const requestId = crypto.randomUUID();
-    const {port1, port2} = new MessageChannel();
-    const deadline = window.setTimeout(() => finish('unavailable'), 6000);
-    const expiry = window.setTimeout(() => finish('unknown'), 5 * 60 * 1000 + 1000);
-    function finish(next: Status) {
-      if (stop.current !== cancel) return;
-      cancel();
-      setStatus(next);
-    }
-    function cancel() {
-      stop.current = null;
-      clearTimeout(deadline);
-      clearTimeout(expiry);
-      port1.postMessage({action:'cancel'});
-      port1.close();
-    }
-    stop.current = cancel;
-    setStatus('checking');
-    let confirmed = '';
-    port1.onmessage = ({data}) => {
-      if (stop.current !== cancel || data?.requestId !== requestId) return;
-      if (data.status === 'zhihu-done') {
-        setLastCheck(confirmed);
-        return finish(confirmed ? 'last_check' : 'unknown');
-      }
-      if (data.status !== 'zhihu-state') return finish('unavailable');
-      clearTimeout(deadline);
-      confirmed = data.state === 'logged_in' || data.state === 'not_logged_in'
-        ? new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false}) +
-          (data.state === 'logged_in' ? ' 确认已登录' : ' 确认未登录') : '';
-      setStatus(data.state === 'logged_in' || data.state === 'not_logged_in' ? data.state : 'unknown');
-    };
-    window.postMessage({channel:'yanlu-local-reader-v2', action:'zhihu-status', requestId, userId:owner}, location.origin, [port2]);
-  }
-
-  function login(event: MouseEvent<HTMLAnchorElement>) {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    // Native navigation stays available during detection and after a failed check.
-    if (!readerReady || status === 'unavailable') return;
-    event.preventDefault();
-    if (status !== 'checking') check();
-  }
-  return {status,login,readerReady,lastCheck};
-}
-
-export default function ZhihuLogin({status,login,readerReady,lastCheck}:ReturnType<typeof useZhihuLogin>) {
+export default function ZhihuLogin({owner}: {owner: string}) {
+  const queryClient = useQueryClient();
+  const [confirming, setConfirming] = useState(false);
+  const status = useQuery<PersonalStatus>({
+    queryKey: ['zhihu-personal-status', owner],
+    queryFn: ({signal}) => request<PersonalStatus>('/information-search/zhihu-personal-status', {
+      expectedUser: owner, signal: AbortSignal.timeout(10000),
+    }),
+    gcTime: 0, retry: false,
+  });
+  const save = useMutation({
+    mutationFn: (next: 'logged_in' | 'not_logged_in') => request<PersonalStatus>('/information-search/zhihu-personal-status', {
+      method: 'PUT', expectedUser: owner,
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({status: next}),
+      signal: AbortSignal.timeout(10000),
+    }),
+    onSuccess: data => {
+      queryClient.setQueryData(['zhihu-personal-status', owner], data);
+      setConfirming(false);
+    },
+  });
+  const current = status.data?.status;
+  const message = status.isPending ? '正在读取知乎登录状态…'
+    : status.isError ? '暂时无法读取知乎登录状态。'
+    : current === 'logged_in' ? '本人已登录'
+    : current === 'not_logged_in' ? '本人未登录'
+    : '尚未确认知乎登录状态';
   return <>
-    <p role="status">{{
-      idle:readerReady ? '可检查本人登录状态' : '在知乎查看原文，登录状态以知乎页面为准。',
-      checking:'正在检查知乎登录状态…',
-      logged_in:'本人已登录',
-      last_check:'上次检查 · ' + lastCheck,
-      not_logged_in:'本人未登录，请在知乎页面完成登录。',
-      unknown:'暂时无法确认本人登录状态。',
-      unavailable:'请在知乎页面确认登录状态。',
-    }[status]}</p>
-    <a className="button button--secondary" href={signin} target="_blank" rel="noreferrer" onClick={login}>
-      {status === 'last_check' ? '重新检查知乎' : status === 'logged_in' ? '打开知乎' : '登录知乎'}
-    </a>
+    <p role="status">{message}</p>
+    {status.data?.confirmed && <small>本人确认</small>}
+    <a className="button button--secondary" href={signin} target="_blank" rel="noreferrer"
+      onClick={() => { save.reset(); setConfirming(true); }}>登录知乎</a>
+    {confirming && <div role="dialog" aria-label="确认知乎登录状态" className="zhihu-confirm">
+      <p>请确认你在知乎官网的登录状态</p>
+      <div className="zhihu-confirm-actions">
+        <button type="button" className="button button--primary" disabled={save.isPending}
+          onClick={() => save.mutate('logged_in')}>已登录</button>
+        <button type="button" className="button button--secondary" disabled={save.isPending}
+          onClick={() => save.mutate('not_logged_in')}>未登录</button>
+      </div>
+      <a href={signin} target="_blank" rel="noreferrer">重新打开知乎官网</a>
+      {save.isError && <p role="alert">保存失败，请重试。</p>}
+    </div>}
   </>;
 }
