@@ -108,7 +108,6 @@ function Digest({ owner }: { owner: string }) {
         <div className="information-actions">
           <Link to="/research/messages?digest=official&tools=notices" onClick={closeSetup}>公告搜索与订阅</Link>
           <Link to="/research/messages?digest=messages&tools=wechat" onClick={closeSetup}>消息记录与导入</Link>
-          <Link to="/research/messages?digest=messages&tools=wechat" onClick={closeSetup}>消息记录与导入</Link>
         </div>
         <FollowingPanel onSubmitReady={registerSchool} onDirtyChange={markSchoolDirty}
           onSaved={closeSetup} />

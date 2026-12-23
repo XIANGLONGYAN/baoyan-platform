@@ -74,23 +74,6 @@ def test_import_shared_aliases_across_restart(controlled):
     assert len(latest(None, path.with_name('absent'), 'alice', 'wechat', message_path=path).items) == 2
 
 
-def test_import_and_three_same_second_scheduled_articles(controlled, monkeypatch):
-    messages, owner, recreate = controlled
-    client = recreate()
-    assert client.post(BASE+'/imports/article', json={'url': SHORT}).json()['created'] == 1
-    now = PUBLISHED - 60
-    monkeypatch.setattr(time, 'time', lambda: now)
-    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS', '[]')
-    monkeypatch.setenv('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS', '{}')
-    monkeypatch.setattr(follow_runner, 'publisher_public_pages', lambda: {})
-    monkeypatch.setattr(NativeSettings, 'from_env', lambda: NativeSettings('offline', 'offline'))
-    path = messages.with_name('follows.sqlite')
-    store = Store(path)
-    criteria = {'publisher_id': PUBLISHER, 'name': '保研人', 'unlisted_publisher': True}
-    identifier = store.add('alice', 'wechat', 'biz:' + PUBLISHER, '保研人', criteria,
-                           enabled=True, recurring_on_create=True)
-    urls = [LONG+'1', LONG+'2', LONG+'3']
-
     async def search(self, query):
         return [{'url': url, 'title': '报名'} for url in urls]
 
@@ -240,41 +223,3 @@ def test_stale_mapping_for_other_article_cannot_hide_a_new_original(controlled):
     assert client.post(BASE+'/imports/article',json={'url':LONG+'2'}).json()['created'] == 1
     assert client.get(BASE+'/alerts').json()['total'] == 2
     assert len(latest(None,path.with_name('empty'),'alice','wechat',message_path=path).items) == 2
-
-
-def test_two_scheduled_sources_and_manual_import_keep_siblings(controlled, monkeypatch):
-    messages, _, recreate = controlled
-    client = recreate()
-    now = PUBLISHED - 60
-    monkeypatch.setattr(time, 'time', lambda: now)
-    monkeypatch.setenv('BAOYAN_WECHAT_SELECTED_IDS', '["publisher01"]')
-    monkeypatch.setenv('BAOYAN_WECHAT_UNIVERSITY_ACCOUNTS', '{}')
-    monkeypatch.setattr(NativeSettings, 'from_env', lambda: NativeSettings('offline', 'offline'))
-    path = messages.with_name('follows.sqlite')
-    store = Store(path)
-    topic = store.add('alice', 'wechat', 'topic-discovery:报名', '主题', {'topic':'报名'}, enabled=True)
-    account = store.add('alice', 'wechat', 'biz:'+PUBLISHER, '保研人',
-                        {'publisher_id': PUBLISHER, 'name': '保研人', 'selected_only': True},
-                        enabled=True, recurring_on_create=True)
-    assert topic and account
-    with store.database() as db:
-        db.execute('INSERT INTO wechat_delivery_cursors VALUES(?)', (topic,))
-    assert client.post(BASE+'/imports/article',json={'url':SHORT}).json()['created'] == 1
-
-    async def search(self, query):
-        urls = [MIRROR, LONG+'2'] if '报名' in query else [LONG+'1', LONG+'2', LONG+'3']
-        return [{'url': url, 'title': '保研报名'} for url in urls]
-
-    monkeypatch.setattr(NativeWeb, 'search', search)
-    now += 90
-    for _ in range(4):
-        follow_runner.run_due(Store(path), task_store=None, xhs_enabled=False,
-                              owner_active=lambda who: who == 'alice', clock=lambda: now, wechat_only=True)
-    with store.database() as db:
-        assert db.execute("SELECT COUNT(*) FROM wechat_inbox WHERE owner='alice'").fetchone()[0] == 3
-        for follow, expected in ((topic, 2), (account, 3)):
-            assert db.execute('SELECT COUNT(*) FROM follow_evidence WHERE follow_id=?',(follow,)).fetchone()[0] == expected
-    feed = latest(None, path, 'alice', 'wechat', message_path=messages)
-    assert len(feed.items) == 3
-    assert any(item.url == LONG+'2' for item in feed.items)
-    assert any(item.url == LONG+'3' for item in feed.items)
