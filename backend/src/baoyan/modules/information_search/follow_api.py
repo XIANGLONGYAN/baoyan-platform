@@ -24,16 +24,10 @@ from .school_names import SCHOOL_NAMES
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Path
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 
-from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS
 from .scope import ScopeError, resolve_scope
 from .follows import UpdatesUnavailable
 
 
-CAMPUS_NAMES = {
-    'tju_yz': '天津大学研究生招生',
-    'SJTUME-PG': '上海交通大学机械与动力工程学院研究生',
-    'shsmuyzb': '上海交通大学医学院研究生招生',
-}
 Platform = Literal['wechat', 'xiaohongshu', 'zhihu']
 
 
@@ -353,8 +347,7 @@ def create_router(store, discoveries, owner_dependency, *, verification_enqueue=
     @router.get('/follows', response_model=FollowList)
     def follows(owner: str = Depends(owner_dependency)):
         return {
-            'accounts': [{'id': alias, 'label': label} for alias, label in CAMPUS_NAMES.items()
-                         if alias in UNIVERSITY_WECHAT_IDS],
+            'accounts': [],
             'follows': [item for item in store.list(owner) if item.get('platform') != 'wechat'],
         }
 
@@ -441,15 +434,7 @@ def create_router(store, discoveries, owner_dependency, *, verification_enqueue=
     def create(payload: FollowInput, owner: str = Depends(owner_dependency)):
         if payload.platform == 'wechat':
             raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
-        if payload.platform == 'wechat':
-            alias = payload.account
-            if alias not in CAMPUS_NAMES or alias not in UNIVERSITY_WECHAT_IDS or (
-                payload.discovery_id is not None or payload.candidate_index is not None or payload.query is not None
-            ):
-                raise HTTPException(422, detail={'code': 'FOLLOW_TARGET_INVALID'})
-            label, criteria = CAMPUS_NAMES[alias], {'account': alias}
-            target = alias
-        elif payload.platform == 'zhihu':
+        if payload.platform == 'zhihu':
             words = unicodedata.normalize('NFKC', payload.query or '').casefold().split()
             if (payload.enable_on_create is not None or payload.account is not None
                     or payload.discovery_id is not None or payload.candidate_index is not None
