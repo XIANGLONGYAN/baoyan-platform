@@ -35,6 +35,8 @@ def verify(browser, width):
     qq_requests = []
     null_qr = False
     identity_requests = []
+    zhihu_status = 'unknown'
+    zhihu_updates = []
 
     def serve(route):
         nonlocal logged, probe_failure
@@ -47,6 +49,12 @@ def verify(browser, width):
             data = dict(id=owner, email=owner+'@example.org', is_active=True, is_verified=True)
         elif path == '/information-search/platform-capabilities':
             data = dict(zhihu_search_configured=True, xhs_collection_enabled=True)
+        elif path == '/information-search/zhihu-personal-status':
+            if route.request.method == 'PUT':
+                payload = route.request.post_data_json
+                zhihu_updates.append(payload['status'])
+                zhihu_status = payload['status']
+            data = dict(status=zhihu_status, confirmed=zhihu_status != 'unknown', updated_at=1.0 if zhihu_status != 'unknown' else None)
         elif '/qq/' in path:
             qq_requests.append(path)
             return route.fulfill(status=410,json={})
@@ -119,6 +127,7 @@ def verify(browser, width):
         chooser.select_option('zhihu')
         trigger.click()
         dialog=page.get_by_role('dialog',name='平台连接')
+        xhs = dialog.locator('section').filter(has=page.get_by_role('heading',name='小红书',exact=True))
         for name in ('小红书','微信','知乎'):
             expect(dialog.get_by_role('heading',name=name,exact=True)).to_be_visible()
         zhihu = dialog.locator('section').filter(has=page.get_by_role('heading',name='知乎',exact=True))
@@ -127,7 +136,7 @@ def verify(browser, width):
         expect(login).to_have_attribute('target','_blank')
         expect(zhihu.get_by_text('阅读器',exact=False)).to_have_count(0)
         expect(zhihu.get_by_role('button')).to_have_count(0)
-        expect(zhihu.get_by_text('在知乎查看原文，登录状态以知乎页面为准。')).to_be_visible()
+        expect(zhihu.get_by_text('尚未确认知乎登录状态')).to_be_visible()
         expect(dialog.get_by_text('工作台公开检索凭据',exact=False)).to_have_count(0)
         context.route('https://www.zhihu.com/signin',lambda route:route.fulfill(body='<h1>Official login destination fixture</h1>',content_type='text/html'))
         with page.expect_popup() as popup:
@@ -135,17 +144,14 @@ def verify(browser, width):
         expect(popup.value).to_have_url('https://www.zhihu.com/signin')
         expect(dialog).to_be_visible()
         popup.value.close()
-        page.evaluate("""() => {
-          window.boundReader = true;
-          window.addEventListener('message', event => {
-            const {action, requestId} = event.data || {};
-            if(action === 'zhihu-status') event.ports[0].postMessage({requestId,status:'zhihu-state',state:'logged_in'});
-          });
-          dispatchEvent(new Event('yanlu-reader-connected'));
-        }""")
-        expect(zhihu.get_by_text('可检查本人登录状态')).to_be_visible()
-        login.click()
+        confirm = zhihu.get_by_role('dialog',name='确认知乎登录状态')
+        expect(confirm.get_by_text('请确认你在知乎官网的登录状态',exact=True)).to_be_visible()
+        expect(confirm.get_by_role('link',name='重新打开知乎官网',exact=True)).to_have_attribute('href','https://www.zhihu.com/signin')
+        with page.expect_response(lambda r: '/information-search/zhihu-personal-status' in r.url and r.request.method == 'PUT'):
+            confirm.get_by_role('button',name='已登录',exact=True).click()
         expect(zhihu.get_by_text('本人已登录',exact=True)).to_be_visible()
+        expect(zhihu.get_by_text('本人确认',exact=True)).to_be_visible()
+        assert zhihu_updates == ['logged_in']
         assert len(context.pages)==1
         expect(dialog.get_by_text('网站授权尚未启用。')).to_have_count(0)
         expect(dialog.locator('iframe')).to_have_count(0)
@@ -219,7 +225,7 @@ def verify(browser, width):
         page.wait_for_timeout(3500)
         assert len(status_calls)==limited_count
         logged=True
-        expect(dialog.get_by_text('本人已登录')).to_be_visible(timeout=10000)
+        expect(xhs.get_by_text('本人已登录')).to_be_visible(timeout=10000)
         expect(dialog.get_by_role('img',name='小红书登录二维码')).to_have_count(0)
         assert issued==['','replace_qr=qr1']
         confirmed_count=len(status_calls)
@@ -233,17 +239,17 @@ def verify(browser, width):
         expect(field).to_have_value('')
         expect(chooser).to_have_value('zhihu')  # Explicit URL filter survives sign-in changes.
         trigger.click()
-        expect(dialog.get_by_text('本人未登录')).to_be_visible()
+        expect(xhs.get_by_text('本人未登录')).to_be_visible()
         expect(dialog.get_by_role('img',name='小红书登录二维码')).to_have_count(0)
         null_qr=True
         dialog.get_by_role('button',name='刷新登录状态').click()
-        expect(dialog.get_by_text('本人登录状态待确认')).to_be_visible()
+        expect(xhs.get_by_text('本人登录状态待确认')).to_be_visible()
         dialog.get_by_role('button',name='获取小红书二维码').click()
-        expect(dialog.get_by_text('本人已登录')).to_be_visible()
+        expect(xhs.get_by_text('本人已登录')).to_be_visible()
         null_qr=False
         logged=False
         dialog.get_by_role('button',name='刷新登录状态').click()
-        expect(dialog.get_by_text('本人未登录')).to_be_visible()
+        expect(xhs.get_by_text('本人未登录')).to_be_visible()
         dialog.get_by_role('button',name='获取小红书二维码').click()
         expect(dialog.get_by_role('img',name='小红书登录二维码')).to_be_visible()
         dialog.get_by_role('button',name='关闭',exact=True).click()

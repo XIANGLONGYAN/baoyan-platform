@@ -84,7 +84,7 @@ export default function ReaderGuide({login = false}: {login?: boolean}) {
         <li>没看到连接页？在同一浏览器打开或刷新<strong>工作台标签页</strong>。点右上角<strong>拼图图标（扩展）</strong> → “研路 · 本机原文阅读器”。找不到拼图时，从右上角菜单打开“扩展”。
           <div><button type="button" onClick={() => void copy(workbench,'工作台地址')}>复制工作台地址</button></div>
         </li>
-        <li>在连接页确认，图标出现 ✓ 即已绑定。{login ? '回到“平台连接”点击“登录知乎”检查状态。' : '如果补读未开始，重新打开对应收藏。'}</li>
+        <li>在连接页确认，图标出现 ✓ 即已绑定。{login ? '回到“平台连接”确认知乎登录状态。' : '如果补读未开始，重新打开对应收藏。'}</li>
       </ol>
       <div role="status">{message}</div>
     </details>
