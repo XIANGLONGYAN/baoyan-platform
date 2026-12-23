@@ -76,6 +76,7 @@ function Snapshot({ item, job, onEdit, onRetry, onConfirm, confirmPending }: Sna
       <p role="status">还不能确定哪位学术作者是这位导师，暂未统计论文。请核对作者信息。</p>
       {job.result.user_decision === 'rejected' && <p role="status">已标记为“都不是”。请补充或更正导师资料后重新核查。</p>}
       {job.result.user_decision === 'unsure' && <p className="intent-muted">你暂时无法判断；稍后可从历史记录继续确认。</p>}
+      {job.result.user_decision === 'confirmed' && <p role="status">已确认导师身份，正在重新核查。</p>}
       {(!candidates.length || job.result.user_decision === 'rejected') && <>
         <p>当前导师：{job.target.name} · {job.target.school}{job.target.department ? ` · ${job.target.department}` : ''}</p>
         {job.target.homepage && <p><a href={job.target.homepage} target="_blank" rel="noopener noreferrer">官方主页</a></p>}

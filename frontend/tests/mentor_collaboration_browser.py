@@ -115,9 +115,11 @@ def verify(browser, width):
     expect(page.get_by_text('本次核对 0 篇去重论文')).to_have_count(0)
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.locator('.collaboration-candidate').first.locator('input[type=radio]').check()
-    with page.expect_request(lambda request: request.url.endswith('/confirm')) as confirm_request:
+    with page.expect_response(lambda response: response.url.endswith('/confirm')) as confirm_response:
         page.get_by_role('button', name='确认是这位导师并继续', exact=True).click()
-    assert confirm_request.value.post_data_json == {'decision': 'confirm', 'author_id': A}
+    assert confirm_response.value.ok
+    assert confirm_response.value.request.post_data_json == {'decision': 'confirm', 'author_id': A}
+    expect(page.get_by_text('已确认导师身份，正在重新核查。')).to_be_visible()
     expect(page.get_by_text('本次核对 0 篇去重论文')).to_have_count(0)
 
     # A source-incomplete snapshot has no candidates and offers the two next steps.
