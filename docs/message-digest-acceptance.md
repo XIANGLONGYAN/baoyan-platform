@@ -13,7 +13,7 @@
 - 前端 OpenAPI 校验、类型检查、首页测试及生产构建。
 - 移除后的桌面和移动端截图见 [前端检查](frontend-review/wechat-removal/README.md)。
 - [公告浏览器用例](../frontend/tests/notice_page_browser.py)使用实际账号会话、FastAPI、任务和 SQLite，外部官网搜索、读取和提取使用固定样例。覆盖 1440px 和 375px 的真实页面。
-- 消息布局、关注草稿和申请确认浏览器测试位于 `scripts/check_message_digest_*.py`。申请、关注及所需持久化使用隔离 SQLite。公众号搜索和文章内容为受控样例。
+- 消息布局、关注草稿和申请确认浏览器测试位于 `frontend/tests/`（如 `platform_connections_browser.py`、`zhihu_follow_browser.py`、`library-summary-browser.py`）。申请、关注及所需持久化使用隔离 SQLite。公众号搜索和文章内容为受控样例。
 
 本分支基于先行的 QQ 退役候选。启用或发布由管理员统一处理。
 
@@ -21,4 +21,4 @@
 
 导航、材料原文件和研究结果移除图文读取入口。旧的图文读取地址回到经验搜集，材料的原文件、提取文字、下载和删除仍在原入口。
 
-已有公众号、院校、知乎或导师关注的账号打开消息速递时径直进入收件箱。首次访问且没有任何关注的账号可以从同一弹窗配置学校学院和公众号。已核实 [GitHub Actions 失败记录](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/46120263167) 中的弹窗拦截原因。
+已有院校、知乎或导师关注的账号打开消息速递时径直进入收件箱。首次访问且没有任何关注的账号可以从同一弹窗配置学校学院；公众号通过「查找公众号」独立搜索，不再影响收件箱配置。已核实 [GitHub Actions 失败记录](https://github.com/XIANGLONGYAN/baoyan-platform/actions/runs/46120263167) 中的弹窗拦截原因。
