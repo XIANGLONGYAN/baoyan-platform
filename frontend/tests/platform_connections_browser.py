@@ -39,7 +39,7 @@ def verify(browser, width):
     zhihu_updates = []
 
     def serve(route):
-        nonlocal logged, probe_failure
+        nonlocal logged, probe_failure, zhihu_status
         url = urlsplit(route.request.url)
         path = url.path.removeprefix('/web-api')
         if not url.path.startswith('/web-api/'):

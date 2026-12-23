@@ -61,7 +61,7 @@ class Store:
 
 def create_router(path: Path, owner_dependency):
     store = Store(path)
-    router = APIRouter(prefix='/web-api/information-search', tags=['information-search'])
+    router = APIRouter(tags=['information-search'])
 
     @router.get('/zhihu-personal-status', response_model=ZhihuPersonalStatus)
     def get_status(owner: str = Depends(owner_dependency)):
