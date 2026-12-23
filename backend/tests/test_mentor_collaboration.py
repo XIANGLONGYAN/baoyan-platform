@@ -112,7 +112,15 @@ def test_unconfirmed_identity_never_publishes_edges(network,approved,forged):
 
 def test_failed_metadata_resumes_without_repeating_successful_search_and_model(network):
     client,_,item,_,job,queue=network
-    web=Web();model=Model();index=Index();index.fail_once=True
+    class FailingIndex(Index):
+        def __init__(self):
+            super().__init__();self.failed=False
+        async def __call__(self,path,params):
+            if not self.failed and path=='authors':
+                self.failed=True;self.calls.append((path,params))
+                raise WebError('NETWORK_METADATA_UNAVAILABLE')
+            return await super().__call__(path,params)
+    web=Web();model=Model();index=FailingIndex()
     failed=run(client,job,web,model,index)
     assert failed['status']=='failed' and failed['error']=='NETWORK_METADATA_UNAVAILABLE'
     r=client.post(f'{BASE}/{item["id"]}/collaboration-network/{job["id"]}/resume',headers=HEADERS)
@@ -561,6 +569,6 @@ def test_rejecting_candidates_records_the_decision_without_counting(network):
                   json={'decision':'reject'},headers=HEADERS)
     assert r.status_code==200,r.text
     result=r.json()
-    assert result['user_decision']=='rejected'
+    assert result['result']['user_decision']=='rejected'
     assert result['result']['outcome']=='identity_unconfirmed'
     assert result['result']['identity'] is None

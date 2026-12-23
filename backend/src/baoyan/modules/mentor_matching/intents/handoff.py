@@ -232,7 +232,8 @@ def for_outreach(row, profile_revision, *, networks=None, owner=None, versions=N
         'contact_email': info.email,
     }
     if networks and owner and not changed_identity:
-        identity = {k: target.get(k) or '' for k in ('name', 'school', 'department')}
+        identity = {k: str(getattr(info, k) or target.get(k) or '')
+                    for k in ('name', 'school', 'department', 'orcid', 'representative_doi')}
         identity['homepage'] = target.get('official_profile') or ''
         for job in networks.listing(owner, row['id']):
             result = job['result']
