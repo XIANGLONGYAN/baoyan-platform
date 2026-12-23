@@ -17,11 +17,17 @@ from baoyan.modules.message_sources.wechat_search import (
 from baoyan.modules.zhihu.connector import ZhihuSearch, ZhihuSearchError
 from baoyan.web_sources import WebError
 from .api import Mentor, identity_excerpt, matches_follow_terms, scoped_query, source_url
-from .follow_api import CAMPUS_NAMES
 from .wechat_invites import selected_publisher
 from .wechat_delivery import publisher_bucket, university_column
 from .xhs import XhsSearchUnavailable
 from .xhs_queue import BUSY_CODES, search_xhs_in_worker
+
+CAMPUS_NAMES = {
+    'tju_yz': '天津大学研究生招生',
+    'SJTUME-PG': '上海交通大学机械与动力工程学院研究生',
+    'shsmuyzb': '上海交通大学医学院研究生招生',
+}
+
 
 
 PAUSE = {

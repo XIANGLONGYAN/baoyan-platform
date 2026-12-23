@@ -4,21 +4,15 @@ from contextlib import closing
 from datetime import datetime
 import sqlite3
 
-from fastapi import FastAPI, Header
-from fastapi.testclient import TestClient
 import pytest
 
-from baoyan.accounts import AccountSettings, can_run_background_job
 from baoyan.jobs import build_queue
-from baoyan.modules.information_search.follow_api import create_router
 from baoyan.modules.information_search.follow_runner import run_due
-from baoyan.modules.information_search.follows import BUSY_RETRY_SECONDS, INTERVAL_SECONDS, LEASE_SECONDS, Store
+from baoyan.modules.information_search.follows import BUSY_RETRY_SECONDS, INTERVAL_SECONDS, Store
 from baoyan.modules.information_search.xhs import XhsSearchUnavailable
-from baoyan.modules.message_sources.wechat_search import UNIVERSITY_WECHAT_IDS, WeChatHit, WeChatResults
 from baoyan.modules.xiaohongshu.schemas import ResearchRequest
 from baoyan.modules.xiaohongshu.settings import Settings
 from baoyan.modules.xiaohongshu.store import TaskStore
-from test_web import web
 
 
 @pytest.fixture
