@@ -62,6 +62,7 @@ export default function LibraryPage() {
   const submitted = params.has('name');
   const libraryStatus = useQuery({ queryKey: ['mentor-library-status'], queryFn: api.status, enabled: !mentorId, retry: false });
   const mentorCount = libraryStatus.data?.counts?.mentors;
+  const reviewCount = libraryStatus.data?.counts?.reviews;
   const results = useQuery({ queryKey: ['mentor-library-search', searchParams.toString()], queryFn: () => api.search(searchParams), enabled: submitted && !mentorId, retry: false });
   const page = Number(params.get('page') || 1);
   const totalPages = results.data ? Math.ceil(results.data.total / 20) : 0;
@@ -73,7 +74,7 @@ export default function LibraryPage() {
     setParams(next);
   }
   return <div className="ml-page">{mentorId ? <Detail key={mentorId} id={mentorId} version={params.get('dataset_version') || ''} /> : <>
-    <PageHead title="发现导师" description={typeof mentorCount === 'number' ? `导师库已收录 ${mentorCount.toLocaleString('zh-CN')} 位导师` : undefined} actions={<Link className="button button--secondary" to="/mentor-intents"><Bookmark size={16} aria-hidden="true" />意向导师</Link>} />
+    <PageHead title="发现导师" description={typeof mentorCount === 'number' ? `导师库已收录 ${mentorCount.toLocaleString('zh-CN')} 位导师${typeof reviewCount === 'number' ? `，共 ${reviewCount.toLocaleString('zh-CN')} 条评价` : ''}` : undefined} actions={<Link className="button button--secondary" to="/mentor-intents"><Bookmark size={16} aria-hidden="true" />意向导师</Link>} />
     {libraryStatus.isError && <button type="button" className="text-link" onClick={() => libraryStatus.refetch()}>重新读取导师数量</button>}
     <div className="ml-search-layout"><form className="ml-form" onSubmit={event => { event.preventDefault(); setParams({ name: name.trim(), institution: institution.trim(), page: '1' }); }}>
       <label>导师姓名<SearchHistory field="mentor-library.name" value={name} select={setName}><input required minLength={2} maxLength={150} value={name} onChange={e => setName(e.target.value)} placeholder="请输入导师姓名" /></SearchHistory></label>
