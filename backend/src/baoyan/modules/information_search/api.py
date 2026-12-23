@@ -532,6 +532,8 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
     router = APIRouter(prefix='/web-api/information-search', tags=['information-search'])
     follow_store = Store(follow_path or Path(message_path).with_name('information-follows.sqlite3'))
     router.include_router(create_follow_router(follow_store, discoveries, owner_dependency, verification_enqueue=verification_enqueue))
+    from .zhihu_login import create_router as create_zhihu_login_router
+    router.include_router(create_zhihu_login_router(Path(message_path).with_name('zhihu-personal-status.sqlite3'), owner_dependency))
 
     from .invites import Invitations as OfficialInvitations
     official_invitations = OfficialInvitations(follow_store, source_stores[1] if source_stores else None)
