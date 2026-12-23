@@ -230,14 +230,6 @@ def record(db, follow, evidence, error, now):
 def create_router(store, owner_dependency):
     router = APIRouter()
 
-    @router.post('/wechat-discoveries', response_model=dict[str,str])
-    def discover(payload: DiscoveryInput, owner: str = Depends(owner_dependency)):
-        topic = ' '.join(payload.topic.split())
-        if not topic:
-            raise HTTPException(422, detail={'code':'FOLLOW_TARGET_INVALID'})
-        identifier = store.add(owner, 'wechat', 'topic-discovery:' + topic, '公开发现 · ' + topic, {'topic':topic})
-        return {'id':identifier}
-
     @router.get('/wechat-inbox', response_model=list[WechatInboxItem])
     def inbox(unread: bool = False, owner: str = Depends(owner_dependency)):
         with store.database() as db:

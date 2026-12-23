@@ -1,5 +1,5 @@
 import { Skeleton } from '../../shared/Skeleton';
-import { Bell, FileInput } from 'lucide-react';
+import { FileInput } from 'lucide-react';
 import { Dialog } from '../../shared/Dialog';
 import OpportunityImport from './OpportunityImport';
 import CaptureButton from './CaptureButton';
@@ -11,7 +11,6 @@ import { ApiError, request } from '../../shared/http';
 import { immediateWrite, offlineWrite } from '../information-search/immediateWrite';
 import { formatDate } from '../../shared/format';
 import * as notices from '../notices/api';
-import FollowPanel from '../information-search/FollowPanel';
 import WechatSearch from './WechatSearch';
 import type { components } from '../information-messages/api.generated';
 import type { components as SearchComponents } from '../information-search/api.generated';
@@ -47,9 +46,7 @@ export default function MessagesPage() {
   const [offset, setOffset] = useState(0);
   const [unread, setUnread] = useState(false);
   const source = 'wechat';
-  const [tool, setTool] = useState<{kind: 'follow'; verificationId?: string} | {kind: 'import'} | null>(
-    () => window.location.hash === '#source-follows' ? {kind: 'follow'} : null,
-  );
+  const [tool, setTool] = useState<{kind: 'import'} | null>(null);
   const [mode, setMode] = useState<'article'|'text'|'rules'>('article');
   const [keywords, setKeywords] = useState('');
   const [text, setText] = useState('');
@@ -224,7 +221,7 @@ export default function MessagesPage() {
     <section className="information-page messages-page">
       <header className="information-header">
         <div>
-          <h2>关注与消息</h2>
+          <h2>消息与记录</h2>
         </div>
         <div className="information-actions">
           <Link to="/research/library">收藏与笔记</Link>
@@ -245,14 +242,10 @@ export default function MessagesPage() {
         </article>
       )}
       <div className="message-workspace"><aside className="message-tool-controls">
-      <WechatSearch onOpenVerification={verificationId => setTool({kind: 'follow', verificationId})} />
-      <div className="message-shortcuts" id="source-follows">
-        <button type="button" onClick={()=>setTool({kind: 'follow'})}><Bell size={18} aria-hidden="true"/><span><strong>管理定时关注</strong></span></button>
+      <WechatSearch />
+      <div className="message-shortcuts">
         <button type="button" onClick={()=>setTool({kind: 'import'})}><FileInput size={18} aria-hidden="true"/><span><strong>导入微信消息</strong></span></button>
       </div>
-      <Dialog open={tool?.kind==='follow'} onClose={()=>setTool(null)} title="管理定时关注">
-        {tool?.kind==='follow' && <FollowPanel discovery="" candidates={[]} embedded focusVerificationId={tool.verificationId}/>}
-      </Dialog>
       <Dialog open={tool?.kind==='import'} onClose={()=>setTool(null)} title="导入微信消息">
         <div className="message-import-modes" aria-label="微信消息操作">
           {([['article','文章链接'],['text','微信文本'],['rules','收件关键词']] as const).map(([value,label])=>
@@ -448,7 +441,7 @@ export default function MessagesPage() {
           {rows.map((row) => (
             <li key={row.kind + row.id}>
               <p className="information-muted">
-                {row.provenance === 'article' ? '公众号文章直读' : row.provenance === 'user_text' ? '微信手工转入' : row.label} · {row.kind === 'wechat-follow' && '新发现 · 发现时间 '}{date(row.at)} · {row.read ? '已读' : '未读'}
+                {row.provenance === 'article' ? '公众号文章直读' : row.provenance === 'user_text' ? '微信手工转入' : row.label} · {row.kind === 'wechat-follow' && '历史收录 · '}{date(row.at)} · {row.read ? '已读' : '未读'}
               </p>
               <h2>{row.title}</h2>{row.provenance==='article' && row.sourceUrl && <OpportunityImport title={row.title} url={row.sourceUrl} excerpt={row.content}/> }
               <details>

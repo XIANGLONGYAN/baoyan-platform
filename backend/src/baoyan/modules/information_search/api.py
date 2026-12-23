@@ -316,18 +316,12 @@ async def wechat_sources(query: str) -> list[dict]:
     else:
         results = await search_wechat(query)
     records = []
-    from .wechat_invites import CAMPUS_UNITS
     for hit in results.items:
         row = {'platform': 'wechat', **hit.model_dump(), 'read_text': hit._read_text}
         # An HTTP access refusal alone (including a rate limit) is not
         # evidence of an interactive challenge the user can complete.
         if hit._access_restricted:
             row['read_status'] = 'unavailable'
-        if hit.read_status == 'readable' and hit.bucket == 'selected' and (hit.follow_account or '').startswith('biz:') and hit.publisher:
-            row['wechat_invitation'] = dict(destination='messages', account=hit.follow_account, label=hit.publisher)
-        elif hit.read_status == 'readable' and hit.bucket == 'university' and hit.follow_account in CAMPUS_UNITS:
-            row['wechat_invitation'] = dict(destination='notices', account=hit.follow_account,
-                                            label=' · '.join(CAMPUS_UNITS[hit.follow_account]))
         records.append(row)
     return records
 
@@ -542,9 +536,6 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
     from .invites import Invitations as OfficialInvitations
     official_invitations = OfficialInvitations(follow_store, source_stores[1] if source_stores else None)
     router.include_router(official_invitations.router(owner_dependency))
-    from .wechat_invites import Invitations
-    invitations = Invitations(follow_store, source_stores[1] if source_stores else None)
-    router.include_router(invitations.router(owner_dependency))
 
     if not collection_enabled:
         async def xhs_search(owner, query):
@@ -642,7 +633,6 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
             from .zhihu_body import read_candidates
             await read_candidates(blocks)
         official_invitations.prepare(owner, [s for block in blocks for s in block.sources])
-        invitations.prepare(owner, [s for block in blocks for s in block.sources])
         return SearchResponse(blocks=blocks)
 
     from . import topic
@@ -663,7 +653,6 @@ def create_router(message_path, discoveries, owner_dependency, *, xhs_search=Non
         plan = topic.plan(topic_path, owner, question, platforms, fresh, scoped, source_stores, explicit=explicit,
                           include_source=discovery_filter(owner) if payload.exclude_saved else None)
         official_invitations.prepare(owner, [hit.source for hit in plan.cached if not hit.user_supplied_text])
-        invitations.prepare(owner, [hit.source for hit in plan.cached if not hit.user_supplied_text])
         return plan
 
     in_flight = {}

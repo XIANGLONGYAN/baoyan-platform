@@ -76,7 +76,6 @@ export default function LatestMessages({ owner, channel, following, onManage, on
     else void summary.refetch();
   };
   const wechat = channel === 'wechat';
-  const hasKeywordPush = data?.items.some(item => ['diandian','xiaohongshu','zhihu','web'].includes(item.platform));
   const groups = new Map<string, Latest['items']>();
   for (const item of data?.items ?? []) {
     const key = wechat ? item.source : '';
@@ -85,7 +84,7 @@ export default function LatestMessages({ owner, channel, following, onManage, on
   }
   return <section className="digest-latest" aria-labelledby="latest-title">
     <div className="digest-edition">
-      <h2 id="latest-title">{wechat ? (hasKeywordPush ? '最新动态' : '公众号动态') : '最新消息'}</h2>
+      <h2 id="latest-title">{wechat ? '消息记录' : '最新消息'}</h2>
       {!!data?.items.length && <small>{data.items.length} 条动态</small>}
       <button type="button" className="text-link" disabled={feed.isFetching}
         onClick={() => { onRefresh?.(); void feed.refetch(); }}>{feed.isFetching ? '刷新中…' : '刷新消息'}</button>
@@ -102,9 +101,9 @@ export default function LatestMessages({ owner, channel, following, onManage, on
       : !data ? null
       : !data.items.length ? <div className="digest-empty">
           <Inbox size={32} strokeWidth={1.4} aria-hidden="true" />
-          <p>{wechat ? '还没有收到公众号或关键词推送。' : '今天暂无入箱公告。'}</p>
+          <p>{wechat ? '还没有收到消息或关键词推送。' : '今天暂无入箱公告。'}</p>
           <div className="information-actions">
-            <button type="button" className="text-link" onClick={onManage}>管理关注</button>
+            <button type="button" className="text-link" onClick={onManage}>{wechat ? '查找公众号' : '管理关注'}</button>
             <Link to={wechat ? '/research/messages?digest=messages&tools=wechat' : '/research/messages?digest=official&tools=notices'}>
               {wechat ? '查看消息记录' : '查找院校公告'}
             </Link>

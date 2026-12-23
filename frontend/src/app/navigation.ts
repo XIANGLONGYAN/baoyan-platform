@@ -119,8 +119,8 @@ navigationItems.push({
 navigationItems.push(
   { path: "/research/library", title: "收藏夹", description: "查找收藏、笔记和固定来源整理。", icon: BookOpen,
     help: "管理收藏和笔记，选择资料生成整理。" },
-  { path: "/research/messages", title: "消息速递", description: "查看订阅和个人消息。", icon: MessagesSquare,
-    help: "管理消息来源关键词，主动导入微信内容，查看获准来源的个人提醒。" },
+  { path: "/research/messages", title: "消息速递", description: "查找公众号文章、查看消息记录和导入微信内容。", icon: MessagesSquare,
+    help: "查找公众号文章并打开原文，管理消息来源关键词，导入微信内容，查看院校公告和其他渠道提醒。" },
 );
 export const featureSections = [
   [

@@ -472,16 +472,10 @@ def create_web_app(
     async def recoverable_xhs(identity, query):
         return await search_queued_xhs(store, enqueue, identity, query, retain_login_recovery=True)
 
-    def enqueue_wechat_verification(owner, identifier, token):
-        from baoyan.jobs import build_queue
-        queue, _ = build_queue(settings)
-        queue.verification_enqueue(owner, identifier, token)
-
     app.include_router(create_information_search_router(
         message_path, discoveries, owner, xhs_search=queued_xhs, recoverable_xhs_search=recoverable_xhs,
         collection_enabled=settings.collection_enabled,
         follow_path=follow_path, source_stores=(store, notices, library),
-        verification_enqueue=enqueue_wechat_verification,
     ))
     app.include_router(create_checkin_router(CheckinStore(settings.data_dir / 'daily-checkin.sqlite3'), owner))
     app.include_router(create_profile_router(profiles, owner))

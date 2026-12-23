@@ -1,4 +1,5 @@
 """Cookie-owned bridge to PR40. Never changes the process-wide MCP identity."""
+import asyncio
 import hashlib
 import importlib.util
 import json
@@ -8,11 +9,11 @@ from pathlib import Path as FilePath
 from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from pydantic import BaseModel, ConfigDict, Field
 
-from baoyan.web_sources import WebError
+from baoyan.web_sources import NativeSettings, NativeWeb, WebError
 
 from .inbox import database, deliver, subscribe
 from .wechat import article_url
-from .wechat_search import WeChatResults, search_wechat
+from .wechat_search import WeChatResults, candidate_url, search_wechat
 
 WECHAT_TEXT_EVENT_PREFIX = 'wechat-text:'
 
@@ -163,7 +164,25 @@ def create_router(path, owner_dependency, *, follow_path=None):
             from baoyan.modules.information_search import wechat_preferences as preferences
             store = preferences.PersonalStore(follow_path if follow_path is not None else FilePath(path).with_name('information-follows.sqlite3'))
             profile = await preferences.refresh(store, owner)
-            result = await search_wechat(profile.query(payload.query))
+            direct = candidate_url(payload.query.strip())
+            if direct:
+                # A pasted public article link is a lookup, not a keyword search.
+                result = await search_wechat('', direct_urls=(direct,))
+                for hit in result.items:
+                    if hit.read_status == 'verification_required' and not hit.title.strip():
+                        try:
+                            fetched = await asyncio.wait_for(
+                                NativeWeb(NativeSettings.from_env(), domains=('mp.weixin.qq.com',)).read(direct),
+                                timeout=15,
+                            )
+                            if (fetched.get('title') and fetched['title'] != '微信公众平台'
+                                    and '环境异常' not in fetched.get('text', '')):
+                                hit.title = fetched['title'][:500]
+                                hit.excerpt = fetched.get('text', '')[:260]
+                        except (WebError, TimeoutError, OSError, ValueError):
+                            pass
+            else:
+                result = await search_wechat(profile.query(payload.query))
             result.items.sort(key=lambda hit: profile.relevance(hit, payload.query), reverse=True)
             matching = [hit for hit in result.items if any(term in (hit.publisher + ' ' + hit.title
                         + ' ' + (hit.excerpt or '') + ' ' + (hit.follow_account or ''))

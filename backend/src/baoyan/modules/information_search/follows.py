@@ -715,8 +715,8 @@ class Store:
                         WHERE follow_id=? AND resumed IN (1,3)''',
                         (3 if catch_up is not None else 2, catch_up, follow['id']))
                     db.execute('DELETE FROM wechat_verification_pending WHERE follow_id=?', (follow['id'],))
-                if follow.get('recurring') or follow['target'].startswith('topic-discovery:'):
-                    wechat_delivery.record(db, follow, evidence, error, now)
+                # WeChat automatic inbox delivery is removed (#240). Historical
+                # wechat_inbox rows remain readable; no new rows are written.
                 if pause:
                     db.execute('DELETE FROM wechat_delivery_permissions WHERE owner=? AND follow_id=?',
                                (follow['owner'], follow['id']))

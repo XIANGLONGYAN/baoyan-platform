@@ -10,7 +10,7 @@ import { Dialog } from '../../shared/Dialog';
 import { useAuth } from '../accounts/AuthProvider';
 import * as library from '../information-library/api';
 import { useCapabilities } from '../xiaohongshu/api';
-import { SourceInvitation, WechatSourceInvitation } from './UnifiedSearchPage';
+import { SourceInvitation } from './UnifiedSearchPage';
 import { Preferences } from '../information-library/ExperienceRecommendations';
 import DiandianTurnResult, { DiandianRecovery } from './DiandianTurnResult';
 import XhsSearchRecovery from './XhsSearchRecovery';
@@ -908,7 +908,6 @@ function OwnedWorkflow({history,onReplace}:{history?:ReactNode;onReplace:(value:
                 <h3><a title={resultText(card.title)} href={card.url} target="_blank" rel="noreferrer">{resultText(card.title)}</a></h3>
                 {(!results.grouped||!results.cited.has(card.doc_id))&&<SourceExcerpt key={display.turn_id+card.doc_id} compact={results.grouped} text={card.summary||''}/>}
                 {card.platform==='official'&&<SourceInvitation source={{...card,excerpt:card.summary,read_status:'readable'}}/>}
-                {card.platform==='wechat'&&<WechatSourceInvitation source={{...card,excerpt:card.summary,read_status:'readable'}}/>}
                 <div className="information-actions result-bookmark">
                   {(card.platform==='official'||card.platform==='zhihu')&&<a className="text-link" href={card.url} target="_blank" rel="noreferrer" aria-label="查看原文" title="查看原文">{results.grouped?<ArrowUpRight size={17}/>: '查看原文'}</a>}
                   {card.platform!=='official'&&(card.platform!=='zhihu'||card.read_text?.trim())&&<button className="text-link" type="button" aria-label="阅读正文" title="阅读正文" onClick={()=>setReading(card)}>{results.grouped?<BookOpen size={16}/>:'阅读正文'}</button>}
