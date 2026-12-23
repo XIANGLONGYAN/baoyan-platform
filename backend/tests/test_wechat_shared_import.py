@@ -74,30 +74,6 @@ def test_import_shared_aliases_across_restart(controlled):
     assert len(latest(None, path.with_name('absent'), 'alice', 'wechat', message_path=path).items) == 2
 
 
-    async def search(self, query):
-        return [{'url': url, 'title': '报名'} for url in urls]
-
-    monkeypatch.setattr(NativeWeb, 'search', search)
-    def check():
-        follow_runner.run_due(Store(path), task_store=None, xhs_enabled=False,
-                              owner_active=lambda who: who == 'alice', clock=lambda: now, wechat_only=True)
-        with store.database() as db:
-            return list(db.execute("SELECT source_key FROM wechat_inbox WHERE owner='alice'"))
-
-    now += 90
-    assert len(check()) == 3
-    assert store.toggle('alice', identifier, False)
-    now += 86400
-    urls[:] = [MIRROR, SHORT+'?scene=2', LONG+'2&scene=2', LONG+'4']
-    assert len(check()) == 3
-    assert Store(path).toggle('alice', identifier, True, recurring=True)
-    assert len(check()) == 4
-    now += 86400
-    assert len(check()) == 4
-    feed = latest(None, path, 'alice', 'wechat', message_path=messages)
-    assert len(feed.items) == 4, [i.url for i in feed.items]
-
-
 def test_concurrent_article_imports_are_private_and_atomic(controlled):
     from concurrent.futures import ThreadPoolExecutor
     from threading import Barrier

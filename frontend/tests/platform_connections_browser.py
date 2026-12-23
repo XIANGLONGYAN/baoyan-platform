@@ -334,7 +334,7 @@ def verify(browser, width):
         expect(page.get_by_text('“Molecular Plus”找到 1 篇相关文章。', exact=True)).to_be_visible()
         expect(page.get_by_role('link', name='示例原文', exact=True)).to_have_attribute(
             'href', 'https://mp.weixin.qq.com/s/sample')
-        page.screenshot(path=PROOF/f'message-digest-{width}.png')
+        page.screenshot(path=PROOF/f'message-digest-{width}.png', full_page=True)
     finally:
         assert not qq_requests
         context.close()
