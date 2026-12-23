@@ -1,12 +1,11 @@
 import { createPortal } from 'react-dom';
 import { useLayoutEffect, useRef, useState } from 'react';
-import { useLocation, useSearchParams } from 'react-router';
+import { Link, useLocation, useSearchParams } from 'react-router';
 import { skipToken, useQuery } from '@tanstack/react-query';
 import type { components } from './api.generated';
 import { Dialog } from '../../shared/Dialog';
 import { request } from '../../shared/http';
 import { useAuth } from '../accounts/AuthProvider';
-import FollowPanel, { fetchPersonalWechat, personalWechatKey } from './FollowPanel';
 import ZhihuLogin, { useZhihuLogin } from './ZhihuLogin';
 import PersonalLogin from './PersonalLogin';
 import { localXhsLogin, useXhsWindow } from './useXhsWindow';
@@ -48,8 +47,6 @@ function Contents({owner,zhihu}: {owner:string;zhihu:ReturnType<typeof useZhihuL
   const waiting=localLogin.waiting||localLogin.authorize.isPending;
   useLayoutEffect(()=>{opening.current=waiting;},[waiting]);
   const unknown=capability.isError||capability.fetchStatus==='paused';
-  const follows = useQuery({ queryKey: personalWechatKey, queryFn: fetchPersonalWechat, retry: false });
-  const [section,setSection] = useState<'wechat' | null>(null);
   return <div className="platform-list">
     <section><h3>小红书</h3>
       {hasXhsResult && <small>本轮已取得小红书来源</small>}
@@ -82,9 +79,9 @@ function Contents({owner,zhihu}: {owner:string;zhihu:ReturnType<typeof useZhihuL
             </>} />}
     </section>
     <section className="platform-wechat"><h3>微信</h3>
-      {section !== 'wechat' && <p>{follows.data ? '已关注公众号来源 ' + follows.data.length + ' 个' : follows.isError ? '公众号关注状态暂不可用' : '正在读取关注来源…'}</p>}
-      <button type="button" aria-expanded={section === 'wechat'} onClick={() => setSection(section === 'wechat' ? null : 'wechat')}>管理公众号关注</button>
-      {section === 'wechat' && <FollowPanel discovery="" candidates={[]} embedded wechatOnly connectionOnly />}</section>
+      <p>在「消息速递」中按公众号名称、文章标题或原文链接查找微信文章，并直接打开原文。</p>
+      <Link to="/research/messages?digest=messages&tools=wechat">查找公众号</Link>
+    </section>
     <section><h3>知乎</h3>
       {capability.data && <small>{capability.data.zhihu_search_configured ? '公开检索已配置' :
         capability.data.zhihu_public_links ? '可搜索公开链接' : '公开检索未配置'}</small>}
@@ -114,7 +111,7 @@ function OwnerConnections({owner, guideHost}: GuideProps & {owner: string}) {
   return <div className="platform-entry">
     <button type="button" className="platform-trigger" onClick={() => {if (guide) dismiss(); setOpen(true);}}>平台连接</button>
     {guide && guideHost && createPortal(<aside className="platform-guide" aria-label="首次检索提示">
-      <span>登录和关注都在「平台连接」</span>
+      <span>登录在「平台连接」，公众号可在「消息速递」中查找</span>
       <button type="button" onClick={dismiss}>知道了</button>
     </aside>, guideHost)}
     <Dialog open={open} title="平台连接" onClose={() => setOpen(false)}>

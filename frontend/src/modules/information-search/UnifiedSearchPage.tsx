@@ -88,30 +88,6 @@ export function SourceInvitation({ source }: { source: Source }) {
   </div>;
 }
 
-export function WechatSourceInvitation({ source }: { source: Source }) {
-  const invite = source.wechat_invitation;
-  const [stage, setStage] = useState<'offered' | 'confirm' | 'skip' | 'done'>('offered');
-  const mutation = useMutation({
-    mutationFn: () => request('/information-search/wechat-source-invitations/'+invite!.id+'/confirm', {method:'POST'}),
-    onSuccess: () => setStage('done'),
-  });
-  if (!invite?.id) return null;
-  const campus = invite.destination === 'notices';
-  if (stage === 'done' || invite.subscribed) return <Link to={campus ? '/notices#following-title' : '/research/messages#source-follows'}>已关注 · 查看{campus ? '公告跟踪' : '来源关注'}</Link>;
-  if (stage === 'skip') return null;
-  return <div className="information-actions">
-    <span>{invite.label}</span>
-    {!campus && <span>保存后可在来源关注中启用首次文章核验</span>}
-    {stage === 'offered' ? <button type="button" className="button button--secondary" onClick={()=>setStage('confirm')}>
-      {campus ? '跟踪该院系公告' : '关注该来源'}</button> :
-      <button type="button" className="button button--primary" disabled={mutation.isPending}
-        onClick={()=>mutation.mutate()}>{campus ? '确认加入公告跟踪' : '确认关注该来源'}</button>}
-    <button type="button" className="text-link" disabled={mutation.isPending} onClick={()=>setStage('skip')}>跳过</button>
-    {mutation.isError && <p role="alert">{errorMessage(mutation.error)}</p>}
-  </div>;
-}
-
-
 function ArticleTitle({ source }: { source: Source }) {
   const [open, setOpen] = useState(false);
   const [phone, setPhone] = useState(false);
@@ -176,7 +152,6 @@ export function SourceCard({ source, savedId, userSuppliedText }: {
       : <LinkBookmark url={source.url} title={source.title} excerpt={source.excerpt ?? undefined}/>}</div>
 
 
-    {source.platform === 'wechat' && <WechatSourceInvitation key={source.wechat_invitation?.id ?? source.url} source={source} />}
     {source.platform === 'official' && <SourceInvitation key={source.invitation?.id ?? source.url} source={source} />}
 
   </div>;
