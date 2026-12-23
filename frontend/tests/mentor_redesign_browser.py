@@ -35,7 +35,7 @@ def verify(browser, width):
     reordered = []
 
     def routes(method, path, query, body):
-        if path == '/mentor-library/status': return {'counts':{'mentors':999999999}}
+        if path == '/mentor-library/status': return {'counts':{'mentors':999999999,'reviews':1234567}}
         if path == '/mentor-library/mentors':
             items=[] if mode['empty'] or query.get('page_size') == ['100'] else [dict(id=f'M{i}', name=c['name'], institution=c['school'], department=c['department'], directions=c['fit_reason'], match_method='exact_or_verified_alias') for i,c in enumerate(candidates)]
             return dict(items=items,total=len(items),dataset_version='example-v1',warnings=[])
@@ -117,6 +117,7 @@ def verify(browser, width):
         assert page.evaluate("(() => { const r=document.activeElement.getBoundingClientRect(); const h=document.querySelector('.app-header').getBoundingClientRect(); return r.top >= h.bottom && r.bottom <= innerHeight; })()")
 
     page.goto(SITE+'/mentor-library?name=示例')
+    expect(page.get_by_text('导师库已收录 999,999,999 位导师，共 1,234,567 条评价', exact=True)).to_be_visible()
     expect(page.locator('.ml-result')).to_have_count(3)
     keyboard_check(page.get_by_label('导师姓名',exact=True))
     shot('library-search')
