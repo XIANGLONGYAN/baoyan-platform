@@ -25,6 +25,8 @@ export default function WechatSearch() {
     }),
   });
   const items = search.data?.items ?? [];
+  const attempted = search.variables?.trim() ?? '';
+  const directUrl = /^https:\/\/mp\.weixin\.qq\.com\//i.test(attempted) ? attempted : null;
   return (
     <section className="wechat-search" aria-labelledby={heading}>
       <div className="digest-section-heading">
@@ -45,7 +47,9 @@ export default function WechatSearch() {
         </button>
       </form>
       {search.isPending && <p role="status">正在查找…</p>}
-      {search.isError && <p role="alert">{searchError(search.error)}</p>}
+      {search.isError && <p role="alert">{searchError(search.error)}
+        {directUrl && <> <a href={directUrl} target="_blank" rel="noreferrer">打开微信原文</a></>}
+      </p>}
       {search.data && <>
         <p role="status">“{search.variables}”找到 {items.length} 篇相关文章。</p>
         {items.length === 0 && <p>暂未找到相关文章。可以换用公众号完整名称、文章标题，或直接粘贴微信原文链接。</p>}
