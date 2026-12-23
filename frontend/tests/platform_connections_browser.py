@@ -152,6 +152,22 @@ def verify(browser, width):
             data = dict(collection_enabled=True, model_configured=True)
         elif path == '/notices/following/feed':
             data = dict(items=[],unread=0)
+        elif path == '/notices/platform':
+            data = dict(items=[],total=0)
+        elif path == '/information-messages/sources':
+            data = dict(subscriptions=[],suggestions=[])
+        elif path == '/information-messages/alerts':
+            data = dict(items=[],total=0,unread=0)
+        elif path == '/information-search/wechat-inbox':
+            data = []
+        elif path == '/information-search/zhihu-inbox':
+            data = dict(items=[])
+        elif path == '/information-messages/wechat/search':
+            payload = route.request.post_data_json
+            assert payload == {'query': 'Molecular Plus'}
+            data = dict(items=[dict(title='示例原文', url='https://mp.weixin.qq.com/s/sample',
+                                    publisher='Molecular Plus', read_status='readable',
+                                    excerpt='示例摘要')])
         else:
             return route.fulfill(status=404,json={})
         route.fulfill(json=data)
@@ -312,6 +328,13 @@ def verify(browser, width):
         expect(page.get_by_role('heading', name='消息速递', exact=True)).to_be_visible()
         expect(page.get_by_role('button', name='查找公众号', exact=True)).to_be_visible()
         expect(page.get_by_role('button', name='管理公众号关注')).to_have_count(0)
+        expect(page.get_by_role('heading', name='查找公众号', exact=True)).to_be_visible()
+        page.get_by_label('公众号名称、文章标题或微信原文链接').fill('Molecular Plus')
+        page.get_by_role('button', name='查找', exact=True).click()
+        expect(page.get_by_text('“Molecular Plus”找到 1 篇相关文章。', exact=True)).to_be_visible()
+        expect(page.get_by_role('link', name='示例原文', exact=True)).to_have_attribute(
+            'href', 'https://mp.weixin.qq.com/s/sample')
+        page.screenshot(path=PROOF/f'message-digest-{width}.png')
     finally:
         assert not qq_requests
         context.close()
