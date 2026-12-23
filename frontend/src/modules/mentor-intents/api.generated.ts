@@ -173,6 +173,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-api/mentor-intents/{intent_id}/collaboration-network/{job_id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm */
+        post: operations["confirm_web_api_mentor_intents__intent_id__collaboration_network__job_id__confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/web-api/mentor-intents/{intent_id}/collaboration-network/{job_id}/sources/{source_id}": {
         parameters: {
             query?: never;
@@ -276,6 +293,15 @@ export interface components {
             /** Source Id */
             source_id: string;
         };
+        /** CandidateAuthorship */
+        CandidateAuthorship: {
+            /** Id */
+            id?: string | null;
+            /** Institutions */
+            institutions?: string[];
+            /** Name */
+            name?: string | null;
+        };
         /** CandidateRead */
         CandidateRead: {
             /**
@@ -310,6 +336,25 @@ export interface components {
             school: string;
             /** Unknowns */
             unknowns?: string[];
+        };
+        /** CandidateWork */
+        CandidateWork: {
+            /** Authors */
+            authors?: string[];
+            /** Authorships */
+            authorships?: components["schemas"]["CandidateAuthorship"][];
+            /** Doi */
+            doi?: string | null;
+            /** Id */
+            id: string;
+            /** Institutions */
+            institutions?: string[];
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+            /** Year */
+            year?: number | null;
         };
         /** Collaborator */
         Collaborator: {
@@ -610,12 +655,51 @@ export interface components {
             /** Name */
             name: string;
             /**
+             * Orcid
+             * @default
+             */
+            orcid: string;
+            /**
+             * Representative Doi
+             * @default
+             */
+            representative_doi: string;
+            /**
              * Research
              * @default
              */
             research: string;
             /** School */
             school: string;
+        };
+        /** NetworkCandidate */
+        NetworkCandidate: {
+            /** Concerns */
+            concerns?: string[];
+            /** Id */
+            id: string;
+            /** Institutions */
+            institutions?: string[];
+            /** Match Points */
+            match_points?: string[];
+            /** Name */
+            name: string;
+            /** Orcid */
+            orcid?: string | null;
+            /** Url */
+            url: string;
+            /** Works */
+            works?: components["schemas"]["CandidateWork"][];
+        };
+        /** NetworkConfirm */
+        NetworkConfirm: {
+            /** Author Id */
+            author_id?: string | null;
+            /**
+             * Decision
+             * @enum {string}
+             */
+            decision: "confirm" | "reject" | "unsure";
         };
         /** NetworkIdentity */
         NetworkIdentity: {
@@ -717,11 +801,17 @@ export interface components {
              */
             has_more: boolean;
             identity?: components["schemas"]["NetworkIdentity"] | null;
+            /** Identity Candidates */
+            identity_candidates?: components["schemas"]["NetworkCandidate"][];
+            /** Identity Reason */
+            identity_reason?: string | null;
             /**
              * Indexed Works
              * @default 0
              */
             indexed_works: number;
+            /** Outcome */
+            outcome?: ("complete" | "partial" | "no_works" | "identity_unconfirmed" | "identity_conflict" | "source_incomplete" | "cancelled" | "failed" | "interrupted") | null;
             /** Papers */
             papers?: components["schemas"]["NetworkPaper"][];
             /**
@@ -729,6 +819,10 @@ export interface components {
              * @default 0
              */
             sampled_works: number;
+            /** User Author Id */
+            user_author_id?: string | null;
+            /** User Decision */
+            user_decision?: ("confirmed" | "rejected" | "unsure") | null;
             /** Warnings */
             warnings?: string[];
         };
@@ -829,6 +923,11 @@ export interface components {
              */
             name: string;
             /**
+             * Orcid
+             * @default
+             */
+            orcid: string;
+            /**
              * Phone
              * @default
              */
@@ -837,6 +936,11 @@ export interface components {
             related_junior_names?: string[];
             /** Related Senior Names */
             related_senior_names?: string[];
+            /**
+             * Representative Doi
+             * @default
+             */
+            representative_doi: string;
             /**
              * Research
              * @default
@@ -1480,6 +1584,42 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NetworkJob"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_web_api_mentor_intents__intent_id__collaboration_network__job_id__confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                intent_id: string;
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NetworkConfirm"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {

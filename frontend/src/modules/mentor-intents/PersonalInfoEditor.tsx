@@ -5,12 +5,12 @@ import * as api from './api';
 import { ResearchNotesEditor } from './ResearchNotes';
 import { formatDate } from '../../shared/format';
 
-const fields = [['name', '姓名'], ['school', '学校或机构'], ['department', '院系'], ['title', '职称'], ['email', '邮箱'], ['phone', '电话或其他联系方式'], ['homepage', '主页'], ['research', '研究方向'], ['match_explanation', '与我的匹配度'], ['contact_status', '联系进展']] as const;
+const fields = [['name', '姓名'], ['school', '学校或机构'], ['department', '院系'], ['title', '职称'], ['email', '邮箱'], ['phone', '电话或其他联系方式'], ['homepage', '主页'], ['orcid', 'ORCID'], ['representative_doi', '代表论文 DOI'], ['research', '研究方向'], ['match_explanation', '与我的匹配度'], ['contact_status', '联系进展']] as const;
 
 export default function PersonalInfoEditor({ item, saved }: { item: api.Intent; saved: (item: api.Intent) => void }) {
   const [base, setBase] = useState(item.revision);
   const [notes, setNotes] = useState(item.preferences.personal_info?.research_notes ?? []);
-  const [info, setInfo] = useState(() => ({ contact_status: '', email: '', phone: '', title: '', ...item.preferences.personal_info,
+  const [info, setInfo] = useState(() => ({ contact_status: '', email: '', phone: '', title: '', orcid: '', representative_doi: '', ...item.preferences.personal_info,
     name: item.preferences.personal_info?.name || item.target.name,
     school: item.preferences.personal_info?.school || item.target.school,
     department: item.preferences.personal_info?.department || item.target.department,
@@ -72,7 +72,7 @@ export default function PersonalInfoEditor({ item, saved }: { item: api.Intent; 
     {fill.isError && <p role="alert">{api.homepageMessage(fill.error)}</p>}
     <div className="intent-form-grid">{fields.map(([key, label]) => <label key={key}>{label}{key === 'research' || key === 'match_explanation'
       ? <textarea aria-label={label} aria-invalid={invalid || undefined} aria-describedby={update.isError ? errorId : undefined} rows={4} maxLength={10000} value={info[key] || ''} onChange={e => setInfo({ ...info, [key]: e.target.value })} />
-      : <input disabled={fill.isPending && (key === 'homepage' || key === 'name' || key === 'school')} aria-label={label} aria-invalid={invalid || undefined} aria-describedby={update.isError ? errorId : undefined} type={key === 'homepage' ? 'url' : 'text'} placeholder={key === 'homepage' ? 'https://…' : undefined} maxLength={key === 'homepage' ? 2000 : key === 'name' ? 150 : key === 'title' ? 200 : 500} value={info[key] || ''} onChange={e => { setInfo({ ...info, [key]: e.target.value }); setNotice(''); }} />}{key === 'homepage' && <><span className="intent-muted" role="status">{homepageChanged ? '主页修改尚未保存，保存后上方按钮才会更新。' : savedHomepage ? '主页已保存，可点击姓名旁的官方主页。' : '填写完整链接后，点击下方按钮保存。'}</span><button className="button button--secondary" type="submit" disabled={fill.isPending || update.isPending || !homepageChanged}>{update.isPending ? '正在保存…' : info.homepage.trim() ? '保存并启用主页' : '保存主页修改'}</button></>}</label>)}</div>
+      : <input disabled={fill.isPending && (key === 'homepage' || key === 'name' || key === 'school')} aria-label={label} aria-invalid={invalid || undefined} aria-describedby={update.isError ? errorId : undefined} type={key === 'homepage' ? 'url' : 'text'} placeholder={key === 'homepage' ? 'https://…' : undefined} maxLength={key === 'homepage' ? 2000 : key === 'orcid' ? 100 : key === 'representative_doi' ? 200 : key === 'name' ? 150 : key === 'title' ? 200 : 500} value={info[key] || ''} onChange={e => { setInfo({ ...info, [key]: e.target.value }); setNotice(''); }} />}{key === 'homepage' && <><span className="intent-muted" role="status">{homepageChanged ? '主页修改尚未保存，保存后上方按钮才会更新。' : savedHomepage ? '主页已保存，可点击姓名旁的官方主页。' : '填写完整链接后，点击下方按钮保存。'}</span><button className="button button--secondary" type="submit" disabled={fill.isPending || update.isPending || !homepageChanged}>{update.isPending ? '正在保存…' : info.homepage.trim() ? '保存并启用主页' : '保存主页修改'}</button></>}</label>)}</div>
     <div className="intent-form-grid"><label>大导/小导<select value={role} onChange={e => setRole(e.target.value as typeof role)}><option value="">未标注</option><option value="大导">大导</option><option value="小导">小导</option></select></label>
       <label>相关大导姓名<textarea aria-label="相关大导姓名" rows={2} value={seniors} maxLength={3029} onChange={e => setSeniors(e.target.value)} placeholder="多个姓名用逗号或换行分隔" /></label>
       <label>相关小导姓名<textarea aria-label="相关小导姓名" rows={2} value={juniors} maxLength={3029} onChange={e => setJuniors(e.target.value)} placeholder="多个姓名用逗号或换行分隔" /></label></div>

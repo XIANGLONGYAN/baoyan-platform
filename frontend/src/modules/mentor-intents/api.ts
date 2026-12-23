@@ -98,4 +98,5 @@ export type Collaborator = components['schemas']['Collaborator'];
 export const networks = (id: string) => request<NetworkJob[]>(`${base}/${id}/collaboration-network`);
 export const createNetwork = (id: string, body: components['schemas']['NetworkStart']) => request<NetworkJob>(`${base}/${id}/collaboration-network`, { method: 'POST', body: JSON.stringify(body) });
 export const networkAction = (id: string, job: string, action: 'resume' | 'cancel') => request<NetworkJob>(`${base}/${id}/collaboration-network/${job}/${action}`, { method: 'POST' });
+export const networkConfirm = (id: string, job: string, body: components['schemas']['NetworkConfirm']) => request<NetworkJob>(`${base}/${id}/collaboration-network/${job}/confirm`, { method: 'POST', body: JSON.stringify(body) });
 export const networkSource = (id: string, job: string, source: string) => request<SourceSnapshot>(`${base}/${id}/collaboration-network/${job}/sources/${source}`);
