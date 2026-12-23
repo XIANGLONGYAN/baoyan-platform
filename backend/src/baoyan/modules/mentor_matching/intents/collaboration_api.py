@@ -2,7 +2,7 @@ from uuid import UUID
 from fastapi import APIRouter,Depends,HTTPException
 from baoyan.web_sources import NativeSettings,WebError
 from ..discovery import SourceSnapshot
-from .collaboration_schemas import NetworkJob,NetworkStart
+from .collaboration_schemas import NetworkConfirm,NetworkJob,NetworkStart
 from .store import Conflict
 
 
@@ -35,6 +35,13 @@ def create_router(store,intents,owner_dependency,enqueue):
     @router.get('/{intent_id}/collaboration-network/{job_id}',response_model=NetworkJob)
     def read(intent_id:UUID,job_id:UUID,owner:str=Depends(owner_dependency)):
         return store.public(require(owner,intent_id,job_id))
+    @router.post('/{intent_id}/collaboration-network/{job_id}/confirm',response_model=NetworkJob)
+    def confirm(intent_id:UUID,job_id:UUID,payload:NetworkConfirm,owner:str=Depends(owner_dependency)):
+        require(owner,intent_id,job_id)
+        try:
+            job=store.confirm(owner,job_id,payload.decision,payload.author_id)
+            return dispatch(job) if payload.decision=='confirm' else store.public(job)
+        except Conflict as error:raise HTTPException(409,detail={'code':str(error)}) from None
     @router.post('/{intent_id}/collaboration-network/{job_id}/{action}',response_model=NetworkJob)
     def action(intent_id:UUID,job_id:UUID,action:str,owner:str=Depends(owner_dependency)):
         if action not in ('cancel','resume'):raise HTTPException(404)

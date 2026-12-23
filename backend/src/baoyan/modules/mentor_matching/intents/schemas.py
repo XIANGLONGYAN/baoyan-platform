@@ -37,6 +37,8 @@ class PersonalInfo(Input):
     email: str = Field(default='', max_length=500)
     phone: str = Field(default='', max_length=500)
     homepage: str = Field(default='', max_length=2000)
+    orcid: str = Field(default='', max_length=100)
+    representative_doi: str = Field(default='', max_length=200)
     research: str = Field(default='', max_length=10000)
     research_notes: list[ResearchNote] = Field(default_factory=list, max_length=30)
     match_explanation: str = Field(default='', max_length=10000)
@@ -85,6 +87,8 @@ class ManualTarget(Input):
     school: str = Field(min_length=1, max_length=150)
     department: str = Field(default='', max_length=150)
     homepage: str = Field(default='', max_length=2000)
+    orcid: str = Field(default='', max_length=100)
+    representative_doi: str = Field(default='', max_length=200)
     research: str = Field(default='', max_length=2000)
 
     @field_validator('homepage')

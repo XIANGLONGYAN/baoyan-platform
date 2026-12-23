@@ -458,3 +458,109 @@ def test_enriched_inherited_paper_labels_each_quote_by_its_source(network,monkey
     evidence=next(e for e in seen if e.id=='M'+paper['id']).text
     assert '索引元数据：Laoshi Zhang' in evidence and '原文：Laoshi Zhang' not in evidence
     assert '原文：we compare hydrogen separation membranes' in evidence
+
+
+def test_evidence_matching_handles_bibliography_prose_and_punctuation():
+    from baoyan.modules.mentor_matching.intents.collaboration import complete, mentions
+    quote = 'A. Li, Laoshi Zhang*, B. Xu. Synthetic membrane study. Example Journal, 2024.'
+    assert mentions(quote, 'Laoshi Zhang')
+    assert mentions(quote, 'Synthetic membrane study', title=True)
+    assert complete(quote, 'Laoshi Zhang')
+    assert complete(quote, 'Synthetic membrane study', title=True)
+    assert complete('Laoshi Zhang is a professor at Synthetic University.', 'Laoshi Zhang')
+    assert complete('英文署名：\nLaoshi Zhang，\n代表论文', 'Laoshi Zhang')
+    assert not complete('Laoshi Zhangwei', 'Laoshi Zhang')
+    assert not complete('Li Ming-Hua', 'Li Ming')
+    assert not complete('Synthetic membrane study for hydrogen', 'Synthetic membrane study', title=True)
+    assert not complete('A Synthetic membrane study', 'Synthetic membrane study', title=True)
+    assert not complete('膜分离材料设计与应用', '膜分离材料设计', title=True)
+    assert not complete('膜分离材料设计方法', '膜分离材料设计', title=True)
+
+
+def test_graph_dedupes_mixed_doi_and_handles_null_institutions():
+    first = work('W1', '10.1234/test')
+    first['authorships'][0]['institutions'] = None
+    duplicate = deepcopy(first)
+    duplicate['doi'] = None
+    papers, nodes = service.graph([first, duplicate], A, 25)
+    assert len(papers) == 1 and len(nodes) == 2
+
+
+def test_identity_pending_exposes_candidates_without_counts(network):
+    client, _, _, _, job, _ = network
+    result = run(client, job, model=Model(approved=False))
+    assert result['result']['outcome'] == 'identity_conflict'
+    assert result['result']['identity_reason'] == 'review_rejected'
+    assert result['result']['identity_candidates'][0]['id'] == A
+    assert result['result']['sampled_works'] == 0
+
+
+def test_user_confirmation_continues_with_fresh_review(network):
+    client, _, item, _, job, _ = network
+    first = run(client, job, model=Model(approved=False))
+    assert first['result']['outcome'] == 'identity_conflict'
+    r = client.post(f'{BASE}/{item["id"]}/collaboration-network/{job["id"]}/confirm',
+                    json={'decision': 'confirm', 'author_id': A}, headers=HEADERS)
+    assert r.status_code == 200, r.text
+    assert r.json()['result']['user_decision'] == 'confirmed'
+    final = run(client, job, model=Model(approved=True))
+    assert final['result']['identity']['author_id'] == A
+    assert final['result']['user_decision'] == 'confirmed'
+
+
+def test_exhausted_metadata_attempts_are_not_resumable(network):
+    client, _, _, _, job, _ = network
+    store = NetworkStore(client.app.state.intents)
+    current = store.get(job['id'])
+    current.update(status='failed', stage='stopped', error='NETWORK_METADATA_LIMIT')
+    current['_state']['metadata'] = {'works?search=x': {'attempts': 2}}
+    with store.intents.db() as db:
+        db.execute('UPDATE mentor_collaboration_jobs SET status=?,body=? WHERE id=?',
+                   ('failed', json.dumps(current, ensure_ascii=False), job['id']))
+    assert not store.public(store.get(job['id'])).can_resume
+
+def test_invalid_auxiliary_evidence_is_ignored_with_a_warning(network):
+    client,_,_,_,job,_=network
+    class AuxModel(Model):
+        async def __call__(self,settings,messages,**kwargs):
+            self.calls.append(messages)
+            if '抽取目标导师实际使用' in messages[0]['content']:
+                result=dict(aliases=[dict(name='Laoshi Zhang',evidence=dict(source_id='N1',quote='Laoshi Zhang'))])
+            elif '独立复核作者绑定' in messages[0]['content']:
+                result=dict(approved=True,reason='已核对')
+            else:
+                result=dict(author_id=A,evidence=[dict(source_id='N1',quote='合成大学 张老师'),
+                                                  dict(source_id='N1',quote='编造身份依据')],
+                            paper_matches=[dict(work_id='https://openalex.org/W1',evidence=dict(source_id='N1',quote=TITLE))],reason='同一人')
+            return response(json.dumps(result,ensure_ascii=False))
+    result=run(client,job,model=AuxModel())
+    assert result['result']['identity']['author_id']==A
+    assert any('已忽略' in warning for warning in result['result']['warnings'])
+
+
+def test_truncated_official_source_is_reported_as_incomplete(network):
+    client,_,_,_,job,_=network
+    class TruncatedWeb(Web):
+        async def read(self,url):self.reads.append(url);return dict(url=url,title='合成大学 张老师',text=TEXT,text_truncated=True)
+    class EmptyIndex(Index):
+        async def __call__(self,path,params):
+            self.calls.append((path,params))
+            if path=='institutions':return dict(results=[dict(id='I1',homepage_url='https://synthetic.edu.cn')])
+            return dict(results=[])
+    result=run(client,job,web=TruncatedWeb(),index=EmptyIndex())
+    assert result['result']['outcome']=='source_incomplete'
+    assert result['result']['identity'] is None
+    assert any('截断' in warning for warning in result['result']['warnings'])
+
+
+def test_rejecting_candidates_records_the_decision_without_counting(network):
+    client,_,item,_,job,_=network
+    first=run(client,job,model=Model(approved=False))
+    assert first['result']['outcome']=='identity_conflict'
+    r=client.post(f'{BASE}/{item["id"]}/collaboration-network/{job["id"]}/confirm',
+                  json={'decision':'reject'},headers=HEADERS)
+    assert r.status_code==200,r.text
+    result=r.json()
+    assert result['user_decision']=='rejected'
+    assert result['result']['outcome']=='identity_unconfirmed'
+    assert result['result']['identity'] is None

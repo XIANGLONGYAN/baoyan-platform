@@ -5,6 +5,16 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ..discovery import Source
 
+class NetworkConfirm(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    decision:Literal['confirm','reject','unsure']
+    author_id:str|None=None
+    @model_validator(mode='after')
+    def candidate(self):
+        if self.decision=='confirm' and not self.author_id:
+            raise ValueError('确认导师身份需要选择一位候选作者')
+        return self
+
 class NetworkStart(BaseModel):
     model_config=ConfigDict(extra='forbid')
     request_id:UUID
@@ -43,8 +53,38 @@ class NetworkIdentity(BaseModel):
     orcid:str|None=None
     evidence:list[dict[str,str]]
 
+class CandidateAuthorship(BaseModel):
+    name:str|None=None
+    id:str|None=None
+    institutions:list[str]=Field(default_factory=list)
+
+class CandidateWork(BaseModel):
+    id:str
+    title:str
+    year:int|None=None
+    doi:str|None=None
+    url:str
+    authors:list[str]=Field(default_factory=list)
+    institutions:list[str]=Field(default_factory=list)
+    authorships:list[CandidateAuthorship]=Field(default_factory=list)
+
+class NetworkCandidate(BaseModel):
+    id:str
+    name:str
+    url:str
+    orcid:str|None=None
+    institutions:list[str]=Field(default_factory=list)
+    works:list[CandidateWork]=Field(default_factory=list)
+    match_points:list[str]=Field(default_factory=list)
+    concerns:list[str]=Field(default_factory=list)
+
 class NetworkResult(BaseModel):
     identity:NetworkIdentity|None=None
+    identity_candidates:list[NetworkCandidate]=Field(default_factory=list)
+    outcome:Literal['complete','partial','no_works','identity_unconfirmed','identity_conflict','source_incomplete','cancelled','failed','interrupted']|None=None
+    identity_reason:str|None=None
+    user_decision:Literal['confirmed','rejected','unsure']|None=None
+    user_author_id:str|None=None
     papers:list[NetworkPaper]=Field(default_factory=list)
     collaborators:list[Collaborator]=Field(default_factory=list)
     collaborators_total:int=0
