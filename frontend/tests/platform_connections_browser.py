@@ -33,21 +33,11 @@ def verify(browser, width):
     status_calls = []
     probe_failure = None
     qq_requests = []
-    subscribed = True
-    management_outage = False
-    lookup_saved = False
-    lookup_saves = []
     null_qr = False
     identity_requests = []
-    name_follows = []
-    name_lookups = []
-    publishers = {'快速公众号': 'quick001', '第二公众号': 'second01'}
-
-    extra = [f'批量样例{index}' for index in range(23)]
-    publishers.update({name: f'account{index:02d}' for index, name in enumerate(extra)})
 
     def serve(route):
-        nonlocal subscribed, logged, probe_failure, lookup_saved
+        nonlocal logged, probe_failure
         url = urlsplit(route.request.url)
         path = url.path.removeprefix('/web-api')
         if not url.path.startswith('/web-api/'):
@@ -60,64 +50,6 @@ def verify(browser, width):
         elif '/qq/' in path:
             qq_requests.append(path)
             return route.fulfill(status=410,json={})
-        elif path == '/information-search/wechat-account-lookup':
-            payload = route.request.post_data_json
-            if payload['mode'] == 'topic':
-                if payload['query'] == '需验证':
-                    return route.fulfill(status=422, json={'detail': {'code':'VERIFICATION_REQUIRED',
-                        'verification_url':'https://mp.weixin.qq.com/s/check'}})
-                assert payload['query'] == '计算机保研'
-                return route.fulfill(json=[dict(publisher_id='sample01', label='普通资讯号',
-                    title='招生经验分享', url='https://mp.weixin.qq.com/s/sample', official_evidence_url=None)])
-            if payload['mode'] == 'account':
-                name = payload['query']
-                name_lookups.append(name)
-                if name in ('受限公众号', 'https://mp.weixin.qq.com/s/check'):
-                    return route.fulfill(status=422, json={'detail': {'code': 'VERIFICATION_REQUIRED',
-                        'verification_url':'https://mp.weixin.qq.com/s/check'}})
-                if name == '错误链接':
-                    return route.fulfill(status=422, json={'detail': {'code': 'VERIFICATION_REQUIRED',
-                        'verification_url':'https://mp.weixin.qq.com.invalid/s/check'}})
-                if name == '同名公众号':
-                    return route.fulfill(json=[dict(publisher_id=pid, label=name, title='不该显示的候选文章',
-                        url='https://mp.weixin.qq.com/s/'+pid, official_evidence_url=None)
-                        for pid in ('same001a', 'same001b')])
-                publisher = publishers[name]
-                data = [dict(publisher_id=publisher, label=name, title='原文',
-                             url='https://mp.weixin.qq.com/s/'+publisher, official_evidence_url=None)]
-            else:
-                assert payload == {'query': '普通账号的具体文章标题', 'mode': 'article'}
-                data = [dict(publisher_id='sample01',label='普通资讯号',title='普通账号的具体文章标题',url='https://mp.weixin.qq.com/s/sample',official_evidence_url=None)]
-        elif path in ('/information-search/follows', '/information-search/wechat-accounts'):
-            if management_outage and path == '/information-search/follows':
-                return route.fulfill(status=503, json={'detail': {'code':'SERVICE_UNAVAILABLE'}})
-            saved_wechat = [dict(id='f',label='公开来源',platform='wechat',updates_available=False,evidence=[dict(title='已入箱的测试文章',url='https://mp.weixin.qq.com/s/inbox',excerpt='入箱正文示例',found=1700000000)])] if subscribed else []
-            if lookup_saved:
-                saved_wechat.append(dict(id='g',label='普通资讯号',platform='wechat',enabled=True,recurring_enabled=True,updates_available=True,evidence=[]))
-            saved_wechat.extend(dict(id=pid,label=name,platform='wechat',enabled=True,recurring_enabled=True,updates_available=True,evidence=[])
-                               for name,pid in publishers.items() if pid in name_follows)
-            if path == '/information-search/wechat-accounts':
-                return route.fulfill(json=[dict(id=follow['id'],label=follow['label'],target='biz:'+follow['id']) for follow in saved_wechat])
-            saved_xhs = dict(id='x',label='保留的小红书导师关注',platform='xiaohongshu',updates_available=False,evidence=[])
-            data=dict(follows=[*saved_wechat, saved_xhs],accounts=[])
-        elif path == '/information-search/wechat-article-follows':
-            payload = route.request.post_data_json
-            publisher = payload['expected_publisher_id']
-            if publisher in publishers.values():
-                assert payload == dict(url='https://mp.weixin.qq.com/s/'+publisher, enable_on_create=True,
-                                       recurring_on_create=True, expected_publisher_id=publisher)
-                name_follows.append(publisher)
-                return route.fulfill(json={'id':publisher})
-            assert route.request.post_data_json == dict(url='https://mp.weixin.qq.com/s/sample',enable_on_create=True,recurring_on_create=True,expected_publisher_id='sample01')
-            lookup_saved = True
-            lookup_saves.append(owner)
-            data = dict(id='g')
-        elif path == '/information-search/follows/g':
-            lookup_saved = False
-            return route.fulfill(status=204)
-        elif path == '/information-search/follows/f':
-            subscribed=False
-            return route.fulfill(status=204)
         elif path.startswith('/message-identities'):
             identity_requests.append(path)
             return route.fulfill(status=404,json={})
