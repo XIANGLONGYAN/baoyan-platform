@@ -11,6 +11,7 @@
 
 - 后端测试覆盖确认与所有权、同文去重、SQLite 重开，以及应用、公告、关注和消息的现有行为。
 - 前端 OpenAPI 校验、类型检查、首页测试及生产构建。
+- 移除后的桌面和移动端截图见 [前端检查](frontend-review/wechat-removal/README.md)。
 - [公告浏览器用例](../frontend/tests/notice_page_browser.py)使用实际账号会话、FastAPI、任务和 SQLite，外部官网搜索、读取和提取使用固定样例。覆盖 1440px 和 375px 的真实页面。
 - 消息布局、关注草稿和申请确认浏览器测试位于 `scripts/check_message_digest_*.py`。申请、关注及所需持久化使用隔离 SQLite。公众号搜索和文章内容为受控样例。
 
