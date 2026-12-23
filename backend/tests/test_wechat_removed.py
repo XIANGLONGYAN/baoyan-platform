@@ -36,7 +36,7 @@ def test_wechat_follows_are_not_scheduled_or_claimed(tmp_path):
     assert due is not None
     assert store.claim(now=due, wechat_only=False) is None
     assert run_due(store, task_store=None, xhs_enabled=False, clock=lambda: due,
-                   owner_active=lambda _: True) is False
+                   owner_active=lambda _: True, wechat_only=False) is False
     row, = store.list('alice')
     assert row['id'] == identifier and row['enabled'] == 1 and row['last_checked'] is None
 
