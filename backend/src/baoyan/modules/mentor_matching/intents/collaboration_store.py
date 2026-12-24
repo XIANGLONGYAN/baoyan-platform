@@ -21,6 +21,7 @@ def expire_waiting(db):
         job.pop('_claim', None)
         job.update(status='interrupted', stage='interrupted', error='NETWORK_QUEUE_TIMEOUT' if queued else 'NETWORK_TIMEOUT',
                    updated_at=current.isoformat())
+        job.setdefault('result',{})['outcome']='interrupted'
         db.execute("UPDATE mentor_collaboration_jobs SET status='interrupted',body=? "
                    "WHERE id=? AND body=?", (dump(job),job['id'],row[0]))
 
@@ -28,7 +29,10 @@ TERMINAL_ERRORS={'NETWORK_RETRY_LIMIT','NETWORK_METADATA_BUDGET','NETWORK_REVIEW
 
 
 def can_resume(job):
-    return job['status'] in ('failed','interrupted') and job.get('error') not in TERMINAL_ERRORS
+    if job['status'] not in ('failed','interrupted') or job.get('error') in TERMINAL_ERRORS:return False
+    state=job.get('_state') or {}
+    return not any(item.get('attempts',0)>=2 and not ({'data','rows','result'} & set(item))
+                   for group in ('metadata','searches','model') for item in (state.get(group) or {}).values())
 
 
 class NetworkStore:
@@ -64,7 +68,7 @@ class NetworkStore:
             if db.execute('SELECT count(*) FROM mentor_collaboration_jobs WHERE owner=?',(owner,)).fetchone()[0]>=200:raise Conflict('NETWORK_HISTORY_LIMIT')
             personal=intent['preferences'].get('personal_info') or {}
             changed=identity_changed(intent)
-            target={k:str(personal.get(k) or intent['target'].get(k) or '') for k in ('name','school','department')}
+            target={k:str(personal.get(k) or intent['target'].get(k) or '') for k in ('name','school','department','orcid','representative_doi')}
             homepage=str(personal.get('homepage') or '')
             versions=[normalize_note_ids(json.loads(r[0])) for r in db.execute('SELECT body FROM mentor_intent_versions WHERE owner=? AND id=? ORDER BY revision',(owner,str(intent_id)))]
             if homepage and versions and homepage_owner(versions)!=identity_of(intent):
@@ -125,11 +129,32 @@ class NetworkStore:
                 job['cancel_requested']=True
                 if job['status']=='queued':job.update(status='cancelled',stage='cancelled')
             db.execute('UPDATE mentor_collaboration_jobs SET status=?,body=? WHERE id=?',(job['status'],dump(job),job['id']));return job
+    def confirm(self,owner,identifier,decision,author_id=None):
+        with self.intents.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            record=db.execute('SELECT body FROM mentor_collaboration_jobs WHERE owner=? AND id=?',(owner,str(identifier))).fetchone()
+            if not record:return None
+            job=json.loads(record[0])
+            if job['status'] in ('queued','running'):raise Conflict('NETWORK_ALREADY_RUNNING')
+            candidates={c['id']:c for c in (job['result'].get('identity_candidates') or [])}
+            if decision=='confirm':
+                if not author_id or author_id not in candidates:raise Conflict('NETWORK_CANDIDATE_NOT_FOUND')
+                job.setdefault('_state',{})['user_confirmed_author']=author_id
+                (job.get('_state',{}).get('model') or {}).pop('review',None)
+                job['result'].update(user_decision='confirmed',user_author_id=author_id)
+                job.update(status='queued',stage='queued',error=None,cancel_requested=False,updated_at=now())
+                job.pop('_claim',None)
+            elif decision in ('reject','unsure'):
+                job['result'].update(user_decision='rejected' if decision=='reject' else 'unsure',user_author_id=None,
+                                     outcome='identity_unconfirmed',identity_reason='user_rejected' if decision=='reject' else 'user_unsure')
+            else:raise Conflict('NETWORK_INVALID_DECISION')
+            db.execute('UPDATE mentor_collaboration_jobs SET status=?,body=? WHERE id=?',(job['status'],dump(job),job['id']));return job
     def recover(self):
         with self.intents.db() as db:
             rows=db.execute("SELECT body FROM mentor_collaboration_jobs WHERE status='running'").fetchall()
             for r in rows:
                 job=json.loads(r[0]);job.update(status='interrupted',stage='interrupted',error='NETWORK_INTERRUPTED')
+                job.setdefault('result',{})['outcome']='interrupted'
                 db.execute('UPDATE mentor_collaboration_jobs SET status=?,body=? WHERE id=?',(job['status'],dump(job),job['id']))
             return len(rows)
     def queued_ids(self):

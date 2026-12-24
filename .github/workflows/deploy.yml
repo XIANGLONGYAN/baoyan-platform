@@ -383,6 +383,8 @@ jobs:
           if-no-files-found: error
       - name: Verify mentor discovery history, delayed actions and review pagination in Chromium
         run: backend/.venv/bin/python frontend/tests/mentor_library_browser.py
+      - name: Verify mentor collaboration identity confirmation in desktop and narrow Chromium
+        run: backend/.venv/bin/python frontend/tests/mentor_collaboration_browser.py
       - name: Verify video interview in the built workbench
         shell: bash
         run: |

@@ -7,7 +7,21 @@ import './collaboration.css';
 
 const active = (job?: api.NetworkJob) => job?.status === 'queued' || job?.status === 'running';
 const stages: Record<string, string> = { queued: '等待核查', searching: '检索导师官网', reading: '读取官网资料', identity: '核对学术作者身份', metadata: '核对论文记录', papers: '整理共同论文', auditing: '复核作者身份', complete: '核查结果已保存', stopped: '本轮未完成', interrupted: '核查已暂停', failed: '本轮未完成', cancelled: '已取消' };
+const outcomeLabels: Record<string, string> = { complete: '已完成', partial: '部分样本', no_works: '已确认，区间无论文', identity_unconfirmed: '身份待确认', identity_conflict: '身份证据冲突', source_incomplete: '来源不完整', cancelled: '已取消', failed: '核查失败', interrupted: '核查中断' };
 const relation = { same_institution: '同机构署名', different_institution: '跨机构署名', mixed: '机构记录随论文不同', unknown: '署名机构待核' };
+
+function summary(job?: api.NetworkJob) {
+  if (!job) return '';
+  if (active(job)) return `${stages[job.stage] || job.stage}…`;
+  if (job.status === 'cancelled') return '已取消';
+  if (job.error === 'NETWORK_METADATA_LIMIT') return '学术索引限流';
+  if (job.error === 'NETWORK_RETRY_LIMIT') return '重试次数已用完';
+  if (job.error === 'NETWORK_METADATA_BUDGET') return '本次检索预算已用完';
+  if (job.error === 'NETWORK_TIMEOUT' || job.error === 'NETWORK_INTERRUPTED') return '核查中断';
+  if (job.error) return outcomeLabels[job.result.outcome || ''] || '本轮未完成';
+  if (job.result.outcome) return outcomeLabels[job.result.outcome] || job.result.outcome;
+  return job.result.identity ? '已完成' : '身份待确认';
+}
 
 function NetworkGraph({ job, selected, select }: { job: api.NetworkJob; selected: string; select: (id: string) => void }) {
   const nodes = (job.result.collaborators || []).slice(0, 8);
@@ -27,8 +41,18 @@ function NetworkGraph({ job, selected, select }: { job: api.NetworkJob; selected
   </svg>;
 }
 
-function Snapshot({ item, job }: { item: api.Intent; job: api.NetworkJob }) {
+type SnapshotProps = {
+  item: api.Intent;
+  job: api.NetworkJob;
+  onEdit?: () => void;
+  onRetry?: () => void;
+  onConfirm: (decision: 'confirm' | 'reject' | 'unsure', authorId?: string) => void;
+  confirmPending: boolean;
+};
+
+function Snapshot({ item, job, onEdit, onRetry, onConfirm, confirmPending }: SnapshotProps) {
   const [selected, setSelected] = useState('');
+  const [selectedCandidate, setSelectedCandidate] = useState('');
   const [sourceId, setSourceId] = useState('');
   const [page, setPage] = useState(0);
   const collaborators = job.result.collaborators || [];
@@ -36,13 +60,55 @@ function Snapshot({ item, job }: { item: api.Intent; job: api.NetworkJob }) {
   const node = (job.result.collaborators || []).find(n => n.id === selected) || (job.result.collaborators || [])[0];
   const source = useQuery({ queryKey: ['mentor-network-source', item.id, job.id, sourceId], queryFn: () => api.networkSource(item.id, job.id, sourceId), enabled: !!sourceId, retry: false });
   const papers = node ? (job.result.papers || []).filter(p => node.paper_ids.includes(p.id)) : [];
+  const outcome = job.result.outcome;
+  const candidates = job.result.identity_candidates || [];
+  const pending = !active(job) && !job.result.identity && (!outcome || ['identity_unconfirmed', 'identity_conflict', 'source_incomplete'].includes(outcome));
+  const finished = outcome ? ['complete', 'partial', 'no_works'].includes(outcome) : job.status === 'succeeded' || job.status === 'partial';
+  const counted = !active(job) && !pending && !!job.result.identity && finished;
+  const sourceIssue = outcome === 'source_incomplete' || (job.result.warnings || []).some(text => text.includes('无法读取') || text.includes('被截断'));
   return <div className="collaboration-snapshot">
     <p className="intent-muted">{job.request.year_start}—{job.request.year_end} · {formatDate(job.updated_at)} · 基于意向记录 v{job.intent_revision}</p>
     {job.intent_revision !== item.revision && <p className="intent-muted">这是先前资料版本的快照，可按当前资料新建核查。</p>}
-    <p role="status">{stages[job.stage] || job.stage}{active(job) ? '…' : ''}</p>
+    <p role="status">{summary(job)}</p>
     {job.error && <p role="alert" className="intent-error">{api.message(job.error, '本次合作网络核查中断，请查看已保存的核查进度。')}</p>}
     {job.result.identity && <p>学术作者：<a href={job.result.identity.url} target="_blank" rel="noopener noreferrer">{job.result.identity.name}</a>{job.result.identity.orcid && <> · <a href={job.result.identity.orcid} target="_blank" rel="noopener noreferrer">ORCID</a></>}</p>}
-    {!active(job) && <p>本次核对 {job.result.sampled_works} 篇去重论文，记录 {job.result.collaborators_total} 位共同署名作者。{job.result.has_more ? `索引在所选年份内有 ${job.result.indexed_works} 条记录，当前结果为部分样本。` : ''}</p>}
+    {pending && <section className="collaboration-identity-pending" aria-label="核对导师身份">
+      <p role="status">还不能确定哪位学术作者是这位导师，暂未统计论文。请核对作者信息。</p>
+      {job.result.user_decision === 'rejected' && <p role="status">已标记为“都不是”。请补充或更正导师资料后重新核查。</p>}
+      {job.result.user_decision === 'unsure' && <p className="intent-muted">你暂时无法判断；稍后可从历史记录继续确认。</p>}
+      {job.result.user_decision === 'confirmed' && <p role="status">已确认导师身份，正在重新核查。</p>}
+      {(!candidates.length || job.result.user_decision === 'rejected') && <>
+        <p>当前导师：{job.target.name} · {job.target.school}{job.target.department ? ` · ${job.target.department}` : ''}</p>
+        {job.target.homepage && <p><a href={job.target.homepage} target="_blank" rel="noopener noreferrer">官方主页</a></p>}
+        <p className="intent-muted">缺少可对应的英文署名、ORCID 或代表论文依据。</p>
+      </>}
+      {candidates.length > 0 && job.result.user_decision !== 'rejected' && <>
+        <h3>确认导师身份</h3>
+        <p className="intent-muted">逐项核对英文署名、机构、代表论文和 ORCID。系统不会默认选择第一位。</p>
+        <fieldset className="collaboration-candidates"><legend>候选学术作者</legend>
+          {candidates.map(c => <div className="collaboration-candidate" key={c.id}>
+            <label><input type="radio" name={`candidate-${job.id}`} value={c.id} checked={selectedCandidate === c.id} onChange={() => setSelectedCandidate(c.id)} /> <strong>{c.name}</strong></label>
+            {c.orcid && <p>ORCID：<a href={c.orcid} target="_blank" rel="noopener noreferrer">{c.orcid}</a></p>}
+            <p>机构：{c.institutions?.length ? c.institutions.join('；') : '未提供'}</p>
+            {(c.match_points || []).length > 0 && <p>匹配点：{(c.match_points || []).join('；')}</p>}
+            {(c.concerns || []).length > 0 && <p>疑点：{(c.concerns || []).join('；')}</p>}
+            {(c.works || []).length > 0 && <details><summary>代表论文（{(c.works || []).length}）</summary><ul>{(c.works || []).slice(0, 5).map(w => <li key={w.id}><a href={w.url} target="_blank" rel="noopener noreferrer">{w.title}</a>{w.year ? ` · ${w.year}` : ''}{(w.authorships || []).length > 0 && <div className="intent-muted">{(w.authorships || []).slice(0, 8).map((a, i) => <span key={i}>{a.name || '未提供姓名'}{(a.institutions || []).length ? `（${(a.institutions || []).join('、')}）` : ''}{i + 1 < Math.min((w.authorships || []).length, 8) ? '；' : ''}</span>)}</div>}</li>)}</ul></details>}
+            <p><a href={c.url} target="_blank" rel="noopener noreferrer">查看学术作者记录</a></p>
+          </div>)}
+        </fieldset>
+        <div className="intent-actions">
+          <button type="button" className="button button--primary" disabled={!selectedCandidate || confirmPending} onClick={() => onConfirm('confirm', selectedCandidate)}>{confirmPending ? '正在提交…' : '确认是这位导师并继续'}</button>
+          <button type="button" className="button button--secondary" disabled={confirmPending} onClick={() => onConfirm('reject')}>都不是</button>
+          <button type="button" className="button button--secondary" disabled={confirmPending} onClick={() => onConfirm('unsure')}>暂时无法判断</button>
+        </div>
+      </>}
+      <div className="intent-actions">
+        {onEdit && <button type="button" className="button button--secondary" onClick={onEdit}>核对并补充资料</button>}
+        {sourceIssue && onRetry && <button type="button" className="button button--secondary" disabled={confirmPending} onClick={onRetry}>重试读取</button>}
+      </div>
+    </section>}
+    {counted && <p>本次核对 {job.result.sampled_works} 篇去重论文，记录 {job.result.collaborators_total} 位共同署名作者。{job.result.has_more ? `索引在所选年份内有 ${job.result.indexed_works} 条记录，当前结果为部分样本。` : ''}</p>}
+    {counted && outcome === 'no_works' && <p className="intent-muted">已确认身份，但所选年份内没有可统计的论文记录。</p>}
     {(job.result.collaborators_total ?? 0) > (job.result.collaborators || []).length && <p className="intent-muted">频次表显示共同论文数最多的 {(job.result.collaborators || []).length} 位作者。</p>}
     {(job.result.warnings || []).map((text, i) => <p className="intent-muted" key={i}>{text}</p>)}
     <NetworkGraph job={job} selected={node?.id || ''} select={setSelected} />
@@ -57,7 +123,7 @@ function Snapshot({ item, job }: { item: api.Intent; job: api.NetworkJob }) {
   </div>;
 }
 
-export default function CollaborationNetwork({ item }: { item: api.Intent }) {
+export default function CollaborationNetwork({ item, onEdit }: { item: api.Intent; onEdit?: () => void }) {
   const cache = useQueryClient();
   const request = useRef<string | null>(null);
   const [selectedJob, setSelectedJob] = useState('');
@@ -70,9 +136,10 @@ export default function CollaborationNetwork({ item }: { item: api.Intent }) {
   const latest = query.data?.[0];
   const job = query.data?.find(j => j.id === selectedJob) || latest;
   const update = (result: api.NetworkJob) => { setSelectedJob(result.id); cache.setQueryData<api.NetworkJob[]>(['mentor-networks', item.id], old => [result, ...(old || []).filter(j => j.id !== result.id)].slice(0, 8)); };
-  const create = useMutation({ mutationFn: () => { request.current ||= crypto.randomUUID(); return api.createNetwork(item.id, { request_id: request.current, expected_revision: item.revision, year_start: yearStart, year_end: yearEnd, max_works: maxWorks }); }, retry: false,
+  const create = useMutation({ mutationFn: (range?: {year_start: number; year_end: number; max_works: number}) => { request.current ||= crypto.randomUUID(); const selected = range || {year_start: yearStart, year_end: yearEnd, max_works: maxWorks}; return api.createNetwork(item.id, { request_id: request.current, expected_revision: item.revision, ...selected }); }, retry: false,
     onSuccess: result => { request.current = null; update(result); } });
   const action = useMutation({ mutationFn: (name: 'resume' | 'cancel') => api.networkAction(item.id, job!.id, name), retry: false, onSuccess: update });
+  const confirm = useMutation({ mutationFn: ({ decision, authorId }: { decision: 'confirm' | 'reject' | 'unsure'; authorId?: string }) => api.networkConfirm(item.id, job!.id, { decision, author_id: authorId }), retry: false, onSuccess: update });
   return <Card><section className="collaboration-panel"><h2>合作网络</h2><p>从官网核对学术作者，再按共同论文查看合作线索。</p>
     <form className="collaboration-controls" onSubmit={event => { event.preventDefault(); create.mutate(); }}>
       <label>起始年份<input type="number" min={Math.max(1900, yearEnd - 20)} max={yearEnd} required value={yearStart} onChange={e => { setYearStart(Number(e.target.value)); request.current = null; }} /></label>
@@ -81,11 +148,11 @@ export default function CollaborationNetwork({ item }: { item: api.Intent }) {
       <button className="button button--secondary" type="submit" disabled={item.preferences.archived || create.isPending || active(latest)}>{create.isPending ? '正在创建…' : latest ? '按当前资料重新核查' : '核查合作网络'}</button>
     </form>
     {item.preferences.archived && <p className="intent-muted">恢复这条意向后可创建新的核查。</p>}
-    {(create.isError || action.isError) && <p className="intent-error" role="alert">{api.message(create.error || action.error)}</p>}
+    {(create.isError || action.isError || confirm.isError) && <p className="intent-error" role="alert">{api.message(create.error || action.error || confirm.error)}</p>}
     {query.isPending ? <p role="status">正在读取合作网络记录…</p> : query.isError ? <p role="alert">{api.message(query.error)} <button type="button" className="text-link" onClick={() => query.refetch()}>重试</button></p> : !job ? <p className="intent-muted">尚无核查记录。任务只使用导师公开资料，不使用你的画像、备注或联系记录。</p> : <>
-      {(query.data?.length || 0) > 1 && <label>历史核查<select value={job.id} onChange={e => setSelectedJob(e.target.value)}>{query.data?.map(j => <option key={j.id} value={j.id}>{formatDate(j.created_at)} · {j.request.year_start}—{j.request.year_end} · {stages[j.stage] || j.stage}</option>)}</select></label>}
+      {(query.data?.length || 0) > 1 && <label>历史核查<select value={job.id} onChange={e => setSelectedJob(e.target.value)}>{query.data?.map(j => <option key={j.id} value={j.id}>{formatDate(j.created_at)} · {j.request.year_start}—{j.request.year_end} · {summary(j)}</option>)}</select></label>}
       <div className="intent-actions">{active(job) && <button className="text-link" disabled={action.isPending || job.cancel_requested} onClick={() => action.mutate('cancel')}>{job.cancel_requested ? '正在取消…' : '取消核查'}</button>}{job.can_resume && <button className="text-link" disabled={action.isPending} onClick={() => action.mutate('resume')}>继续这次核查</button>}</div>
-      <Snapshot key={job.id} item={item} job={job} />
+      <Snapshot key={job.id} item={item} job={job} onEdit={onEdit} onRetry={() => create.mutate({year_start: job.request.year_start ?? yearStart, year_end: job.request.year_end ?? yearEnd, max_works: job.request.max_works ?? maxWorks})} onConfirm={(decision, authorId) => confirm.mutate({ decision, authorId })} confirmPending={confirm.isPending} />
     </>}
   </section></Card>;
 }
