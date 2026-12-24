@@ -127,12 +127,39 @@ def declared_query(request):
     return False
 
 
+def _rate_limit_peer(request: Request, peer: str) -> str:
+    """Visitor address for rate limits only; never use it for identity or access.
+
+    The local reverse proxy appends the address it accepted, so only the last entry
+    counts, and only when the socket peer is that proxy. Anything else in the header
+    can be written by the visitor.
+    """
+    if _loopback(peer):
+        forwarded = request.headers.getlist("x-forwarded-for")
+        try:
+            peer = str(ipaddress.ip_address(forwarded[-1].rsplit(",", 1)[-1].strip()))
+        except (IndexError, ValueError):
+            return peer
+    try:
+        address = ipaddress.ip_address(peer)
+    except ValueError:
+        return peer
+    if address.version == 6:
+        if address.ipv4_mapped:
+            return str(address.ipv4_mapped)
+        # One household or host usually controls a whole /64.
+        return str(ipaddress.ip_network((address, 64), strict=False))
+    return peer
+
+
 class AuthRateLimiter:
     """Bounded per-process abuse protection for the single-process pilot server.
 
-    Uses socket peers only (never untrusted forwarding headers). Behind a reverse
-    proxy the peer budget is shared; normalized email limits still apply separately.
+    Each visitor address has its own budget, sized for a campus network that shares
+    one address; normalized email limits still apply separately.
     """
+    PEER_LIMIT = 300
+
     def __init__(self):
         self.events: dict[str, deque] = defaultdict(deque)
 
@@ -141,7 +168,7 @@ class AuthRateLimiter:
         for key in list(self.events):
             if not self.events[key] or self.events[key][-1] <= now - window:
                 del self.events[key]
-        keys = [(f"peer:{peer}", 100)]
+        keys = [(f"peer:{peer}", self.PEER_LIMIT)]
         if path.rsplit("/", 1)[-1] in {"login", "register", "forgot-password", "request-verify-token"}:
             try:
                 if content_type == "application/x-www-form-urlencoded":
@@ -279,7 +306,7 @@ class BrowserBoundary:
             if not declared_query(request):
                 return await _error(422, "INVALID_QUERY", "查询参数不受支持。")(scope, receive, send)
             if scope["path"].startswith("/web-api/auth/") and request.method == "POST":
-                if not self.limiter.allow(peer, scope["path"], body, content_type):
+                if not self.limiter.allow(_rate_limit_peer(request, peer), scope["path"], body, content_type):
                     return await _error(429, "RATE_LIMITED", "操作较频繁，请稍后再试。", {"Retry-After": "300"})(scope, receive, send)
         consumed, started = False, False
 

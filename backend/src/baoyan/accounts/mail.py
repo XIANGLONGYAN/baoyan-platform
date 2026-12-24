@@ -22,7 +22,7 @@ async def deliver(settings: AccountSettings, email: str, token: str, kind: str):
     message = EmailMessage()
     message["From"] = settings.smtp_from or "development@localhost"
     message["To"] = email
-    message["Subject"] = f"保研工作台 — {purpose}"
+    message["Subject"] = f"研路 AI — {purpose}"
     url = f"{settings.public_origin}/{path}#{urlencode({'token': token})}"
     message.set_content(f"请打开以下链接{purpose}，链接在 1 小时后失效。\n\n{url}\n\n如果这不是你的操作，请忽略这封邮件。\n")
     try:

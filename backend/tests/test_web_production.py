@@ -139,3 +139,37 @@ def test_duplicate_login_fields_rejected_before_authentication(production_web, d
     assert "set-cookie" not in response.headers
     assert PASSWORD not in response.text and EMAIL not in response.text
     assert client.get("/web-api/auth/me", headers=HEADERS).status_code == 401
+
+
+def reset_request(client, number, forwarded):
+    return client.post("/web-api/auth/forgot-password", json={"email": f"absent-{number}@example.com"},
+                       headers={**HEADERS, "X-Forwarded-For": forwarded}).status_code
+
+
+@pytest.fixture
+def limited_app(tmp_path, monkeypatch):
+    monkeypatch.setattr("baoyan.web.AuthRateLimiter.PEER_LIMIT", 3)
+    settings = Settings(tmp_path / "tasks", INTERNAL_KEY)
+    return create_web_app(settings, account_settings=production_settings(tmp_path / "accounts"),
+                          store=TaskStore(settings.database), enqueue=lambda _: None)
+
+
+def test_visitors_behind_the_local_proxy_have_separate_auth_budgets(limited_app):
+    with TestClient(limited_app, base_url=ORIGIN, client=("127.0.0.1", 48210)) as client:
+        assert [reset_request(client, n, "203.0.113.5") for n in range(4)] == [202, 202, 202, 429]
+        # A visitor-supplied prefix does not create a new budget; the proxy's own entry decides.
+        assert reset_request(client, 5, "192.0.2.77, 203.0.113.5") == 429
+        assert reset_request(client, 6, "203.0.113.6") == 202
+        # Addresses in one IPv6 /64 share a budget.
+        assert [reset_request(client, 10 + n, f"2001:db8::{n + 1}") for n in range(4)] == [202, 202, 202, 429]
+        assert reset_request(client, 20, "2001:db8:0:1::1") == 202
+
+
+def test_forwarded_address_is_ignored_without_the_local_proxy(limited_app):
+    with TestClient(limited_app, base_url=ORIGIN, client=("198.51.100.27", 48210)) as client:
+        assert [reset_request(client, n, f"203.0.113.{n}") for n in range(4)] == [202, 202, 202, 429]
+
+
+def test_malformed_forwarded_address_uses_the_shared_proxy_budget(limited_app):
+    with TestClient(limited_app, base_url=ORIGIN, client=("127.0.0.1", 48210)) as client:
+        assert [reset_request(client, n, value) for n, value in enumerate(("unknown", "", "a, b", "x"))] == [202, 202, 202, 429]
